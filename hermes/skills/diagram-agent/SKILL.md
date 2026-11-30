@@ -17,4 +17,6 @@ Write `patterns/{week}-{slug}/diagram.mmd`:
 
 Add `carousel.md` with 5–7 slide titles + bullet points for LinkedIn carousel.
 
+Add `diagram-flows.md` listing named flows (happy path, failure modes, tool paths) with one-line descriptions. BlogWriter must add an **Architecture** section that walks the logical diagram.
+
 Use valid Mermaid syntax (no spaces in node IDs).

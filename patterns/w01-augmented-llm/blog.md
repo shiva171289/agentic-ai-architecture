@@ -5,9 +5,33 @@ pubDate: 2026-10-30
 patternWeek: w01
 level: Foundation
 acmeStage: w01
+readMinutes: 12
 ---
 
-When leadership asks for an “AI agent,” the safest first step is usually an **augmented LLM**: find relevant text, put it in the prompt, get one answer. Optional tools come later. It is like giving a new support rep a **highlighted manual page** instead of letting them wander the warehouse alone.
+When leadership asks for an “AI agent,” the safest first step is usually an **augmented LLM** (retrieval-augmented single-shot answer): find relevant text, put it in the prompt, get one answer. Optional tools come later. Think of handing a new support rep a **highlighted manual page** instead of letting them wander the warehouse alone.
+
+## TLDR
+
+- **Augmented LLM** = retrieve approved snippets → compose one prompt with rules → one model answer (tools optional).
+- Ship this **before** ReAct loops or multi-agent designs so you can measure retrieval quality and latency.
+- Acme week 1: keyword search over JSON policies, no ticket tool yet.
+- Biggest failure mode: **bad retrieval → confident wrong answer** — log snippets and test golden questions.
+- **Next:** [Week 2 — Prompt chaining](/blog/w02-prompt-chaining/).
+
+## What you will learn
+
+- How to define the smallest testable assistant architecture for enterprise FAQs.
+- Which non-functional requirements (latency, cost, audit) to instrument on day one.
+- How this pattern maps to Bedrock + Knowledge Bases and Azure AI Search + Foundry chat.
+
+## Concepts
+
+| Term | Plain explanation | Why it matters here |
+|------|-------------------|---------------------|
+| **Retrieval** | Fetch small text chunks from an approved doc set before calling the model | Wrong chunks dominate answer quality |
+| **Augmented LLM** | One generation pass whose prompt already contains retrieved context | Cheaper and easier to test than open-ended agents |
+| **Tool** | Callable function (ticket create, order lookup) with fixed permissions | Add only after the Q&A path is stable |
+| **RAG** | Retrieval-augmented generation — search, then answer | Industry label for this week’s pattern |
 
 ## Prerequisites
 
@@ -28,9 +52,20 @@ Follow this recipe (fixed order):
 
 Add ReAct loops or multi-agent setups only when metrics show this single pass is not enough.
 
+## Architecture
+
+The diagram above this article shows the logical flow:
+
+- **User** asks a question; an **orchestrator** (your code or a small service) owns the request.
+- **Retrieval** returns snippets from the approved corpus (keyword in week 1).
+- **LLM** reads the composed prompt (snippets + rules) and returns one answer.
+- **Tools** sit behind the orchestrator with least privilege — unused in Acme stage w01.
+
+On AWS, the orchestrator is often Lambda in front of Bedrock Knowledge Bases and `InvokeModel`. On Azure, Functions + AI Search + chat deployment follow the same shape.
+
 ## Scenario ladder (retrieval)
 
-Week 1 implements **keyword** retrieval only. See the full [retrieval ladder](../../content/topics/retrieval-ladder.md): dense, BM25, hybrid, and agentic variants ship in later weeks (w12+). Code lives in `projects/acme-support/core/retrieval/`.
+Week 1 implements **keyword** retrieval only. See the full [retrieval ladder on GitHub](https://github.com/shiva171289/agentic-ai-architecture/blob/main/content/topics/retrieval-ladder.md): dense, BM25, hybrid, and agentic variants ship in later weeks (w12+). Code lives in `projects/acme-support/core/retrieval/`.
 
 ## When not to use
 
@@ -42,7 +77,7 @@ Skip this as the main product when:
 
 Fix data and process first—or use a workflow engine instead of a bigger prompt.
 
-## Apply it to Acme
+## Try it
 
 **Stage w01** in the [Acme Support project](https://github.com/shiva171289/agentic-ai-architecture/tree/main/projects/acme-support): load synthetic policies from `data/policies.json`, run simple keyword retrieval, and answer FAQs with a fixed system prompt. Ticket creation stays disabled until a later week.
 
@@ -103,6 +138,10 @@ Before production, walk the [Production Readiness Checklist](/production-readine
 
 - Anthropic — building effective agents (pattern maturity ladder)
 - AWS Bedrock and Azure Foundry documentation (verify current service names)
+
+## Next week
+
+Continue with [Week 2 — Prompt chaining](/blog/w02-prompt-chaining/): classify intent before you answer, still without a full agent loop.
 
 ## Disclaimer
 

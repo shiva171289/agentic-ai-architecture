@@ -1,0 +1,524 @@
+{
+  "weeks": [
+    {
+      "week": "w01",
+      "slug": "augmented-llm",
+      "pattern": "Augmented LLM",
+      "level": "Foundation",
+      "acmeSummary": "FAQ + naive policy retrieval",
+      "mappingFocus": "Bedrock vs Foundry models",
+      "release": "",
+      "id": "w01-augmented-llm"
+    },
+    {
+      "week": "w02",
+      "slug": "prompt-chaining",
+      "pattern": "Prompt chaining",
+      "level": "Foundation",
+      "acmeSummary": "Classify → answer chain",
+      "mappingFocus": "Invocation pipelines",
+      "release": "",
+      "id": "w02-prompt-chaining"
+    },
+    {
+      "week": "w03",
+      "slug": "routing",
+      "pattern": "Routing",
+      "level": "Foundation",
+      "acmeSummary": "Fast vs capable model routes",
+      "mappingFocus": "Model router / gateway",
+      "release": "",
+      "id": "w03-routing"
+    },
+    {
+      "week": "w04",
+      "slug": "parallelization",
+      "pattern": "Parallelization",
+      "level": "Foundation",
+      "acmeSummary": "Parallel policy + order fetch",
+      "mappingFocus": "Concurrent invokes",
+      "release": "",
+      "id": "w04-parallelization"
+    },
+    {
+      "week": "w05",
+      "slug": "orchestrator-workers",
+      "pattern": "Orchestrator-workers",
+      "level": "Foundation",
+      "acmeSummary": "Orchestrator + lookup worker",
+      "mappingFocus": "Step Functions vs Durable Functions",
+      "release": "",
+      "id": "w05-orchestrator-workers"
+    },
+    {
+      "week": "w06",
+      "slug": "evaluator-optimizer",
+      "pattern": "Evaluator-optimizer (+ reflection)",
+      "level": "Foundation",
+      "acmeSummary": "Draft → policy critic → rewrite",
+      "mappingFocus": "Online eval hooks",
+      "release": "",
+      "id": "w06-evaluator-optimizer"
+    },
+    {
+      "week": "w07",
+      "slug": "react",
+      "pattern": "ReAct loop",
+      "level": "Foundation",
+      "acmeSummary": "ReAct before order tool",
+      "mappingFocus": "Tool use runtimes",
+      "release": "",
+      "id": "w07-react"
+    },
+    {
+      "week": "w08",
+      "slug": "plan-and-execute",
+      "pattern": "Plan-and-execute",
+      "level": "Foundation",
+      "acmeSummary": "Plan replacement-part flow",
+      "mappingFocus": "Long-running planners",
+      "release": "",
+      "id": "w08-plan-and-execute"
+    },
+    {
+      "week": "w09",
+      "slug": "agent-or-workflow",
+      "pattern": "Agent or workflow? (decision framework)",
+      "level": "Foundation",
+      "acmeSummary": "Architect doc: workflow vs agent",
+      "mappingFocus": "Decision criteria",
+      "release": "",
+      "id": "w09-agent-or-workflow"
+    },
+    {
+      "week": "w10",
+      "slug": "tool-calling",
+      "pattern": "Tool calling",
+      "level": "Foundation",
+      "acmeSummary": "`get_order_status` tool",
+      "mappingFocus": "Lambda vs Functions",
+      "release": "",
+      "id": "w10-tool-calling"
+    },
+    {
+      "week": "w11",
+      "slug": "mcp-servers",
+      "pattern": "MCP servers",
+      "level": "Foundation",
+      "acmeSummary": "Order/CRM MCP registry",
+      "mappingFocus": "AgentCore Gateway vs APIM MCP",
+      "release": "",
+      "id": "w11-mcp-servers"
+    },
+    {
+      "week": "w12",
+      "slug": "agentic-rag",
+      "pattern": "Agentic RAG",
+      "level": "Foundation",
+      "acmeSummary": "Agent chooses when to search",
+      "mappingFocus": "Knowledge Bases vs AI Search",
+      "release": "",
+      "id": "w12-agentic-rag"
+    },
+    {
+      "week": "w13",
+      "slug": "memory-context",
+      "pattern": "Memory & context engineering",
+      "level": "Foundation",
+      "acmeSummary": "Customer thread memory",
+      "mappingFocus": "AgentCore Memory vs Foundry threads",
+      "release": "**Acme v1 split**",
+      "id": "w13-memory-context"
+    },
+    {
+      "week": "w14",
+      "slug": "q1-retrospective",
+      "pattern": "Q1 retrospective + design challenge",
+      "level": "Foundation",
+      "acmeSummary": "Returns at 10× volume challenge",
+      "mappingFocus": "Quarter round-up",
+      "release": "buffer",
+      "id": "w14-q1-retrospective"
+    },
+    {
+      "week": "w15",
+      "slug": "supervisor",
+      "pattern": "Supervisor pattern",
+      "level": "Practitioner",
+      "acmeSummary": "Supervisor → specialists",
+      "mappingFocus": "Multi-agent runtime",
+      "release": "",
+      "id": "w15-supervisor"
+    },
+    {
+      "week": "w16",
+      "slug": "hierarchical-teams",
+      "pattern": "Hierarchical teams",
+      "level": "Practitioner",
+      "acmeSummary": "Warranty dispute sub-team",
+      "mappingFocus": "Nested orchestration",
+      "release": "",
+      "id": "w16-hierarchical-teams"
+    },
+    {
+      "week": "w17",
+      "slug": "handoff-swarm",
+      "pattern": "Handoff & swarm",
+      "level": "Practitioner",
+      "acmeSummary": "Hand off to human",
+      "mappingFocus": "Session handoff",
+      "release": "",
+      "id": "w17-handoff-swarm"
+    },
+    {
+      "week": "w18",
+      "slug": "blackboard",
+      "pattern": "Blackboard",
+      "level": "Practitioner",
+      "acmeSummary": "Shared refund investigation board",
+      "mappingFocus": "Shared state store",
+      "release": "",
+      "id": "w18-blackboard"
+    },
+    {
+      "week": "w19",
+      "slug": "long-running-background-agents",
+      "pattern": "Long-running background agents",
+      "level": "Practitioner",
+      "acmeSummary": "Durable case agent + resume",
+      "mappingFocus": "Checkpoints / events",
+      "release": "",
+      "id": "w19-long-running-background-agents"
+    },
+    {
+      "week": "w20",
+      "slug": "a2a-protocol",
+      "pattern": "Agent-to-agent (A2A)",
+      "level": "Practitioner",
+      "acmeSummary": "Typed inter-agent messages",
+      "mappingFocus": "Inter-agent APIs",
+      "release": "",
+      "id": "w20-a2a-protocol"
+    },
+    {
+      "week": "w21",
+      "slug": "event-driven-agents",
+      "pattern": "Event-driven agents",
+      "level": "Practitioner",
+      "acmeSummary": "Ticket-created workflow",
+      "mappingFocus": "EventBridge vs Event Grid",
+      "release": "",
+      "id": "w21-event-driven-agents"
+    },
+    {
+      "week": "w22",
+      "slug": "saga-compensation",
+      "pattern": "Saga & compensation",
+      "level": "Practitioner",
+      "acmeSummary": "Refund + reship saga",
+      "mappingFocus": "Step Functions sagas",
+      "release": "",
+      "id": "w22-saga-compensation"
+    },
+    {
+      "week": "w23",
+      "slug": "durable-execution",
+      "pattern": "Durable execution",
+      "level": "Practitioner",
+      "acmeSummary": "Checkpoint saga steps",
+      "mappingFocus": "Checkpoints / Durable Functions",
+      "release": "",
+      "id": "w23-durable-execution"
+    },
+    {
+      "week": "w24",
+      "slug": "human-in-the-loop",
+      "pattern": "Human-in-the-loop",
+      "level": "Practitioner",
+      "acmeSummary": "High-value refund approval",
+      "mappingFocus": "Approval workflows",
+      "release": "",
+      "id": "w24-human-in-the-loop"
+    },
+    {
+      "week": "w25",
+      "slug": "kg-rag",
+      "pattern": "Knowledge-graph RAG",
+      "level": "Practitioner",
+      "acmeSummary": "Product–symptom–policy graph",
+      "mappingFocus": "Neptune vs Cosmos DB",
+      "release": "",
+      "id": "w25-kg-rag"
+    },
+    {
+      "week": "w26",
+      "slug": "multi-agent-reference",
+      "pattern": "Multi-agent reference architecture",
+      "level": "Practitioner",
+      "acmeSummary": "End-to-end multi-agent map",
+      "mappingFocus": "End-to-end map",
+      "release": "**Acme v2 split**",
+      "id": "w26-multi-agent-reference"
+    },
+    {
+      "week": "w27",
+      "slug": "q2-retrospective",
+      "pattern": "Q2 retrospective + design challenge",
+      "level": "Practitioner",
+      "acmeSummary": "Multi-agent failure modes",
+      "mappingFocus": "Quarter round-up",
+      "release": "buffer",
+      "id": "w27-q2-retrospective"
+    },
+    {
+      "week": "w28",
+      "slug": "prompt-injection-defense",
+      "pattern": "Prompt injection defense",
+      "level": "Production",
+      "acmeSummary": "Sanitize customer email",
+      "mappingFocus": "Guardrails vs Prompt Shields",
+      "release": "",
+      "id": "w28-prompt-injection-defense"
+    },
+    {
+      "week": "w29",
+      "slug": "least-privilege-tools",
+      "pattern": "Least-privilege tools",
+      "level": "Production",
+      "acmeSummary": "Role-scoped tools",
+      "mappingFocus": "Scoped IAM / RBAC",
+      "release": "",
+      "id": "w29-least-privilege-tools"
+    },
+    {
+      "week": "w30",
+      "slug": "agent-identity",
+      "pattern": "Agent identity",
+      "level": "Production",
+      "acmeSummary": "Service principal + audit actor",
+      "mappingFocus": "AgentCore Identity vs Entra Agent ID",
+      "release": "",
+      "id": "w30-agent-identity"
+    },
+    {
+      "week": "w31",
+      "slug": "mcp-gateways",
+      "pattern": "MCP gateways",
+      "level": "Production",
+      "acmeSummary": "Central MCP gateway",
+      "mappingFocus": "Gateway patterns",
+      "release": "",
+      "id": "w31-mcp-gateways"
+    },
+    {
+      "week": "w32",
+      "slug": "offline-evals",
+      "pattern": "Offline evaluations",
+      "level": "Production",
+      "acmeSummary": "Golden refund/policy set",
+      "mappingFocus": "Eval datasets",
+      "release": "",
+      "id": "w32-offline-evals"
+    },
+    {
+      "week": "w33",
+      "slug": "online-evals",
+      "pattern": "Online evaluations",
+      "level": "Production",
+      "acmeSummary": "Production regression sampling",
+      "mappingFocus": "Production eval hooks",
+      "release": "",
+      "id": "w33-online-evals"
+    },
+    {
+      "week": "w34",
+      "slug": "otel-tracing",
+      "pattern": "OpenTelemetry tracing",
+      "level": "Production",
+      "acmeSummary": "Trace supervisor → tools",
+      "mappingFocus": "CloudWatch/X-Ray vs App Insights",
+      "release": "",
+      "id": "w34-otel-tracing"
+    },
+    {
+      "week": "w35",
+      "slug": "model-routing-cost",
+      "pattern": "Model routing & cost",
+      "level": "Production",
+      "acmeSummary": "Cache + tiered models",
+      "mappingFocus": "Caching, tiered models",
+      "release": "",
+      "id": "w35-model-routing-cost"
+    },
+    {
+      "week": "w36",
+      "slug": "reliability-fallbacks",
+      "pattern": "Reliability & fallbacks",
+      "level": "Production",
+      "acmeSummary": "Circuit breaker degraded mode",
+      "mappingFocus": "Circuit breakers",
+      "release": "",
+      "id": "w36-reliability-fallbacks"
+    },
+    {
+      "week": "w37",
+      "slug": "agent-cicd",
+      "pattern": "Agent CI/CD",
+      "level": "Production",
+      "acmeSummary": "Eval gates in pipeline",
+      "mappingFocus": "Pipeline gates",
+      "release": "",
+      "id": "w37-agent-cicd"
+    },
+    {
+      "week": "w38",
+      "slug": "managed-runtime-showdown",
+      "pattern": "AgentCore vs Foundry Agent Service",
+      "level": "Production",
+      "acmeSummary": "Managed runtime sketch",
+      "mappingFocus": "Managed runtime compare",
+      "release": "",
+      "id": "w38-managed-runtime-showdown"
+    },
+    {
+      "week": "w39",
+      "slug": "finance-workflow-reference",
+      "pattern": "Finance workflow reference",
+      "level": "Production",
+      "acmeSummary": "Refund → finance handoff",
+      "mappingFocus": "End-to-end map",
+      "release": "**Acme v3 split**",
+      "id": "w39-finance-workflow-reference"
+    },
+    {
+      "week": "w40",
+      "slug": "q3-retrospective",
+      "pattern": "Q3 retrospective + design challenge",
+      "level": "Production",
+      "acmeSummary": "Cost vs quality SLA",
+      "mappingFocus": "Quarter round-up",
+      "release": "buffer",
+      "id": "w40-q3-retrospective"
+    },
+    {
+      "week": "w41",
+      "slug": "procure-to-pay-agent",
+      "pattern": "Procure-to-pay agent",
+      "level": "Architect",
+      "acmeSummary": "Replacement-part PO",
+      "mappingFocus": "ERP APIs (fictional Acme)",
+      "release": "",
+      "id": "w41-procure-to-pay-agent"
+    },
+    {
+      "week": "w42",
+      "slug": "finance-reconciliation",
+      "pattern": "Finance reconciliation",
+      "level": "Architect",
+      "acmeSummary": "Refund batch reconcile",
+      "mappingFocus": "Batch + agent",
+      "release": "",
+      "id": "w42-finance-reconciliation"
+    },
+    {
+      "week": "w43",
+      "slug": "inventory-planning",
+      "pattern": "Inventory & planning",
+      "level": "Architect",
+      "acmeSummary": "Spares from ticket trends",
+      "mappingFocus": "Planning agents",
+      "release": "",
+      "id": "w43-inventory-planning"
+    },
+    {
+      "week": "w44",
+      "slug": "compliance-audit-agent",
+      "pattern": "Compliance & audit",
+      "level": "Architect",
+      "acmeSummary": "Immutable refund audit",
+      "mappingFocus": "Audit trails",
+      "release": "",
+      "id": "w44-compliance-audit-agent"
+    },
+    {
+      "week": "w45",
+      "slug": "erp-mcp-integration",
+      "pattern": "ERP integration via MCP",
+      "level": "Architect",
+      "acmeSummary": "ERP via MCP",
+      "mappingFocus": "SAP/D365 angles (generic)",
+      "release": "",
+      "id": "w45-erp-mcp-integration"
+    },
+    {
+      "week": "w46",
+      "slug": "agentic-erp-reference",
+      "pattern": "Agentic ERP reference architecture",
+      "level": "Architect",
+      "acmeSummary": "Full back-office map",
+      "mappingFocus": "Full ERP layer map",
+      "release": "**Acme v4 split**",
+      "id": "w46-agentic-erp-reference"
+    },
+    {
+      "week": "w47",
+      "slug": "governance-registry",
+      "pattern": "Agent governance registry",
+      "level": "Architect",
+      "acmeSummary": "Agent registry",
+      "mappingFocus": "Registry + policy",
+      "release": "F5 start",
+      "id": "w47-governance-registry"
+    },
+    {
+      "week": "w48",
+      "slug": "policy-enforcement",
+      "pattern": "Policy enforcement",
+      "level": "Architect",
+      "acmeSummary": "Fleet policy engine",
+      "mappingFocus": "OPA-style patterns",
+      "release": "F5",
+      "id": "w48-policy-enforcement"
+    },
+    {
+      "week": "w49",
+      "slug": "computer-use-agents",
+      "pattern": "Computer-use agents (legacy UI)",
+      "level": "Architect",
+      "acmeSummary": "ERP screen automation stub",
+      "mappingFocus": "Desktop automation patterns",
+      "release": "F5",
+      "id": "w49-computer-use-agents"
+    },
+    {
+      "week": "w50",
+      "slug": "audit-observability",
+      "pattern": "Audit & observability",
+      "level": "Architect",
+      "acmeSummary": "Fleet audit search",
+      "mappingFocus": "Immutable logs",
+      "release": "F5",
+      "id": "w50-audit-observability"
+    },
+    {
+      "week": "w51",
+      "slug": "multi-cloud-reference",
+      "pattern": "Multi-cloud reference",
+      "level": "Architect",
+      "acmeSummary": "AWS + Azure together",
+      "mappingFocus": "AWS + Azure together",
+      "release": "F5",
+      "id": "w51-multi-cloud-reference"
+    },
+    {
+      "week": "w52",
+      "slug": "year-retrospective",
+      "pattern": "Year in patterns",
+      "level": "Architect",
+      "acmeSummary": "Annual round-up",
+      "mappingFocus": "Annual round-up",
+      "release": "**F5 split**",
+      "id": "w52-year-retrospective"
+    }
+  ]
+}

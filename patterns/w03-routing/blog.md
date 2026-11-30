@@ -6,9 +6,31 @@ patternWeek: w03
 level: Foundation
 acmeStage: w03
 spineLayers: "1,2"
+readMinutes: 10
 ---
 
 When the w02 chain works, the next question is cost: should every ticket pay for the most capable model? Usually not. Routing sends the easy majority to a cheap, fast model and reserves the expensive one for cases that need it—after prompt chaining, not before.
+
+## TLDR
+
+- **Route after** classify + retrieve—intent is free signal for complexity.
+- Heuristics only in w03: length, keywords, intent=`other` → capable model.
+- Log route choice; measure quality per path before trusting the split.
+- **Next:** [Week 4 — Parallelization](/blog/w04-parallelization/).
+
+## What you will learn
+
+- How to split traffic across model tiers without a learned router.
+- Heuristic thresholds in the pattern sample vs the Acme spine.
+- Where API gateways and caching routers slot in later (w35).
+
+## Concepts
+
+| Term | Plain explanation | Why it matters |
+|------|-------------------|----------------|
+| **Model routing** | Pick fast vs capable model per request | Cost and latency trade-off |
+| **Heuristic** | Rule-based score, no ML router | Cheap, auditable—good for Foundation quarter |
+| **Capable model** | Higher-quality, slower deployment | Reserved for disputes and long questions |
 
 ## Prerequisites
 
@@ -29,6 +51,10 @@ Route after classify and retrieve, not before. The intent label is a free signal
 5. Answer with the intent prompt and the retrieved context.
 6. Log the chosen route. Track quality per path before you trust the split.
 
+## Architecture
+
+After classify and retrieve, a **router** scores complexity and selects the model tier. The answer step reuses the w02 intent prompts. Instrument `route=fast|capable` on every trace. Logical diagram at top of this lesson; AWS often uses two Bedrock profiles or provisioned vs on-demand; Azure uses separate chat deployments behind the same orchestrator.
+
 The heuristics stay small. The isolated sample (`patterns/w03-routing/code/core/pattern.py`) uses `is_complex()`: True when the question is longer than 15 words or contains "dispute". The Acme spine (`projects/acme-support/core/support.py`) uses `_is_complex(question, intent)`: True when intent is `"other"`, when the question is longer than 18 words, or when it contains "dispute" or "exception". The thresholds differ on purpose—the spine sees an intent label, the sample does not.
 
 ## Scenario ladder
@@ -47,7 +73,7 @@ This week ships the heuristic router; a learned router or gateway and a fast→c
 - Volume is low. Premium-everywhere is cheaper than the engineering time to tune heuristics.
 - Compliance pins one model version for every request.
 
-## Apply it to Acme
+## Try it
 
 Stage w03 adds `route_and_answer()` to `projects/acme-support/core/support.py`. It classifies intent, retrieves context, then `_is_complex(question, intent)` selects `CapableMockLLM` or `FastMockLLM` before `answer_for_intent()` runs. The tool-blocking rule carries over from w02.
 
@@ -105,6 +131,10 @@ Before production, walk the [Production Readiness Checklist](/production-readine
 - [w02 prompt chaining](/blog/w02-prompt-chaining/) — the chain this pattern routes on
 - Anthropic — building effective agents (pattern maturity ladder)
 - AWS Bedrock and Azure Foundry documentation (verify current service names)
+
+## Next week
+
+[Week 4 — Parallelization](/blog/w04-parallelization/): run independent lookups together, then one answer call.
 
 ## Disclaimer
 

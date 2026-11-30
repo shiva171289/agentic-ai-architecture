@@ -16,6 +16,10 @@ Apply `_shared/ground-rules.md` strictly.
 - [ ] Code matches blog claims; tests mentioned if present
 - [ ] AWS/Azure service names current (or flagged uncertain)
 - [ ] ADR includes "when NOT to use"
+- [ ] Blog has **TLDR**, **Concepts** table, and **Architecture** section referencing `diagram.mmd`
+- [ ] No acronym used without plain-English first mention in Concepts or body
+- [ ] No paragraph block longer than ~8 lines without a break (heading, list, table)
+- [ ] **Next week** or course map link present at end of blog
 
 ## Output
 

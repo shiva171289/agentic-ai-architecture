@@ -38,14 +38,27 @@ Runbooks, setup steps, and “how to” sections in blogs must follow [hermes/CO
 
 ## Blog structure
 
-1. Context & constraints
-2. Pattern explanation
-3. When **not** to use it
-4. Reference implementation walkthrough
-5. AWS mapping
-6. Azure mapping
-7. Production checklist pointers
-8. Further reading (links)
+1. **TLDR** — 3–5 bullets (also works as `## TLDR` for site callout styling)
+2. **What you will learn** — outcomes tied to skills map pillars
+3. **Concepts** — table: Term | Plain explanation | Why it matters
+4. Context & constraints (Acme story)
+5. Pattern explanation (analogy, then technical steps)
+6. **Architecture** — reference the week diagram; walk each box/arrow
+7. When **not** to use it
+8. **Try it** — Acme stage + commands (ASD-STE100 for steps only)
+9. Architect's notebook table
+10. Reference implementation
+11. AWS mapping
+12. Azure mapping
+13. Production checklist pointers
+14. **Next week** link
+15. Further reading (links)
+
+## Pedagogy
+
+- Define each technical term in plain English on first use, then bold the term.
+- No more than ~120 words before a heading, table, diagram reference, or callout.
+- One short analogy per major section (see Start Here tone).
 
 ## Disclaimer (footer)
 

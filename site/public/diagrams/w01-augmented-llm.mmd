@@ -1,0 +1,12 @@
+flowchart TB
+  user[User]
+  orch[Orchestrator]
+  rag[Retrieval]
+  llm[LLM]
+  tools[Tools]
+  user --> orch
+  orch --> rag
+  rag --> orch
+  orch --> llm
+  llm --> orch
+  orch --> tools

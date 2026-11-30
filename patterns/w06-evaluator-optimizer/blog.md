@@ -6,9 +6,31 @@ patternWeek: w06
 level: Foundation
 acmeStage: w06
 spineLayers: "3"
+readMinutes: 14
 ---
 
 Every pattern so far makes a fixed number of model calls and ships whatever the last one returns. This week adds the step that was missing: a second call whose only job is to grade the draft against a named criterion, and a generator that rewrites from that critique.
+
+## TLDR
+
+- **Evaluator-optimizer** = generate draft → critic grades against policy → rewrite (cap iterations).
+- Needs **clear criteria** and proof that iteration helps—else it is unverified cost.
+- Ground critiques in **tools/policy rows**, not only the model re-reading itself (CRITIC insight).
+- **Next:** [Course map](/course/) for week 7 (ReAct) when published.
+
+## What you will learn
+
+- How Layer 3 evals can live inside the request path.
+- Differences between Self-Refine, Reflexion, and tool-grounded critics.
+- Stop rules and iteration caps for production cost control.
+
+## Concepts
+
+| Term | Plain explanation | Why it matters |
+|------|-------------------|----------------|
+| **Generator** | Model that drafts the customer-facing reply | First pass quality still matters |
+| **Critic / evaluator** | Second call that returns pass/fail + violations | Must cite named criteria |
+| **Optimizer** | Generator rewrite from critique only | Avoid full regen when one clause failed |
 
 ## Prerequisites
 
@@ -44,6 +66,10 @@ The cap belongs in code, not in a prompt. In the sample it is `DEFAULT_MAX_REWRI
 
 And the judge is a new failure surface, not a safety net. LLM-as-a-judge (arXiv 2306.05685) documents position, verbosity and self-enhancement biases. A 2026 study of fourteen non-generative System-1 judges (arXiv 2611.00505) finds instruction injection flips 17–49% of correct verdicts for nine of them. In a support flow the draft contains customer-supplied text, so the critic inherits the prompt-injection problem one step earlier than w28 addresses it.
 
+## Architecture
+
+Context from earlier weeks feeds the **generator**. The **critic** call receives the draft plus external policy rows (not draft-only self-grading). On violations, the **optimizer** pass rewrites only cited spans. Enforce `MAX_REWRITES` in orchestration code. The lesson diagram shows the loop; deploy generator and critic as separate model endpoints for metering.
+
 ## Scenario ladder
 
 | Variant | Need | This week | Ships |
@@ -66,7 +92,7 @@ Only the middle row ships this week. The rest need evidence that w06 does not ye
 - **The latency budget is hard.** An inline critic adds at least one round trip to every reply; a failing draft adds two.
 - **Nobody will read the verdicts.** If the score is emitted and never sampled or alerted on, the loop is a cost with no feedback. What an online eval hook should *do* on a low score — sampling rate, threshold, block or escalate — is still an open question; no source in this week's corpus defines it.
 
-## Apply it to Acme
+## Try it
 
 The w06 increment is one file, `projects/acme-support/core/critic.py`, on top of the w05 orchestrator:
 
@@ -138,6 +164,10 @@ Before this pattern goes near a customer reply, walk the [Production Readiness C
 - Reflexion: Language Agents with Verbal Reinforcement Learning: https://arxiv.org/abs/2303.11366
 - CRITIC: LLMs Can Self-Correct with Tool-Interactive Critiquing: https://arxiv.org/abs/2305.11738
 - Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena: https://arxiv.org/abs/2306.05685
+
+## Next week
+
+When [Week 7 — ReAct](/course/) publishes, continue the Foundation quarter with tool loops.
 
 ## Disclaimer
 

@@ -4,6 +4,8 @@ Think of this site as a **52-week course** in building AI helpers for a fictiona
 
 You do not need cloud accounts to follow along. The sample code in the GitHub repo runs on your laptop with tests only.
 
+**Open the [course map](/course/)** to see all 52 weeks, which lessons are published, and links to GitHub pattern code.
+
 ## Quick vocabulary (with examples)
 
 | Term | Simple idea | Example |
@@ -32,7 +34,7 @@ Imagine Acme’s support desk maturing over a year:
 
 Start reading with [Week 1 — Augmented LLM](/blog/w01-augmented-llm/). That pattern is “search docs, then answer”—the gentlest on-ramp before full agents.
 
-**Browse by topic:** [Retrieval ladder](topics/retrieval-ladder.md) · [All topics](topics/README.md) · [Build journey](journeys/build.md) · [Five-layer spine](../framework/five-layer-spine.md) · [52-week calendar](calendar.md).
+**Browse:** [Course map](/course/) · [Production checklist](/production-readiness-checklist/) · [AI Architect skills map](/ai-architect-skills-map/) · [Five-layer spine on GitHub](https://github.com/shiva171289/agentic-ai-architecture/blob/main/framework/five-layer-spine.md) · [52-week calendar on GitHub](https://github.com/shiva171289/agentic-ai-architecture/blob/main/content/calendar.md).
 
 Want to run the code? Open the [Acme Support repo folder](https://github.com/shiva171289/agentic-ai-architecture/tree/main/projects/acme-support) and follow the steps in **What to do next** below.
 
@@ -55,9 +57,10 @@ Track skills with the [AI Architect skills map](/ai-architect-skills-map/) again
 
 Follow these steps on your machine:
 
-1. Skim the [production readiness checklist](/production-readiness-checklist/) (what “ready for real users” looks like).
-2. Read [Week 1 — Augmented LLM](/blog/w01-augmented-llm/).
-3. Clone [the GitHub repository](https://github.com/shiva171289/agentic-ai-architecture), open `projects/acme-support/`, then run:
+1. Open the [course map](/course/) and bookmark it.
+2. Skim the [production readiness checklist](/production-readiness-checklist/) (what “ready for real users” looks like).
+3. Read [Week 1 — Augmented LLM](/blog/w01-augmented-llm/).
+4. Clone [the GitHub repository](https://github.com/shiva171289/agentic-ai-architecture), open `projects/acme-support/`, then run:
 
 ```bash
 uv sync --extra dev && uv run pytest

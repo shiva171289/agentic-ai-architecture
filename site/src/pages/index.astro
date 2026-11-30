@@ -2,11 +2,16 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { buttondownUsername, siteTagline, githubRepo } from "../site-config";
+import { calendarWeeks, getPublishedIds } from "../lib/course";
 
 const base = import.meta.env.BASE_URL;
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const published = getPublishedIds(posts);
+const latest = posts[0];
+const chapterPreview = calendarWeeks.filter((w) => /^w0[1-9]$|^w1[0-3]$/.test(w.week));
+
 const newsletterAction =
   buttondownUsername && !buttondownUsername.startsWith("YOUR_")
     ? `https://buttondown.com/api/emails/embed-subscribe/${buttondownUsername}`
@@ -22,14 +27,75 @@ const newsletterAction =
     </p>
     <div class="hero__actions">
       <a class="btn btn--primary" href={`${base}start-here/`}>Start Here</a>
+      <a class="btn btn--primary" href={`${base}course/`}>Course map</a>
       <a class="btn btn--secondary" href={`${base}blog/w01-augmented-llm/`}>Week 1 pattern</a>
-      <a class="btn btn--secondary" href={githubRepo}>GitHub</a>
     </div>
   </section>
+
+  <section aria-labelledby="how-to-follow">
+    <h2 id="how-to-follow">How to follow the course</h2>
+    <ol class="steps-strip">
+      <li>
+        <span class="steps-strip__num">1</span>
+        <p><strong><a href={`${base}start-here/`}>Start Here</a></strong> — vocabulary, Acme storyline, and level ladder.</p>
+      </li>
+      <li>
+        <span class="steps-strip__num">2</span>
+        <p><strong><a href={`${base}course/`}>Course map</a></strong> — all 52 weeks; open any published lesson.</p>
+      </li>
+      <li>
+        <span class="steps-strip__num">3</span>
+        <p><strong><a href={`${base}blog/w01-augmented-llm/`}>Week 1</a></strong> — augmented LLM (search, then answer).</p>
+      </li>
+    </ol>
+  </section>
+
+  {
+    latest && (
+      <section class="continue-card">
+        <h2>Continue learning</h2>
+        <div class="card">
+          <a href={`${base}blog/${latest.id}/`}>
+            <p class="card__title">{latest.data.title}</p>
+            <div class="card__meta">
+              {latest.data.patternWeek && <span class="badge">{latest.data.patternWeek}</span>}
+              {latest.data.level && <span class="badge badge--muted">{latest.data.level}</span>}
+            </div>
+          </a>
+        </div>
+      </section>
+    )
+  }
 
   <p class="disclaimer">
     Views and examples are my own, for learning purposes, and do not represent my employer.
   </p>
+
+  <h2>Acme v1 preview (weeks 1–13)</h2>
+  <div class="course-table-wrap">
+    <table class="course-table">
+      <thead>
+        <tr><th>Week</th><th>Pattern</th><th>Lesson</th></tr>
+      </thead>
+      <tbody>
+        {
+          chapterPreview.map((w) => (
+            <tr>
+              <td><span class="badge">{w.week}</span></td>
+              <td>{w.pattern}</td>
+              <td>
+                {published.has(w.id) ? (
+                  <a href={`${base}blog/${w.id}/`}>Read</a>
+                ) : (
+                  <span class="meta">Coming soon</span>
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 
   <h2>Latest patterns</h2>
   <ul class="card-grid">
@@ -47,12 +113,11 @@ const newsletterAction =
     ))}
   </ul>
 
-  <h2>Resources</h2>
+  <h2>Reference</h2>
   <ul class="resource-grid">
-    <li><a href={`${base}start-here/`}>Start Here</a> — primer and Acme storyline</li>
-    <li><a href={`${base}ai-architect-skills-map/`}>AI Architect skills map</a></li>
     <li><a href={`${base}production-readiness-checklist/`}>Production readiness checklist</a></li>
-    <li><a href={githubRepo}>Hub repository</a> — includes <code>projects/acme-support/</code></li>
+    <li><a href={`${base}ai-architect-skills-map/`}>AI Architect skills map</a></li>
+    <li><a href={githubRepo}>GitHub</a> — <code>projects/acme-support/</code></li>
   </ul>
 
   {newsletterAction ? (

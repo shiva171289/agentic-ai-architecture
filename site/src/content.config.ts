@@ -10,6 +10,9 @@ const blog = defineCollection({
     patternWeek: z.string().optional(),
     level: z.string().optional(),
     acmeStage: z.string().optional(),
+    readMinutes: z.number().optional(),
+    tldr: z.string().optional(),
+    diagramSlug: z.string().optional(),
   }),
 });
 

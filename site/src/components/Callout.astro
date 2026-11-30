@@ -1,0 +1,21 @@
+---
+interface Props {
+  variant?: "tldr" | "prereq" | "caution" | "tip";
+  title?: string;
+}
+
+const { variant = "tip", title } = Astro.props;
+const labels: Record<string, string> = {
+  tldr: "TLDR",
+  prereq: "Before you start",
+  caution: "When not to use",
+  tip: "Note",
+};
+---
+
+<div class:list={["callout", `callout--${variant}`]}>
+  {title ? <p class="callout__label">{title}</p> : <p class="callout__label">{labels[variant]}</p>}
+  <div class="callout__body">
+    <slot />
+  </div>
+</div>

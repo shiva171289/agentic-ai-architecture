@@ -1,6 +1,14 @@
 ---
 import { getCollection, render } from "astro:content";
-import Base from "../../layouts/Base.astro";
+import LessonLayout from "../../layouts/LessonLayout.astro";
+import WeekHero from "../../components/WeekHero.astro";
+import DiagramFigure from "../../components/DiagramFigure.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import CourseSidebar from "../../components/CourseSidebar.astro";
+import LessonNav from "../../components/LessonNav.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getPublishedIds, getWeekNeighbors } from "../../lib/course";
+import { githubBlob } from "../../site-config";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -11,23 +19,67 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const base = import.meta.env.BASE_URL;
+const { Content, headings } = await render(post);
 const desc = post.data.description ?? post.data.title;
+const diagramSlug = post.data.diagramSlug ?? post.id;
+const ogImage = `${base}og/${post.data.patternWeek ?? "w01"}.svg`;
+
+const allPosts = await getCollection("blog");
+const published = getPublishedIds(allPosts);
+const { prev, next } = getWeekNeighbors(post.id, published);
+const publishedList = [...published];
+
+const readMinutes =
+  post.data.readMinutes ??
+  Math.max(5, Math.round((post.body?.length ?? 4000) / 1200));
 ---
 
-<Base title={post.data.title} description={desc} narrow>
+<LessonLayout title={post.data.title} description={desc} ogImage={ogImage}>
+  <CourseSidebar slot="sidebar" currentId={post.id} publishedIds={publishedList} />
+
+  <Breadcrumb
+    slot="breadcrumb"
+    items={[
+      { href: "/", label: "Home" },
+      { href: "course/", label: "Course" },
+      { label: post.data.patternWeek ?? post.id },
+    ]}
+  />
+
+  <WeekHero
+    slot="hero"
+    title={post.data.title}
+    description={desc}
+    pubDate={post.data.pubDate}
+    patternWeek={post.data.patternWeek}
+    level={post.data.level}
+    acmeStage={post.data.acmeStage}
+    readMinutes={readMinutes}
+  />
+
+  <DiagramFigure
+    slot="diagram"
+    slug={diagramSlug}
+    caption={`Logical view — ${post.data.patternWeek ?? ""} ${post.data.title}`}
+  />
+
+  <TableOfContents slot="toc" headings={headings} />
+
   <article>
-    <header class="post-header">
-      <h1>{post.data.title}</h1>
-      <p class="meta">{post.data.pubDate.toISOString().slice(0, 10)}</p>
-      <div class="post-badges">
-        {post.data.patternWeek && <span class="badge">{post.data.patternWeek}</span>}
-        {post.data.level && <span class="badge badge--muted">{post.data.level}</span>}
-        {post.data.acmeStage && (
-          <span class="badge badge--muted">Acme {post.data.acmeStage}</span>
-        )}
-      </div>
-    </header>
     <Content />
   </article>
-</Base>
+
+  <div slot="footer" class="lesson-footer">
+    <div class="lesson-github-links">
+      <p class="meta">Source on GitHub</p>
+      <ul>
+        <li><a href={githubBlob(`patterns/${post.id}/adr.md`)}>ADR</a></li>
+        <li><a href={githubBlob(`patterns/${post.id}/code/`)}>Pattern code</a></li>
+        <li><a href={githubBlob(`patterns/${post.id}/diagram.mmd`)}>diagram.mmd</a></li>
+        <li><a href={githubBlob("projects/acme-support/")}>Acme Support</a></li>
+      </ul>
+    </div>
+    <LessonNav prev={prev} next={next} />
+  </div>
+</LessonLayout>
