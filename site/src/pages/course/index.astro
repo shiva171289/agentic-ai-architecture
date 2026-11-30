@@ -108,25 +108,28 @@ const publishedList = calendarWeeks.filter((w) => published.has(w.id));
       </tbody>
     </table>
   </div>
-</Base>
 
-<script>
-  const filters = document.getElementById("level-filters");
-  const table = document.getElementById("course-table");
-  if (filters && table) {
-    filters.addEventListener("click", (e) => {
-      const btn = (e.target as HTMLElement).closest("button[data-level]");
-      if (!btn) return;
-      const level = btn.getAttribute("data-level");
-      filters.querySelectorAll("button").forEach((b) => {
-        b.classList.remove("border-accent", "bg-accent/10", "is-active");
+  <script is:inline>
+    function wireCourseLevelFilters() {
+      const filters = document.getElementById("level-filters");
+      const table = document.getElementById("course-table");
+      if (!filters || !table || filters.dataset.wired === "1") return;
+      filters.dataset.wired = "1";
+      filters.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-level]");
+        if (!btn) return;
+        const level = btn.getAttribute("data-level");
+        filters.querySelectorAll("button").forEach((b) => {
+          b.classList.remove("border-accent", "bg-accent/10", "is-active");
+        });
+        btn.classList.add("border-accent", "bg-accent/10", "is-active");
+        table.querySelectorAll("tbody tr").forEach((row) => {
+          const rowLevel = row.getAttribute("data-level");
+          row.hidden = level !== "all" && rowLevel !== level;
+        });
       });
-      btn.classList.add("border-accent", "bg-accent/10", "is-active");
-      table.querySelectorAll("tbody tr").forEach((row) => {
-        const r = row as HTMLElement;
-        const rowLevel = r.getAttribute("data-level");
-        r.hidden = level !== "all" && rowLevel !== level;
-      });
-    });
-  }
-</script>
+    }
+    wireCourseLevelFilters();
+    document.addEventListener("astro:page-load", wireCourseLevelFilters);
+  </script>
+</Base>
