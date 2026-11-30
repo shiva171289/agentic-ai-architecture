@@ -8,7 +8,7 @@ const { Content } = await render(page);
 ---
 
 <Base title={page.data.title} description={page.data.description}>
-  <article>
+  <article class="prose prose-stone lg:prose-lg max-w-none dark:prose-invert prose-headings:font-serif">
     <Content />
   </article>
 </Base>

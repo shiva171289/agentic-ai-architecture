@@ -1,0 +1,13 @@
+flowchart TB
+  req[Customer request]
+  plan[Planner LLM]
+  appr[Human approve plan]
+  store[(Approved plan store)]
+  exec[Executor steps]
+  tool[Tools read-only then gated write]
+  req --> plan --> appr --> store
+  store --> exec
+  exec --> tool
+  tool --> exec
+%% AWS: plan in DynamoDB; Step Functions executes steps
+%% Azure: Durable orchestrator; plan in orchestration state

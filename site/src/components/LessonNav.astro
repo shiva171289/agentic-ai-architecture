@@ -11,20 +11,26 @@ const base = import.meta.env.BASE_URL;
 ---
 
 {(prev || next) && (
-  <nav class="lesson-nav" aria-label="Adjacent weeks">
+  <nav class="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start" aria-label="Adjacent weeks">
     {prev ? (
-      <a class="lesson-nav__link lesson-nav__link--prev" href={`${base}blog/${prev.id}/`}>
-        <span class="lesson-nav__label">Previous</span>
-        <span class="lesson-nav__title">{prev.week} · {prev.pattern}</span>
+      <a class="card-surface text-left no-underline" href={`${base}blog/${prev.id}/`}>
+        <span class="block text-xs font-semibold uppercase tracking-wide text-muted">Previous</span>
+        <span class="mt-1 block font-semibold text-stone-900 dark:text-stone-50">
+          {prev.week} · {prev.pattern}
+        </span>
       </a>
     ) : (
       <span />
     )}
-    <a class="lesson-nav__center" href={`${base}course/`}>Course map</a>
+    <a class="self-center text-center text-sm font-medium text-accent hover:text-accent-hover" href={`${base}course/`}>
+      Course map
+    </a>
     {next ? (
-      <a class="lesson-nav__link lesson-nav__link--next" href={`${base}blog/${next.id}/`}>
-        <span class="lesson-nav__label">Next</span>
-        <span class="lesson-nav__title">{next.week} · {next.pattern}</span>
+      <a class="card-surface text-right no-underline sm:text-right" href={`${base}blog/${next.id}/`}>
+        <span class="block text-xs font-semibold uppercase tracking-wide text-muted">Next</span>
+        <span class="mt-1 block font-semibold text-stone-900 dark:text-stone-50">
+          {next.week} · {next.pattern}
+        </span>
       </a>
     ) : (
       <span />

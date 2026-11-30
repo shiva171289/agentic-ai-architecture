@@ -1,0 +1,5 @@
+[
+  {"from": "product:widget-pro", "rel": "symptom", "to": "symptom:overheating"},
+  {"from": "symptom:overheating", "rel": "policy", "to": "policy:return-within-30"},
+  {"from": "product:widget-pro", "rel": "sku", "to": "sku:WIDGET-PRO-01"}
+]

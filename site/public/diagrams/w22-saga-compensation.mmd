@@ -1,0 +1,6 @@
+flowchart TB
+  s1[Charge]
+  s2[Ship]
+  c1[Compensate charge]
+  s1 --> s2
+  s2 -.->|fail| c1

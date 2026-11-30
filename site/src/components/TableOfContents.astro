@@ -7,22 +7,70 @@ interface Heading {
 
 interface Props {
   headings: Heading[];
+  tocId?: string;
 }
 
-const { headings } = Astro.props;
+const { headings, tocId = "lesson-toc" } = Astro.props;
 const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
-const base = import.meta.env.BASE_URL;
 ---
 
 {items.length > 0 && (
-  <nav class="toc" aria-label="On this page">
-    <p class="toc__title">On this page</p>
-    <ol class="toc__list">
+  <nav class="toc" aria-label="On this page" data-toc-root={tocId} id={tocId}>
+    <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">On this page</p>
+    <ol class="m-0 list-none space-y-0.5 p-0">
       {items.map((h) => (
         <li class:list={{ "toc__item--h3": h.depth === 3 }}>
-          <a href={`#${h.slug}`}>{h.text}</a>
+          <a
+            href={`#${h.slug}`}
+            class:list={["toc-link", { "toc-link--h3": h.depth === 3 }]}
+            data-toc-slug={h.slug}
+          >
+            {h.text}
+          </a>
         </li>
       ))}
     </ol>
   </nav>
 )}
+
+<script>
+  function wireToc(root: HTMLElement | null) {
+    if (!root) return;
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("a[data-toc-slug]")];
+    if (!links.length) return;
+
+    const slugToLink = new Map(links.map((a) => [a.dataset.tocSlug ?? "", a]));
+    const headings = links
+      .map((a) => document.getElementById(a.dataset.tocSlug ?? ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const setActive = (slug: string) => {
+      links.forEach((a) => a.classList.toggle("is-active", a.dataset.tocSlug === slug));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+
+    headings.forEach((h) => observer.observe(h));
+
+    links.forEach((a) => {
+      a.addEventListener("click", () => {
+        if (a.dataset.tocSlug) setActive(a.dataset.tocSlug);
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-toc-root]").forEach(wireToc);
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-toc-root]").forEach(wireToc);
+  });
+</script>

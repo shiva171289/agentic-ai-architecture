@@ -12,17 +12,19 @@ interface Props {
 const { title, description, pubDate, patternWeek, level, acmeStage, readMinutes } = Astro.props;
 ---
 
-<header class="week-hero">
-  <p class="week-hero__kicker">Pattern of the week</p>
-  <h1 class="week-hero__title">{title}</h1>
-  {description && <p class="week-hero__desc">{description}</p>}
-  <div class="week-hero__meta">
-    {pubDate && <span class="meta">{pubDate.toISOString().slice(0, 10)}</span>}
-    {readMinutes && <span class="meta">{readMinutes} min read</span>}
-    <div class="post-badges">
-      {patternWeek && <span class="badge">{patternWeek}</span>}
-      {level && <span class="badge badge--muted">{level}</span>}
-      {acmeStage && <span class="badge badge--muted">Acme {acmeStage}</span>}
-    </div>
+<header class="-mx-4 mb-8 rounded-2xl border border-stone-200/80 bg-gradient-to-br from-stone-50 to-paper px-6 py-8 sm:-mx-0 sm:px-8 dark:border-border-dark dark:from-elevated-dark dark:to-paper-dark">
+  <p class="m-0 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Pattern of the week</p>
+  <h1 class="mt-2 mb-4 font-serif text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl lg:text-[2.5rem] dark:text-stone-50">
+    {title}
+  </h1>
+  {description && (
+    <p class="m-0 max-w-3xl text-lg leading-relaxed text-stone-600 dark:text-stone-300">{description}</p>
+  )}
+  <div class="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
+    {pubDate && <span>{pubDate.toISOString().slice(0, 10)}</span>}
+    {readMinutes && <span>{readMinutes} min read</span>}
+    {patternWeek && <span class="badge">{patternWeek}</span>}
+    {level && <span class="badge badge-muted">{level}</span>}
+    {acmeStage && <span class="badge badge-muted">Acme {acmeStage}</span>}
   </div>
 </header>

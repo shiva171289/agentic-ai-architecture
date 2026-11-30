@@ -1,0 +1,6 @@
+flowchart TB
+  m[Model tool_use]
+  val[Schema validator]
+  allow[Allowlist check]
+  fn[Tool handler]
+  m --> val --> allow --> fn

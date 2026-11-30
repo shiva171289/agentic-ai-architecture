@@ -1,0 +1,8 @@
+flowchart TB
+  turn[Turn]
+  gate{Need search?}
+  rag[RAG retrieve]
+  ans[Answer]
+  turn --> gate
+  gate -->|yes| rag --> ans
+  gate -->|no| ans
