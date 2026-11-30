@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { rehypeBaseUrl } from "./src/rehype-base-url.mjs";
 import { rehypeCallouts } from "./src/rehype-callouts.mjs";
+import { rehypeExternalLinks } from "./src/rehype-external-links.mjs";
 import rehypeSlug from "rehype-slug";
 
 const base = "/agentic-ai-architecture/";
@@ -18,6 +19,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    rehypePlugins: [rehypeSlug, rehypeCallouts, [rehypeBaseUrl, base]],
+    rehypePlugins: [rehypeSlug, rehypeCallouts, rehypeExternalLinks, [rehypeBaseUrl, base]],
   },
 });

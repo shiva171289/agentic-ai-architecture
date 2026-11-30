@@ -71,10 +71,10 @@ const readMinutes =
     <div class="mb-8">
       <p class="text-sm text-muted">Source on GitHub</p>
       <ul class="m-0 mt-2 flex list-none flex-wrap gap-4 p-0 text-sm">
-        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/adr.md`)}>ADR</a></li>
-        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/code/`)}>Pattern code</a></li>
-        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/diagram.mmd`)}>diagram.mmd</a></li>
-        <li><a class="text-accent hover:text-accent-hover" href={githubBlob("projects/acme-support/")}>Acme Support</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/adr.md`)} target="_blank" rel="noopener noreferrer">ADR</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/code/`)} target="_blank" rel="noopener noreferrer">Pattern code</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/diagram.mmd`)} target="_blank" rel="noopener noreferrer">diagram.mmd</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob("projects/acme-support/")} target="_blank" rel="noopener noreferrer">Acme Support</a></li>
       </ul>
     </div>
     <LessonNav prev={prev} next={next} />
