@@ -4,7 +4,6 @@ import LessonLayout from "../../layouts/LessonLayout.astro";
 import WeekHero from "../../components/WeekHero.astro";
 import DiagramFigure from "../../components/DiagramFigure.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
-import CourseSidebar from "../../components/CourseSidebar.astro";
 import LessonNav from "../../components/LessonNav.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { getPublishedIds, getWeekNeighbors } from "../../lib/course";
@@ -19,16 +18,15 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const base = import.meta.env.BASE_URL;
 const { Content, headings } = await render(post);
 const desc = post.data.description ?? post.data.title;
 const diagramSlug = post.data.diagramSlug ?? post.id;
+const base = import.meta.env.BASE_URL;
 const ogImage = `${base}og/${post.data.patternWeek ?? "w01"}.svg`;
 
 const allPosts = await getCollection("blog");
 const published = getPublishedIds(allPosts);
 const { prev, next } = getWeekNeighbors(post.id, published);
-const publishedList = [...published];
 
 const readMinutes =
   post.data.readMinutes ??
@@ -36,13 +34,11 @@ const readMinutes =
 ---
 
 <LessonLayout title={post.data.title} description={desc} ogImage={ogImage}>
-  <CourseSidebar slot="sidebar" currentId={post.id} publishedIds={publishedList} />
-
   <Breadcrumb
     slot="breadcrumb"
     items={[
       { href: "/", label: "Home" },
-      { href: "course/", label: "Course" },
+      { href: "/course/", label: "Course" },
       { label: post.data.patternWeek ?? post.id },
     ]}
   />
@@ -64,20 +60,21 @@ const readMinutes =
     caption={`Logical view — ${post.data.patternWeek ?? ""} ${post.data.title}`}
   />
 
-  <TableOfContents slot="toc" headings={headings} />
+  <TableOfContents slot="toc" headings={headings} tocId="lesson-toc-desktop" />
+  <TableOfContents slot="toc-mobile" headings={headings} tocId="lesson-toc-mobile" />
 
-  <article>
+  <article class="prose prose-stone lg:prose-lg max-w-none dark:prose-invert prose-headings:font-serif prose-a:text-accent hover:prose-a:text-accent-hover">
     <Content />
   </article>
 
-  <div slot="footer" class="lesson-footer">
-    <div class="lesson-github-links">
-      <p class="meta">Source on GitHub</p>
-      <ul>
-        <li><a href={githubBlob(`patterns/${post.id}/adr.md`)}>ADR</a></li>
-        <li><a href={githubBlob(`patterns/${post.id}/code/`)}>Pattern code</a></li>
-        <li><a href={githubBlob(`patterns/${post.id}/diagram.mmd`)}>diagram.mmd</a></li>
-        <li><a href={githubBlob("projects/acme-support/")}>Acme Support</a></li>
+  <div slot="footer">
+    <div class="mb-8">
+      <p class="text-sm text-muted">Source on GitHub</p>
+      <ul class="m-0 mt-2 flex list-none flex-wrap gap-4 p-0 text-sm">
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/adr.md`)}>ADR</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/code/`)}>Pattern code</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob(`patterns/${post.id}/diagram.mmd`)}>diagram.mmd</a></li>
+        <li><a class="text-accent hover:text-accent-hover" href={githubBlob("projects/acme-support/")}>Acme Support</a></li>
       </ul>
     </div>
     <LessonNav prev={prev} next={next} />

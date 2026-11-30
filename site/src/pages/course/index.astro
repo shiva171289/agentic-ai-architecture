@@ -9,54 +9,69 @@ const posts = await getCollection("blog");
 const published = getPublishedIds(posts);
 
 const levels = ["Foundation", "Practitioner", "Production", "Architect"];
+const publishedList = calendarWeeks.filter((w) => published.has(w.id));
 ---
 
 <Base title="52-week course map" description="All agentic AI architecture patterns by week, level, and Acme storyline chapter.">
-  <section class="course-hero">
-    <h1>Course map</h1>
-    <p class="hero__lede">
+  <section class="mb-10">
+    <h1 class="font-serif text-4xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Course map</h1>
+    <p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-300">
       Fifty-two weekly patterns, one evolving <strong>Acme Support</strong> codebase. Published lessons link to the blog; upcoming weeks show as coming soon.
     </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href={`${base}start-here/`}>Start Here</a>
-      <a class="btn btn--secondary" href={`${base}blog/w01-augmented-llm/`}>Week 1 lesson</a>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={`${base}start-here/`}>Start Here</a>
+      <a class="btn btn-secondary" href={`${base}blog/w01-augmented-llm/`}>Week 1 lesson</a>
     </div>
   </section>
 
-  <section class="course-chapters" aria-label="Story chapters">
-    <h2>Acme storyline chapters</h2>
-    <ul class="chapter-pills">
+  <section class="mb-10" aria-label="Story chapters">
+    <h2 class="font-serif text-xl font-semibold">Acme storyline chapters</h2>
+    <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
       {chapterLabels.map((c) => (
-        <li>
-          <span class="badge">{c.label}</span> {c.weeks}
+        <li class="rounded-full border border-stone-200/80 bg-elevated px-4 py-2 text-sm dark:border-border-dark dark:bg-elevated-dark">
+          <span class="badge">{c.label}</span> <span class="text-muted">{c.weeks}</span>
         </li>
       ))}
     </ul>
   </section>
 
+  {publishedList.length > 0 && (
+    <section class="mb-10">
+      <h2 class="font-serif text-xl font-semibold">Published — quick open</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {publishedList.map((w) => (
+          <a class="card-surface block no-underline" href={`${base}blog/${w.id}/`}>
+            <span class="badge">{w.week}</span>
+            <p class="mt-1 font-semibold text-stone-900 dark:text-stone-50">{w.pattern}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section aria-label="Filter by level">
-    <h2>All weeks</h2>
-    <p class="meta">Use your browser find (Ctrl+F) to jump to a pattern name.</p>
-    <div class="course-filters" id="level-filters">
-      <button type="button" class="btn btn--secondary is-active" data-level="all">All</button>
+    <h2 class="font-serif text-xl font-semibold">All weeks</h2>
+    <p class="mt-2 text-sm text-muted">Use your browser find (Ctrl+F) to jump to a pattern name.</p>
+    <div class="mt-4 flex flex-wrap gap-2" id="level-filters">
+      <button type="button" class="btn btn-secondary is-active border-accent bg-accent/10" data-level="all">All</button>
       {levels.map((lv) => (
-        <button type="button" class="btn btn--secondary" data-level={lv}>
+        <button type="button" class="btn btn-secondary" data-level={lv}>
           {lv}
         </button>
       ))}
     </div>
   </section>
 
-  <div class="course-table-wrap">
-    <table class="course-table" id="course-table">
-      <thead>
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200/80 dark:border-border-dark">
+    <table class="w-full min-w-[40rem] border-collapse text-sm" id="course-table">
+      <thead class="bg-stone-100 text-left dark:bg-stone-800/80">
         <tr>
-          <th>Week</th>
-          <th>Pattern</th>
-          <th>Level</th>
-          <th>Acme focus</th>
-          <th>Lesson</th>
-          <th>Code</th>
+          <th class="px-4 py-3 font-semibold">Week</th>
+          <th class="px-4 py-3 font-semibold">Pattern</th>
+          <th class="px-4 py-3 font-semibold">Level</th>
+          <th class="px-4 py-3 font-semibold">Acme focus</th>
+          <th class="px-4 py-3 font-semibold">Lesson</th>
+          <th class="px-4 py-3 font-semibold">Code</th>
         </tr>
       </thead>
       <tbody>
@@ -64,28 +79,28 @@ const levels = ["Foundation", "Practitioner", "Production", "Architect"];
           calendarWeeks.map((w) => {
             const isPub = published.has(w.id);
             return (
-              <tr data-level={w.level}>
-                <td><span class="badge">{w.week}</span></td>
-                <td>
-                  <strong>{w.pattern}</strong>
-                  {w.release && <span class="meta"> · {w.release}</span>}
+              <tr data-level={w.level} class="border-t border-stone-200/80 dark:border-border-dark">
+                <td class="px-4 py-3"><span class="badge">{w.week}</span></td>
+                <td class="px-4 py-3">
+                  <strong class="text-stone-900 dark:text-stone-100">{w.pattern}</strong>
+                  {w.release && <span class="text-muted"> · {w.release}</span>}
                 </td>
-                <td><span class="badge badge--muted">{w.level}</span></td>
-                <td class="course-table__acme">{w.acmeSummary}</td>
-                <td>
+                <td class="px-4 py-3"><span class="badge badge-muted">{w.level}</span></td>
+                <td class="max-w-[16rem] px-4 py-3 text-muted">{w.acmeSummary}</td>
+                <td class="px-4 py-3">
                   {isPub ? (
-                    <a href={`${base}blog/${w.id}/`}>Read</a>
+                    <a class="font-medium text-accent hover:text-accent-hover" href={`${base}blog/${w.id}/`}>Read</a>
                   ) : (
-                    <span class="meta">Coming soon</span>
+                    <span class="text-muted">Coming soon</span>
                   )}
                 </td>
-              <td>
-                {isPub ? (
-                  <a href={`${githubRepo}/tree/main/patterns/${w.id}`}>GitHub</a>
-                ) : (
-                  <span class="meta">—</span>
-                )}
-              </td>
+                <td class="px-4 py-3">
+                  {isPub ? (
+                    <a class="text-accent hover:text-accent-hover" href={`${githubRepo}/tree/main/patterns/${w.id}`}>GitHub</a>
+                  ) : (
+                    <span class="text-muted">—</span>
+                  )}
+                </td>
               </tr>
             );
           })
@@ -103,8 +118,10 @@ const levels = ["Foundation", "Practitioner", "Production", "Architect"];
       const btn = (e.target as HTMLElement).closest("button[data-level]");
       if (!btn) return;
       const level = btn.getAttribute("data-level");
-      filters.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      filters.querySelectorAll("button").forEach((b) => {
+        b.classList.remove("border-accent", "bg-accent/10", "is-active");
+      });
+      btn.classList.add("border-accent", "bg-accent/10", "is-active");
       table.querySelectorAll("tbody tr").forEach((row) => {
         const r = row as HTMLElement;
         const rowLevel = r.getAttribute("data-level");

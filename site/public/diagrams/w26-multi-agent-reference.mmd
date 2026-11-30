@@ -1,0 +1,10 @@
+flowchart TB
+  ing[Ingress]
+  sup[Supervisor]
+  mcp[MCP gateway]
+  mem[Memory]
+  obs[Observability]
+  ing --> sup
+  sup --> mcp
+  sup --> mem
+  mcp --> obs

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="120" fill="#c15f3c" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="600">W23</text>
+  <text x="60" y="200" fill="#f8fafc" font-family="Segoe UI, system-ui, sans-serif" font-size="42" font-weight="700">Durable execution: enterprise agentic architecture</text>
+  <text x="60" y="260" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="24">Agentic AI Architecture · Enterprise patterns</text>
+  <rect x="60" y="320" width="1080" height="260" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="90" y="460" fill="#64748b" font-family="Segoe UI, system-ui, sans-serif" font-size="22">Architecture diagram — see full lesson</text>
+</svg>

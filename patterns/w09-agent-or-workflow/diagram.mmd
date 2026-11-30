@@ -1,0 +1,8 @@
+flowchart LR
+  t[Ticket]
+  score[Score criteria]
+  wf[Workflow engine]
+  ag[Agent runtime]
+  t --> score
+  score -->|deterministic| wf
+  score -->|open-ended| ag
