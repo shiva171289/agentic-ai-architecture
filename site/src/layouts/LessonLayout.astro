@@ -1,0 +1,71 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  showSidebar?: boolean;
+}
+
+const { title, description, ogImage, showSidebar = true } = Astro.props;
+---
+
+<Base title={title} description={description} ogImage={ogImage} narrow={!showSidebar}>
+  <div class:list={["lesson-shell", { "lesson-shell--sidebar": showSidebar }]}>
+    {showSidebar && (
+      <div class="lesson-shell__sidebar">
+        <slot name="sidebar" />
+      </div>
+    )}
+    <div class="lesson-shell__main">
+      <slot name="breadcrumb" />
+      <slot name="hero" />
+      <slot name="diagram" />
+      <div class="lesson-shell__grid">
+        <slot name="toc" />
+        <div class="lesson-shell__article">
+          <slot />
+        </div>
+      </div>
+      <slot name="footer" />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lesson-shell {
+    width: 100%;
+  }
+  .lesson-shell--sidebar {
+    display: grid;
+    grid-template-columns: minmax(200px, 240px) 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .lesson-shell__sidebar {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .lesson-shell__sidebar {
+      display: block;
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+    }
+  }
+  .lesson-shell__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  @media (min-width: 900px) {
+    .lesson-shell__grid {
+      grid-template-columns: minmax(160px, 200px) 1fr;
+    }
+  }
+  .lesson-shell__article :global(article) {
+    max-width: var(--lesson-width);
+  }
+</style>

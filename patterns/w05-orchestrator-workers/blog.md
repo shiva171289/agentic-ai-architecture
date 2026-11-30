@@ -6,9 +6,31 @@ patternWeek: w05
 level: Foundation
 acmeStage: w05
 spineLayers: "2"
+readMinutes: 13
 ---
 
-Every pattern so far fixes the shape of the work at design time. Orchestrator-workers is the first where a model chooses it: a lead agent splits the request, delegates to workers, and merges the results.
+Every pattern so far fixes the shape of the work at design time.
+
+## TLDR
+
+- **Orchestrator-workers**: model plans which workers to call; workers do bounded jobs; merge → answer chain.
+- Fan-out width is a **runtime** decision—unlike w04's fixed parallel pair.
+- Keep a deterministic spine (Step Functions / Durable Functions) with model on the edges.
+- **Next:** [Week 6 — Evaluator-optimizer](/blog/w06-evaluator-optimizer/).
+
+## What you will learn
+
+- When variable decomposition beats fixed parallelization.
+- Capability-based worker registry vs hard-coded worker names in prompts.
+- How VMAO-style verification relates to orchestration quality.
+
+## Concepts
+
+| Term | Plain explanation | Why it matters |
+|------|-------------------|----------------|
+| **Orchestrator** | Lead agent that plans and merges | Owns decomposition |
+| **Worker** | Single bounded task (retrieve, tool) | Keeps permissions narrow |
+| **Merge** | Combine structured worker outputs | Feeds the existing answer chain | Orchestrator-workers is the first where a model chooses it: a lead agent splits the request, delegates to workers, and merges the results.
 
 ## Prerequisites
 
@@ -33,6 +55,10 @@ Two design rules:
 
 VMAO adds an orchestration-level LLM verifier; completeness rises 3.1→4.2 (1–5).
 
+## Architecture
+
+**Orchestrator** reads the user request, emits a plan (which capabilities to invoke), **workers** execute retrieval/tools, results return as structured payloads, orchestrator **merges** and hands off to the w01–w04 answer stack. Diagram above; AWS Step Functions as MCP tools and Azure Durable Extension provide checkpointed spines.
+
 ## Scenario ladder
 
 | Variant | Need | This week | Ships |
@@ -53,7 +79,7 @@ Only the middle row ships this week.
 - No per-path evaluation exists; a variable-width fan-out needs the orchestration-level check first.
 - A single lookup with no merge is a tool call, not orchestration.
 
-## Apply it to Acme
+## Try it
 
 The w05 increment adds `core/orchestrator.py`:
 
@@ -115,6 +141,10 @@ Before production, walk the [Production Readiness Checklist](/production-readine
 - Verified Multi-Agent Orchestration (VMAO): https://arxiv.org/abs/2603.11445
 - DeOrch — decoupled multi-agent orchestration: https://arxiv.org/abs/2610.07556
 - Microsoft — Durable Extension (Agent Framework): https://learn.microsoft.com/en-us/agent-framework/integrations/azure-functions
+
+## Next week
+
+[Week 6 — Evaluator-optimizer](/blog/w06-evaluator-optimizer/): grade the draft against policy before the customer sees it.
 
 ## Disclaimer
 

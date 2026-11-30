@@ -11,9 +11,10 @@ Apply `_shared/ground-rules.md` and [content/voice-guide.md](../../../content/vo
 
 Write `patterns/{week}-{slug}/blog.md`:
 
-- 1,200–1,800 words
-- Sections per voice guide (when not to use, AWS, Azure, checklist pointers)
-- **Apply it to Acme** — increment in `projects/acme-support/` (see [07-running-use-case.md](../../../docs/roadmap/07-running-use-case.md))
+- 1,400–2,000 words
+- **Required sections (order):** TLDR, What you will learn, Concepts (table), Prerequisites, Context, Pattern, Architecture (reference `diagram.mmd`), Scenario ladder, When not to use, Try it (not "Apply it to Acme"), Architect's notebook, Reference implementation, AWS, Azure, Production checklist, Next week, Further reading
+- Sections per [content/voice-guide.md](../../../content/voice-guide.md) (when not to use, teach-then-term)
+- **Try it** — increment in `projects/acme-support/` (see [07-running-use-case.md](../../../docs/roadmap/07-running-use-case.md))
 - **Architect's notebook** — table: decision, rejected alternative, top failure mode, cost per 1k runs hint, NFRs
 - **Prerequisites** — links to prior weeks from [content/calendar.md](../../../content/calendar.md)
 - **Scenario ladder** — table of variants; mark not-yet-shipped rows with target week
@@ -30,6 +31,7 @@ pubDate: YYYY-MM-DD
 patternWeek: wNN
 level: Foundation | Practitioner | Production | Architect
 acmeStage: wNN
+readMinutes: 10
 ---
 ```
 

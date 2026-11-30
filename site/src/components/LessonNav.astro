@@ -1,0 +1,33 @@
+---
+import type { CalendarWeek } from "../lib/course";
+
+interface Props {
+  prev: CalendarWeek | null;
+  next: CalendarWeek | null;
+}
+
+const { prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+{(prev || next) && (
+  <nav class="lesson-nav" aria-label="Adjacent weeks">
+    {prev ? (
+      <a class="lesson-nav__link lesson-nav__link--prev" href={`${base}blog/${prev.id}/`}>
+        <span class="lesson-nav__label">Previous</span>
+        <span class="lesson-nav__title">{prev.week} · {prev.pattern}</span>
+      </a>
+    ) : (
+      <span />
+    )}
+    <a class="lesson-nav__center" href={`${base}course/`}>Course map</a>
+    {next ? (
+      <a class="lesson-nav__link lesson-nav__link--next" href={`${base}blog/${next.id}/`}>
+        <span class="lesson-nav__label">Next</span>
+        <span class="lesson-nav__title">{next.week} · {next.pattern}</span>
+      </a>
+    ) : (
+      <span />
+    )}
+  </nav>
+)}

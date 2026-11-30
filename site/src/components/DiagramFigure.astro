@@ -1,0 +1,32 @@
+---
+interface Props {
+  slug: string;
+  caption?: string;
+}
+
+const { slug, caption = "Logical architecture for this pattern" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const svgPath = `/diagrams/${slug}.svg`;
+const fs = await import("node:fs");
+const path = await import("node:path");
+
+let inlineSvg = "";
+const publicRoot = path.join(process.cwd(), "public", "diagrams", `${slug}.svg`);
+if (fs.existsSync(publicRoot)) {
+  inlineSvg = fs.readFileSync(publicRoot, "utf8");
+}
+---
+
+<figure class="diagram-figure" aria-label="Architecture diagram">
+  {
+    inlineSvg ? (
+      <div class="diagram-figure__svg" set:html={inlineSvg} />
+    ) : (
+      <div class="diagram-figure__fallback">
+        <p class="meta">Diagram renders after build sync. View <code>patterns/{slug}/diagram.mmd</code> on GitHub.</p>
+        <a href={`${base}course/`}>Browse course</a>
+      </div>
+    )
+  }
+  <figcaption>{caption}</figcaption>
+</figure>

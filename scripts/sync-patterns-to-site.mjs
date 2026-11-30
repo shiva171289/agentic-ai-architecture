@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
+
+execSync(`node "${path.join(scriptsDir, "parse-calendar.mjs")}"`, { stdio: "inherit" });
 const patternsDir = path.join(root, "patterns");
 const blogOut = path.join(root, "site", "src", "content", "blog");
 const checklistSrc = path.join(root, "framework", "production-readiness-checklist.md");
@@ -18,6 +22,19 @@ for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
   const dest = path.join(blogOut, `${dir.name}.md`);
   fs.copyFileSync(blogPath, dest);
   console.log("synced", dest);
+
+  const diagramSrc = path.join(patternsDir, dir.name, "diagram.mmd");
+  const diagramDestDir = path.join(root, "site", "public", "diagrams");
+  fs.mkdirSync(diagramDestDir, { recursive: true });
+  if (fs.existsSync(diagramSrc)) {
+    fs.copyFileSync(diagramSrc, path.join(diagramDestDir, `${dir.name}.mmd`));
+  }
+}
+
+try {
+  execSync(`node "${path.join(scriptsDir, "render-diagrams.mjs")}"`, { stdio: "inherit" });
+} catch {
+  console.warn("diagram render skipped or partial");
 }
 
 function syncPageFromMarkdown(src, dest, { title, description }) {

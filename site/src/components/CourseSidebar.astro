@@ -1,0 +1,41 @@
+---
+import { calendarWeeks } from "../lib/course";
+
+interface Props {
+  currentId?: string;
+  publishedIds: string[];
+}
+
+const { currentId, publishedIds } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const published = new Set(publishedIds);
+---
+
+<aside class="course-sidebar" aria-label="Course weeks">
+  <p class="course-sidebar__title">
+    <a href={`${base}course/`}>52-week course</a>
+  </p>
+  <ol class="course-sidebar__list">
+    {
+      calendarWeeks.map((w) => {
+        const isPub = published.has(w.id);
+        const isCurrent = w.id === currentId;
+        return (
+          <li class:list={{ "is-current": isCurrent, "is-muted": !isPub }}>
+            {isPub ? (
+              <a href={`${base}blog/${w.id}/`}>
+                <span class="course-sidebar__week">{w.week}</span>
+                <span class="course-sidebar__pattern">{w.pattern}</span>
+              </a>
+            ) : (
+              <span class="course-sidebar__soon">
+                <span class="course-sidebar__week">{w.week}</span>
+                <span class="course-sidebar__pattern">{w.pattern}</span>
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</aside>

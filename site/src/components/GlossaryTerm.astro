@@ -1,0 +1,18 @@
+---
+interface Props {
+  term: string;
+  definition: string;
+}
+
+const { term, definition } = Astro.props;
+---
+
+<abbr class="glossary-term" title={definition}>{term}</abbr>
+
+<style>
+  .glossary-term {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+</style>

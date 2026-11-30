@@ -1,0 +1,28 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const base = import.meta.env.BASE_URL;
+---
+
+{items.length > 0 && (
+  <nav class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <ol class="toc__list">
+      {items.map((h) => (
+        <li class:list={{ "toc__item--h3": h.depth === 3 }}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

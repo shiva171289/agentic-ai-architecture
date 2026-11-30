@@ -6,9 +6,31 @@ patternWeek: w02
 level: Foundation
 acmeStage: w02
 spineLayers: "2"
+readMinutes: 11
 ---
 
-Most teams do not need an agent to fix a mixed-domain support prompt. They need two prompts. When billing and product questions share one system prompt, policy from one domain leaks into the other, and a single eval set hides *which* slice failed. Prompt chaining splits the task so you can **classify first, answer second**.
+Most teams do not need an agent to fix a mixed-domain support prompt. They need two prompts.
+
+## TLDR
+
+- **Prompt chaining** = classify intent → retrieve once → answer with an intent-specific system prompt.
+- Fixes policy leakage when billing and product questions shared one mega-prompt.
+- Acme uses **rules** for classify (no extra model call); log the intent label for audit.
+- **Next:** [Week 3 — Routing](/blog/w03-routing/).
+
+## What you will learn
+
+- When a second prompt beats a router or agent on day one.
+- How to slice evals per intent instead of one blended score.
+- AWS Step Functions vs Azure Durable Functions for shallow chains.
+
+## Concepts
+
+| Term | Plain explanation | Why it matters |
+|------|-------------------|----------------|
+| **Intent** | Category of the user question (billing, product, other) | Drives which system prompt and eval set apply |
+| **Prompt chaining** | Fixed multi-step prompts you authored | Control flow is predictable—Layer 2 wrapping |
+| **System prompt** | Instructions the model sees before the user message | Separate prompts stop cross-domain tone bleed | When billing and product questions share one system prompt, policy from one domain leaks into the other, and a single eval set hides *which* slice failed. Prompt chaining splits the task so you can **classify first, answer second**.
 
 ## Prerequisites
 
@@ -32,6 +54,10 @@ Follow this recipe in a fixed order.
 
 Keep the chain shallow. Add a third step only when metrics show the two-step chain is not enough.
 
+## Architecture
+
+User message enters the orchestrator. **Classify** picks billing vs product vs other. **Retrieve** runs once against the shared corpus. **Answer** uses the intent-specific system prompt plus shared snippets. Log intent + snippet IDs for audit. The site diagram shows the same logical boxes; deployment maps to sequential Lambda or Durable Function activities per step.
+
 ## Scenario ladder
 
 | Variant | When you need it | This week |
@@ -49,7 +75,7 @@ Retrieval stays keyword-only through w01–w04 — see the [retrieval ladder](..
 - The end-to-end latency budget is under ~300 ms. A second step will not fit.
 - You have no per-intent golden questions yet. Chaining pays off only when you can score each slice.
 
-## Apply it to Acme
+## Try it
 
 Stage **w02** adds `answer_with_chain()` to `projects/acme-support/core/support.py`. It calls `classify_intent()` (rule-based), retrieves a shared policy snippet, then calls `answer_for_intent()` with one of the `INTENT_PROMPTS` entries for `billing`, `product`, or `other`. `answer_faq()` routes through the chain, and a tool call is blocked unless `allow_tools` is true.
 
@@ -107,6 +133,10 @@ Before production, walk the [Production Readiness Checklist](/production-readine
 - Anthropic — [building effective agents](https://www.anthropic.com/research/building-effective-agents) (prompt-chaining section)
 - LangChain — context engineering for multi-step prompts
 - This repo — [patterns/w02-prompt-chaining/adr.md](https://github.com/shiva171289/agentic-ai-architecture/blob/main/patterns/w02-prompt-chaining/adr.md)
+
+## Next week
+
+[Week 3 — Routing](/blog/w03-routing/): send easy tickets to a fast model and hard ones to a capable model.
 
 ## Disclaimer
 

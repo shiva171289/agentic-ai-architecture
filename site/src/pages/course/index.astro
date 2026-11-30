@@ -1,0 +1,115 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { calendarWeeks, chapterLabels, getPublishedIds } from "../../lib/course";
+import { githubRepo } from "../../site-config";
+
+const base = import.meta.env.BASE_URL;
+const posts = await getCollection("blog");
+const published = getPublishedIds(posts);
+
+const levels = ["Foundation", "Practitioner", "Production", "Architect"];
+---
+
+<Base title="52-week course map" description="All agentic AI architecture patterns by week, level, and Acme storyline chapter.">
+  <section class="course-hero">
+    <h1>Course map</h1>
+    <p class="hero__lede">
+      Fifty-two weekly patterns, one evolving <strong>Acme Support</strong> codebase. Published lessons link to the blog; upcoming weeks show as coming soon.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={`${base}start-here/`}>Start Here</a>
+      <a class="btn btn--secondary" href={`${base}blog/w01-augmented-llm/`}>Week 1 lesson</a>
+    </div>
+  </section>
+
+  <section class="course-chapters" aria-label="Story chapters">
+    <h2>Acme storyline chapters</h2>
+    <ul class="chapter-pills">
+      {chapterLabels.map((c) => (
+        <li>
+          <span class="badge">{c.label}</span> {c.weeks}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-label="Filter by level">
+    <h2>All weeks</h2>
+    <p class="meta">Use your browser find (Ctrl+F) to jump to a pattern name.</p>
+    <div class="course-filters" id="level-filters">
+      <button type="button" class="btn btn--secondary is-active" data-level="all">All</button>
+      {levels.map((lv) => (
+        <button type="button" class="btn btn--secondary" data-level={lv}>
+          {lv}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <div class="course-table-wrap">
+    <table class="course-table" id="course-table">
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Pattern</th>
+          <th>Level</th>
+          <th>Acme focus</th>
+          <th>Lesson</th>
+          <th>Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          calendarWeeks.map((w) => {
+            const isPub = published.has(w.id);
+            return (
+              <tr data-level={w.level}>
+                <td><span class="badge">{w.week}</span></td>
+                <td>
+                  <strong>{w.pattern}</strong>
+                  {w.release && <span class="meta"> · {w.release}</span>}
+                </td>
+                <td><span class="badge badge--muted">{w.level}</span></td>
+                <td class="course-table__acme">{w.acmeSummary}</td>
+                <td>
+                  {isPub ? (
+                    <a href={`${base}blog/${w.id}/`}>Read</a>
+                  ) : (
+                    <span class="meta">Coming soon</span>
+                  )}
+                </td>
+              <td>
+                {isPub ? (
+                  <a href={`${githubRepo}/tree/main/patterns/${w.id}`}>GitHub</a>
+                ) : (
+                  <span class="meta">—</span>
+                )}
+              </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<script>
+  const filters = document.getElementById("level-filters");
+  const table = document.getElementById("course-table");
+  if (filters && table) {
+    filters.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("button[data-level]");
+      if (!btn) return;
+      const level = btn.getAttribute("data-level");
+      filters.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      table.querySelectorAll("tbody tr").forEach((row) => {
+        const r = row as HTMLElement;
+        const rowLevel = r.getAttribute("data-level");
+        r.hidden = level !== "all" && rowLevel !== level;
+      });
+    });
+  }
+</script>

@@ -6,9 +6,31 @@ patternWeek: w04
 level: Foundation
 acmeStage: w04
 spineLayers: "2"
+readMinutes: 10
 ---
 
-Most support questions need one lookup. Some need two: the policy that governs the item, and the current state of a specific order. Neither depends on the other, yet a sequential chain still pays for both, one after the other. Parallelization removes that wait — and the independence check it enforces carries into every later multi-agent pattern.
+Most support questions need one lookup.
+
+## TLDR
+
+- Run **independent** lookups in parallel (policy + order), merge, then **one** answer call.
+- Width is fixed at design time (two workers today)—not runtime orchestration yet.
+- Log each snippet source for attributable answers.
+- **Next:** [Week 5 — Orchestrator-workers](/blog/w05-orchestrator-workers/).
+
+## What you will learn
+
+- When parallel I/O beats a second model call.
+- How to keep merge deterministic with labelled context blocks.
+- Thread pools in Python vs managed async in cloud orchestrators.
+
+## Concepts
+
+| Term | Plain explanation | Why it matters |
+|------|-------------------|----------------|
+| **Fan-out** | Multiple lookups at once | Cuts wall-clock latency when I/O-bound |
+| **Merge** | Combine snippets into one prompt block | Single synthesis call preserves cost |
+| **Independence** | Lookups must not need each other's output | Violations force sequential chains | Some need two: the policy that governs the item, and the current state of a specific order. Neither depends on the other, yet a sequential chain still pays for both, one after the other. Parallelization removes that wait — and the independence check it enforces carries into every later multi-agent pattern.
 
 ## Prerequisites
 
@@ -34,6 +56,10 @@ Follow this recipe:
 
 The fan-out width is fixed at design time — two lookups today. That keeps the merge deterministic.
 
+## Architecture
+
+Orchestrator fans out to **Worker A** (policy retrieval) and **Worker B** (order snippet) in parallel, waits on both futures, **merges** labelled text, then calls the existing answer chain from w01–w03. See the lesson diagram; AWS Step Functions `Parallel` state mirrors this; Azure Durable Functions `Task.WhenAll` does the same.
+
 ## Scenario ladder
 
 | Variant | When you need it | This week | Ships |
@@ -51,7 +77,7 @@ This week ships only the middle row. When the lookup count varies per request, y
 - When the parts vary per request. A fixed fan-out over- or under-fetches. Use w05.
 - When one lookup already answers the question. A second source adds cost and a new failure mode.
 
-## Apply it to Acme
+## Try it
 
 **Stage w04** adds `answer_with_parallel_context()` to [`core/support.py`](https://github.com/shiva171289/agentic-ai-architecture/tree/main/projects/acme-support). It loads synthetic data from `data/policies.json` and `data/orders.json`, submits a policy retrieval and an order snippet to a two-worker `ThreadPoolExecutor`, merges them, then runs the existing intent chain. Tool blocking from w02 still applies.
 
@@ -109,6 +135,10 @@ Before production, walk the [Production Readiness Checklist](/production-readine
 - Anthropic — building effective agents
 - AWS Step Functions `Parallel` state documentation (docs.aws.amazon.com)
 - Azure Durable Functions fan-out/fan-in documentation (learn.microsoft.com)
+
+## Next week
+
+[Week 5 — Orchestrator-workers](/blog/w05-orchestrator-workers/): let the model choose fan-out width at runtime.
 
 ## Disclaimer
 

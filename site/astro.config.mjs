@@ -2,6 +2,8 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { rehypeBaseUrl } from "./src/rehype-base-url.mjs";
+import { rehypeCallouts } from "./src/rehype-callouts.mjs";
+import rehypeSlug from "rehype-slug";
 
 const base = "/agentic-ai-architecture/";
 
@@ -12,6 +14,6 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap()],
   markdown: {
-    rehypePlugins: [[rehypeBaseUrl, base]],
+    rehypePlugins: [rehypeSlug, rehypeCallouts, [rehypeBaseUrl, base]],
   },
 });
