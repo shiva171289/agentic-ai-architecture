@@ -67,3 +67,4 @@ Return to latest work: `git checkout main`.
 | w24 | Human-in-the-loop approval for high-value refunds |
 | w25 | Knowledge-graph retrieval across product–symptom–policy |
 | w26 | Multi-agent reference architecture map for Acme v2 |
+| w27 | Q2 retrospective: fleet failure-mode catalogue and design challenge |

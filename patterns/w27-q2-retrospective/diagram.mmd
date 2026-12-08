@@ -1,0 +1,31 @@
+flowchart TB
+  ing[Ingress]
+  sup[Supervisor]
+  pol[Policy specialist]
+  log[Logistics specialist]
+  disp[Dispute team]
+  bb[Shared blackboard]
+  mem[Memory]
+  kg[Knowledge graph]
+  wf[Workflow - saga + approval]
+  mcp[MCP tool gateway]
+  obs[Observability]
+  reg[Fleet registry]
+  ing --> sup
+  sup --> pol
+  sup --> log
+  sup --> disp
+  pol --> bb
+  log --> bb
+  disp --> bb
+  bb --> mem
+  mem --> kg
+  bb --> wf
+  wf --> mcp
+  sup --> obs
+  pol --> obs
+  mcp --> obs
+  reg --> sup
+  reg --> obs
+  %% AWS deployment view: API Gateway -> AgentCore runtime (supervisor + specialists) -> AgentCore Gateway (MCP) -> DynamoDB (blackboard/state) -> Step Functions (saga + human task) -> EventBridge -> CloudWatch/X-Ray + AWS Agent Registry (fleet view).
+  %% Azure deployment view: APIM -> Foundry Agent Service (supervisor + specialists) -> Foundry Toolbox (MCP) -> Cosmos DB (state) -> Durable Functions (saga + approval) -> Event Grid -> Application Insights.
