@@ -18,6 +18,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 _TOOLS = Path(__file__).resolve().parent
@@ -26,7 +27,46 @@ if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
 from approval_store import clear_pending, set_pending  # noqa: E402
+from news_queue import load_env_file  # noqa: E402
 from publish_progress import save, load, format_week, week_num  # noqa: E402
+
+HERMES_ONESHOT_RETRIES = 3
+HERMES_ONESHOT_RETRY_SLEEP_SEC = 45
+
+
+def hermes_home() -> Path:
+    return Path(os.environ.get("HERMES_HOME") or Path.home() / ".hermes")
+
+
+def resolve_hermes_bin() -> str:
+    override = (os.environ.get("HERMES_BIN") or "").strip()
+    if override:
+        return override
+    staged = hermes_home() / "hermes-agent" / ".hermes" / "bin" / "hermes"
+    if staged.is_file() and os.access(staged, os.X_OK):
+        return str(staged)
+    return "hermes"
+
+
+def gateway_socket_ready() -> bool:
+    sock = hermes_home() / "gateway.sock"
+    return sock.is_socket()
+
+
+def notify_failure(text: str) -> None:
+    proc = subprocess.run(
+        [sys.executable, str(_TOOLS / "notify_dm.py"), "--text", text],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        print(proc.stderr.strip() or "notify_dm failed", file=sys.stderr)
+
+
+def restore_main_after_failure() -> None:
+    reset_generated_paths()
+    run(["git", "checkout", "main"], cwd=ROOT)
 
 
 def run(cmd: list[str], *, cwd: Path | None = None) -> int:
@@ -35,11 +75,24 @@ def run(cmd: list[str], *, cwd: Path | None = None) -> int:
 
 
 def hermes_oneshot(prompt: str, skill: str) -> int:
-    hermes = os.environ.get("HERMES_BIN", "hermes")
-    return run(
-        [hermes, "chat", "-q", prompt, "-s", skill, "--oneshot"],
-        cwd=ROOT,
-    )
+    hermes = resolve_hermes_bin()
+    cmd = [hermes, "chat", "-q", prompt, "-s", skill, "--oneshot"]
+    last_rc = 1
+    for attempt in range(1, HERMES_ONESHOT_RETRIES + 1):
+        if not gateway_socket_ready():
+            print(
+                f"gateway.sock missing ({hermes_home() / 'gateway.sock'}); "
+                f"attempt {attempt}/{HERMES_ONESHOT_RETRIES}",
+                file=sys.stderr,
+            )
+            last_rc = 1
+        else:
+            last_rc = run(cmd, cwd=ROOT)
+            if last_rc == 0:
+                return 0
+        if attempt < HERMES_ONESHOT_RETRIES:
+            time.sleep(HERMES_ONESHOT_RETRY_SLEEP_SEC)
+    return last_rc
 
 
 def week_info(week: str | None) -> dict:
@@ -116,14 +169,31 @@ def friday_adr(week: str | None) -> int:
         f"Write patterns/{w}-{slug}/brief.md. Use Tier 0 / Qwen where configured."
     )
     if hermes_oneshot(scout_prompt, "research-scout") != 0:
+        notify_failure(
+            f"Weekly ADR cron failed at research-scout for {w} {slug} "
+            f"(Hermes gateway/LLM after {HERMES_ONESHOT_RETRIES} tries). "
+            f"Check ~/logs/weekly-pipeline.log and `systemctl --user status hermes-gateway`. "
+            f"Re-run: cd ~/work/agentic-ai-architecture && "
+            f"bash hermes/setup/cron-run.sh python3 hermes/tools/weekly_pipeline.py friday-adr"
+        )
+        restore_main_after_failure()
         return 1
     arch_prompt = (
         f"Run pattern-architect for {w} {slug}. "
         f"Write patterns/{w}-{slug}/adr.md only. Stop before code/blog."
     )
     if hermes_oneshot(arch_prompt, "pattern-architect") != 0:
+        notify_failure(
+            f"Weekly ADR cron failed at pattern-architect for {w} {slug}. "
+            f"brief.md may exist on drafts/{w}; fix gateway and re-run friday-adr or finish ADR manually."
+        )
+        restore_main_after_failure()
         return 1
     if commit_and_push_pack(w, slug) != 0:
+        notify_failure(
+            f"Weekly ADR cron: commit/push of drafts/{w} failed — no gate card sent."
+        )
+        restore_main_after_failure()
         return 1
     return run(
         [
@@ -223,6 +293,7 @@ def main() -> int:
     p_pub.add_argument("--week", required=True)
     p_pub.add_argument("--slug", required=True)
     args = parser.parse_args()
+    load_env_file()
 
     if args.cmd == "friday-adr":
         return friday_adr(args.week)
