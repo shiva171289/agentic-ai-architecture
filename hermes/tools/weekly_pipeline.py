@@ -32,6 +32,8 @@ from publish_progress import save, load, format_week, week_num  # noqa: E402
 
 HERMES_ONESHOT_RETRIES = 3
 HERMES_ONESHOT_RETRY_SLEEP_SEC = 45
+DRAFTS_GIT_NAME = "Hermes (drafts)"
+DRAFTS_GIT_EMAIL = "41898282+shiva171289@users.noreply.github.com"
 
 
 def hermes_home() -> Path:
@@ -149,7 +151,23 @@ def commit_and_push_pack(week: str, slug: str) -> int:
     staged = subprocess.run(
         ["git", "diff", "--cached", "--quiet"], cwd=ROOT, capture_output=True
     ).returncode != 0
-    if staged and run(["git", "commit", "-m", f"{week}: ADR for {slug}"], cwd=ROOT) != 0:
+    if (
+        staged
+        and run(
+            [
+                "git",
+                "-c",
+                f"user.name={DRAFTS_GIT_NAME}",
+                "-c",
+                f"user.email={DRAFTS_GIT_EMAIL}",
+                "commit",
+                "-m",
+                f"{week}: ADR for {slug}",
+            ],
+            cwd=ROOT,
+        )
+        != 0
+    ):
         return 1
     if run(["git", "push", "-u", "origin", f"drafts/{week}"], cwd=ROOT) != 0:
         print(
@@ -260,7 +278,16 @@ def record_publish(week: str) -> int:
     save(data)
     run(["git", "add", "content/publish-progress.json"], cwd=ROOT)
     subprocess.run(
-        ["git", "commit", "-m", f"{week}: record publish in publish-progress.json"],
+        [
+            "git",
+            "-c",
+            f"user.name={DRAFTS_GIT_NAME}",
+            "-c",
+            f"user.email={DRAFTS_GIT_EMAIL}",
+            "commit",
+            "-m",
+            f"{week}: record publish in publish-progress.json",
+        ],
         cwd=ROOT,
         capture_output=True,
     )  # rc 1 == nothing to commit, which is fine
