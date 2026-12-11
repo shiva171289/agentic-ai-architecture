@@ -1,0 +1,20 @@
+[
+  {"id": "academy", "url": "https://academy.claude.com/courses", "title": "Claude Academy", "category": "academy", "tags": ["cert", "courses"]},
+  {"id": "docs-platform", "url": "https://docs.anthropic.com/en/docs/intro", "title": "Claude Developer Platform", "category": "documentation", "tags": ["docs"]},
+  {"id": "api-messages", "url": "https://docs.anthropic.com/en/api/messages", "title": "Messages API", "category": "api", "tags": ["api"]},
+  {"id": "cookbook", "url": "https://github.com/anthropics/anthropic-cookbook", "title": "Anthropic Cookbook", "category": "cookbook", "tags": ["examples"]},
+  {"id": "mcp-spec", "url": "https://modelcontextprotocol.io/", "title": "Model Context Protocol", "category": "mcp", "tags": ["mcp", "integration"]},
+  {"id": "claude-code-docs", "url": "https://docs.anthropic.com/en/docs/claude-code/overview", "title": "Claude Code", "category": "claude-code", "tags": ["productivity"]},
+  {"id": "agent-sdk", "url": "https://docs.anthropic.com/en/docs/claude-code/sdk", "title": "Claude Agent SDK", "category": "sdk", "tags": ["agents", "sdk"]},
+  {"id": "skills", "url": "https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview", "title": "Agent Skills", "category": "skills", "tags": ["skills"]},
+  {"id": "models", "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview", "title": "Claude model overview", "category": "models", "tags": ["models"]},
+  {"id": "prompt-engineering", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", "title": "Prompt engineering guide", "category": "prompting", "tags": ["prompting"]},
+  {"id": "tool-use", "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use", "title": "Tool use", "category": "tools", "tags": ["tools"]},
+  {"id": "context-windows", "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows", "title": "Context windows", "category": "context", "tags": ["context"]},
+  {"id": "prompt-caching", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching", "title": "Prompt caching", "category": "cost", "tags": ["cost", "caching"]},
+  {"id": "bedrock", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages.html", "title": "Claude on Amazon Bedrock", "category": "deployment", "tags": ["bedrock"]},
+  {"id": "vertex", "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude", "title": "Claude on Vertex AI", "category": "deployment", "tags": ["vertex"]},
+  {"id": "engineering-blog", "url": "https://www.anthropic.com/engineering", "title": "Anthropic Engineering", "category": "blog", "tags": ["architecture"]},
+  {"id": "research", "url": "https://www.anthropic.com/research", "title": "Anthropic Research", "category": "research", "tags": ["research"]},
+  {"id": "exam-guide", "url": "https://www.anthropic.com/certifications", "title": "Anthropic certifications", "category": "cert", "tags": ["ccar-p"]}
+]

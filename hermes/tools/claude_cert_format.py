@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Format Claude cert lessons for Telegram."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from typing import Any
+from zoneinfo import ZoneInfo
+
+MESSAGE_MAX = 4096
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def _loads_list(raw: str | list | None) -> list[str]:
+    if raw is None:
+        return []
+    if isinstance(raw, list):
+        return [str(x) for x in raw]
+    try:
+        data = json.loads(raw)
+        return [str(x) for x in data] if isinstance(data, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
+def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
+    """Return one or more Telegram message bodies (≤4096 chars each)."""
+    title = row.get("title") or "Lesson"
+    domain_title = row.get("domain_title") or f"Domain {row.get('domain')}"
+    week = row.get("week_number") or 1
+    seq = row.get("sequence_order") or sent + 1
+
+    parts: list[str] = [
+        f"🎓 {title}",
+        f"📚 {domain_title} · Week {week}",
+        "",
+        "Concept",
+        (row.get("concept") or "").strip(),
+        "",
+        "Why it matters for CCAR-P",
+        (row.get("why_cert") or "").strip(),
+        "",
+        "Architecture example",
+        (row.get("architecture_example") or "").strip(),
+    ]
+    code = (row.get("code_sample") or "").strip()
+    if code:
+        parts.extend(["", "Sample code", code])
+    parts.extend(
+        [
+            "",
+            "Common pitfalls",
+            (row.get("pitfalls") or "").strip(),
+        ]
+    )
+    links = _loads_list(row.get("links_json"))
+    if links:
+        parts.append("")
+        parts.append("Go deeper")
+        for link in links[:6]:
+            parts.append(f"• {link}")
+    follow = _loads_list(row.get("follow_ups_json"))
+    if follow:
+        parts.append("")
+        parts.append("Suggested follow-up topics")
+        for item in follow[:5]:
+            parts.append(f"• {item}")
+    exercise = (row.get("exercise") or "").strip()
+    if exercise:
+        parts.extend(["", "Exercise", exercise])
+    parts.extend(
+        [
+            "",
+            f"— Lesson {sent + 1}/{total} · #{seq} —",
+        ]
+    )
+    body = "\n".join(parts).strip()
+    return _split_message(body)
+
+
+def _split_message(text: str) -> list[str]:
+    if len(text) <= MESSAGE_MAX:
+        return [text]
+    chunks: list[str] = []
+    while text:
+        if len(text) <= MESSAGE_MAX:
+            chunks.append(text)
+            break
+        cut = text.rfind("\n\n", 0, MESSAGE_MAX)
+        if cut < MESSAGE_MAX // 2:
+            cut = MESSAGE_MAX
+        chunks.append(text[:cut].strip())
+        text = text[cut:].strip()
+    return chunks
+
+
+def in_send_window(
+    now_ist: datetime | None = None,
+    *,
+    start_hour: int = 9,
+    end_hour: int = 18,
+) -> bool:
+    """True when IST is within hourly send window (9:00 through 18:00 inclusive)."""
+    now = now_ist or datetime.now(IST)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=IST)
+    else:
+        now = now.astimezone(IST)
+    hour = now.hour
+    if hour < start_hour:
+        return False
+    if hour > end_hour:
+        return False
+    return True
