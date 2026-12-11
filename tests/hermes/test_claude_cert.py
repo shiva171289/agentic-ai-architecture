@@ -107,9 +107,11 @@ class ClaudeCertTests(unittest.TestCase):
         self.assertIn("permission policies", (row["anthropic_docs"] or "").lower())
         parts = format_lesson(dict(row), sent=0, total=280)
         body = parts[0]
-        self.assertIn("Anthropic docs tie-in", body)
-        self.assertIn("building-effective-agents", body)
-        self.assertIn("permission-policies", body)
+        self.assertIn("<b>Anthropic docs tie-in</b>", body)
+        self.assertIn("<b>workflows</b>", body)
+        self.assertNotIn("**workflows**", body)
+        self.assertIn('href="https://www.anthropic.com/engineering/building-effective-agents"', body)
+        self.assertIn('href="https://docs.anthropic.com/en/docs/managed-agents/permission-policies"', body)
 
     def test_ist_window(self) -> None:
         inside = datetime(2026, 6, 1, 10, 30, tzinfo=IST)

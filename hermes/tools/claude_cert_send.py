@@ -78,7 +78,13 @@ def main() -> int:
 
     message_id: int | None = None
     for i, part in enumerate(bodies):
-        result = send_message(token, chat_id, part, disable_preview=False)
+        result = send_message(
+            token,
+            chat_id,
+            part,
+            parse_mode="HTML",
+            disable_preview=True,
+        )
         if not result.get("ok"):
             print(f"Telegram error: {result}", file=sys.stderr)
             return 1
