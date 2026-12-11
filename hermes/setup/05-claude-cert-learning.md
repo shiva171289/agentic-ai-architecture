@@ -70,4 +70,11 @@ crontab ~/work/agentic-ai-architecture/hermes/setup/crontab.hermes
 
 ## 6. Content updates
 
-Edit `hermes/claude-cert/objectives.json` or regenerate `lessons.json`, rebuild SQLite, re-scp to VPS. Sent lessons stay marked `sent_at` unless you `--force` rebuild (which wipes progress).
+Edit `hermes/claude-cert/objectives.json`, add Anthropic-specific copy in `lesson_enrichments.json`, then regenerate:
+
+```bash
+python3 hermes/claude-cert/generate_lessons.py
+python3 hermes/tools/claude_cert_build.py --out ~/data/claude_cert_learn.sqlite --force
+```
+
+Re-scp to VPS. Sent lessons stay marked `sent_at` unless you `--force` rebuild (which wipes progress).

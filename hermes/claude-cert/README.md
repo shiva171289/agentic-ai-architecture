@@ -9,7 +9,8 @@ Static JSON sources compile into SQLite; Hermes cron sends one lesson per hour (
 | `objectives.json` | CCAR-P blueprint skills (Section 5) |
 | `resources.json` | Curated Anthropic / MCP / deployment links |
 | `lessons.json` | 280 pre-authored lessons (generated once via `generate_lessons.py`) |
-| `generate_lessons.py` | Regenerate `lessons.json` after editing objectives |
+| `lesson_enrichments.json` | Per-skill overrides with Anthropic doc anchors and curated links |
+| `generate_lessons.py` | Regenerate `lessons.json` after editing objectives or enrichments |
 
 ## Build database
 

@@ -11,11 +11,20 @@ ROOT = Path(__file__).resolve().parent
 LESSONS_PER_SKILL = 7
 TOTAL_TARGET = 280
 
-DOMAIN_DEFAULT_LINKS: dict[int, list[str]] = {
+DOMAIN_DEFAULT_LINKS: dict[int, list] = {
     1: [
-        "https://docs.anthropic.com/en/docs/intro",
-        "https://www.anthropic.com/engineering",
-        "https://academy.claude.com/courses",
+        {
+            "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        },
+        {
+            "title": "Platform features overview (Managed Agents, tools, outcomes)",
+            "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview",
+        },
+        {
+            "title": "Multiagent orchestration (subagents vs workflows)",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration",
+        },
     ],
     2: [
         "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
@@ -203,8 +212,46 @@ def week_for(seq: int) -> int:
     return min(8, (seq - 1) // 35 + 1)
 
 
+def load_enrichments() -> dict:
+    path = ROOT / "lesson_enrichments.json"
+    if not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return raw if isinstance(raw, dict) else {}
+
+
+def apply_skill_enrichment(
+    lesson: dict,
+    *,
+    objective_id: str,
+    variant_label: str,
+    enrichments: dict,
+) -> None:
+    block = enrichments.get(objective_id)
+    if not isinstance(block, dict):
+        return
+    variants = block.get("variants") or {}
+    patch = variants.get(variant_label)
+    if not isinstance(patch, dict):
+        return
+    for key in (
+        "concept",
+        "why_cert",
+        "architecture_example",
+        "pitfalls",
+        "exercise",
+        "anthropic_docs",
+        "links",
+        "follow_ups",
+        "code_sample",
+    ):
+        if key in patch and patch[key] is not None:
+            lesson[key] = patch[key]
+
+
 def main() -> None:
     objectives = json.loads((ROOT / "objectives.json").read_text(encoding="utf-8"))
+    enrichments = load_enrichments()
     lessons: list[dict] = []
     seq = 1
     for obj in objectives:
@@ -222,25 +269,31 @@ def main() -> None:
             why_cert = why.format(skill=skill)
             architecture_example = arch.format(skill=skill)
             pitfall_text = pitfalls.format(skill=skill)
-            lessons.append(
-                {
-                    "sequence_order": seq,
-                    "topic_slug": slug,
-                    "domain": obj["domain"],
-                    "domain_title": obj["domain_title"],
-                    "week_number": week_for(seq),
-                    "title": title,
-                    "concept": concept,
-                    "why_cert": why_cert,
-                    "architecture_example": architecture_example,
-                    "code_sample": None,
-                    "pitfalls": pitfall_text,
-                    "links": DOMAIN_DEFAULT_LINKS.get(obj["domain"], []),
-                    "follow_ups": [skill],
-                    "exercise": exercise.format(skill=skill),
-                    "prerequisite_slugs": list(prereq),
-                }
+            row = {
+                "sequence_order": seq,
+                "topic_slug": slug,
+                "domain": obj["domain"],
+                "domain_title": obj["domain_title"],
+                "week_number": week_for(seq),
+                "title": title,
+                "concept": concept,
+                "why_cert": why_cert,
+                "architecture_example": architecture_example,
+                "code_sample": None,
+                "pitfalls": pitfall_text,
+                "links": DOMAIN_DEFAULT_LINKS.get(obj["domain"], []),
+                "follow_ups": [skill],
+                "exercise": exercise.format(skill=skill),
+                "prerequisite_slugs": list(prereq),
+                "anthropic_docs": None,
+            }
+            apply_skill_enrichment(
+                row,
+                objective_id=obj["id"],
+                variant_label=label,
+                enrichments=enrichments,
             )
+            lessons.append(row)
             prereq = [slug]
             seq += 1
 

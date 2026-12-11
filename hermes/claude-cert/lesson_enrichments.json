@@ -1,0 +1,188 @@
+{
+  "d1-task-delegation": {
+    "variants": {
+      "Foundations": {
+        "concept": "Anthropic separates **workflows** (orchestrated, predefined code paths) from **agents** (the model plans and chooses tools). Task delegation picks who owns each step—Claude, a human, or a shared seam—using three lenses: **reversibility** (can you undo the effect?), **stakes** (customer, financial, or compliance harm), and **accountability** (which role signs the outcome, not who typed faster).",
+        "anthropic_docs": "Docs anchor: the Engineering post *Building effective agents* defines workflows vs agents and states that agents may pause for human feedback at checkpoints. Managed Agents *Permission policies* warn that `auto` is **not** a human checkpoint—use `always_ask` or a custom `escalate()` tool when a person must approve before execution. The cookbook notebook *Gate: human-in-the-loop with custom tools* shows `decide()` vs `escalate()` as the application seam where humans take over.",
+        "why_cert": "CCAR-P scenarios ask who is accountable when Claude routed a refund, changed billing, or escalated badly—not whether you ‘used AI.’ You must name the owning component and cite reversibility, not vibes.",
+        "architecture_example": "Support ingress → router workflow sends FAQ lookups to Claude with read-only tools; refund requests hit `escalate(receipt_id, question)` (custom tool, session idles until `user.custom_tool_result`). Billing plan changes use `permission_policy: always_ask` on the payments MCP tool. Logs: `evaluated_permission`, `evaluation.reason_code`, and ticket owner on every irreversible path.",
+        "pitfalls": "Treating permission policy `auto` as HR approval; gating every tool call (hours of delay) instead of only irreversible tools; no named human owner in the audit trail when Claude ‘decided.’",
+        "exercise": "Draw two boxes (Claude / Human). For refunds, ticket notes, and billing changes, label: reversible?, stakes, accountable role, and which Anthropic mechanism applies (`always_ask`, custom `escalate`, or workflow-only).",
+        "links": [
+          {
+            "title": "Building effective agents — workflows vs agents, human checkpoints",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents"
+          },
+          {
+            "title": "Permission policies — always_ask vs auto (auto is not a human gate)",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          },
+          {
+            "title": "Cookbook: Gate human-in-the-loop (decide / escalate custom tools)",
+            "url": "https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_gate_human_in_the_loop.ipynb"
+          }
+        ],
+        "follow_ups": [
+          "Human-in-the-Loop Checkpoints",
+          "Architectural Pattern Selection"
+        ]
+      },
+      "Exam lens": {
+        "concept": "Exam items pair a **binding constraint** (latency, residency, risk) with partial architectures. For delegation, the trap is ‘human everywhere’ vs ‘Claude everywhere.’ Anthropic’s guidance: gate **irreversible** actions; use routing workflows for distinct request classes; keep reversible paths fast.",
+        "anthropic_docs": "Use the *Building effective agents* **Routing** workflow (classify → specialized downstream) for mixed support queues. Pair with *Permission policies*: irreversible financial tools → `always_ask`; reversible reads → `always_allow` or scoped tools. Sample capstone logic in this repo’s billing gate lesson mirrors exam style.",
+        "why_cert": "Wrong answers often satisfy one constraint while violating accountability (e.g., full auto-approve for billing) or SLA (approve every bash call). State the binding constraint first, then eliminate options.",
+        "architecture_example": "Scenario A: approve every MCP call → p95 explodes. Scenario B: no gates on billing API → duplicate charges on retry. Correct: route low-risk contact edits to Claude; `always_ask` only on `change_billing_plan`; idempotency keys on payments (see Integration domain).",
+        "pitfalls": "Choosing ‘confidence threshold’ gates for irreversible money movement; picking designs with zero trade-offs; ignoring who operates session persistence on marketplace deployments.",
+        "exercise": "Given: ‘billing change is irreversible; contact email must stay on-file only.’ List binding constraint, reject A/B/C options, residual risk.",
+        "links": [
+          {
+            "title": "Routing workflow (customer service example)",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents"
+          },
+          {
+            "title": "Permission policies — approve risky actions",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          },
+          {
+            "title": "Tool use — side effects and your application layer",
+            "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"
+          }
+        ],
+        "follow_ups": [
+          "Production Reliability Controls",
+          "Value-Based Architectural Decisions"
+        ]
+      },
+      "Architecture pattern": {
+        "concept": "Delegation architecture stacks Anthropic patterns: **augmented LLM** + tools, optional **orchestrator–workers** for unpredictable subtasks, **routing** for request classes, and explicit human seams on irreversible tools.",
+        "anthropic_docs": "*Multiagent orchestration*: subagents delegate one level deep (≤25 child threads); workflows run background agents without follow-up. For human custody, prefer **custom tools** that emit `agent.custom_tool_use` and resume on `user.custom_tool_result`, or `user.tool_confirmation` when `evaluated_permission` is `ask`.",
+        "why_cert": "You must map a diagram to pattern names (workflow route, agent loop, subagent, human gate)—not generic ‘AI layer.’",
+        "architecture_example": "ingress → policy router (workflow) → primary Claude session with scoped tools → subagent for research-only thread (orchestrator–workers) → human queue on `escalate` / `always_ask` tools → OpenTelemetry + session viewer for audit.",
+        "pitfalls": "Subagents without trace correlation IDs; human webhook on hot path instead of `session.status_idle` + webhooks in production; delegating money tools to subagents with `always_allow` defaults.",
+        "exercise": "Minimal diagram: label workflow vs agent segments, one human seam, one telemetry sink. Mark where Managed Agents events appear (`agent.tool_use`, `session.status_idle`).",
+        "links": [
+          {
+            "title": "Multiagent orchestration — subagents vs dynamic workflows",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+          },
+          {
+            "title": "Run session with async/custom tools (custom_tool_use events)",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/async-tools-run"
+          },
+          {
+            "title": "Orchestrator–workers pattern",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents"
+          }
+        ],
+        "follow_ups": [
+          "Orchestrator and Subagent Decomposition",
+          "Instrumentation and Monitoring Gaps"
+        ]
+      },
+      "Trade-offs": {
+        "concept": "Delegation trades **latency and cost** for **control**. Anthropic notes agents trade latency/cost for task performance—your job is to delegate only where the business pillar (accuracy, risk, SLA) requires it.",
+        "anthropic_docs": "*Building effective agents*: start with the simplest pattern; add agentic complexity only when measured improvement warrants it. *Permission policies*: `always_ask` on every tool destroys throughput; `always_allow` on side-effecting tools shifts accountability to you. Use per-tool overrides (e.g., bash `always_ask`, reads `always_allow`).",
+        "why_cert": "Domain 1 items weigh efficiency vs transformation vs risk. Justify gates with a **quality floor** (e.g., no unapproved billing change) and a metric (p95 for tier-1, approval queue depth for tier-2).",
+        "architecture_example": "Tier-1: Haiku + routing workflow for FAQs (cost/latency). Tier-2: Sonnet agent with `escalate` only near policy thresholds (quality). Non-negotiable: zero auto-execute on billing write tools.",
+        "pitfalls": "Optimizing token cost while moving irreversible actions to ungated tools; calibrating `escalate` so Claude escalates everything (reviewer fatigue) or nothing (risk).",
+        "exercise": "One sentence per pillar: why you chose `always_ask` on tool X but not tool Y, citing reversibility.",
+        "links": [
+          {
+            "title": "When (not) to use agents — latency/cost tradeoff",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents"
+          },
+          {
+            "title": "Permission policies — per-tool overrides",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          },
+          {
+            "title": "Models overview — tier routing (Haiku vs Sonnet)",
+            "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+          }
+        ],
+        "follow_ups": [
+          "Model Tier Selection",
+          "Cost and Latency Optimization"
+        ]
+      },
+      "Failure modes": {
+        "concept": "Delegation failures show up in **traces**, not model vibes: wrong `evaluated_permission`, missing `user.tool_confirmation`, escalations that never resume, or subagents that synthesized without human-required evidence.",
+        "anthropic_docs": "Inspect `evaluated_permission` and `evaluation.reason_code` on each tool event (*Permission policies*). On idle sessions, `session.status_idle` with `stop_reason.type: requires_action` lists pending confirmations. Denied `auto` calls cannot be overridden client-side—fix policy or prompt, not retries.",
+        "why_cert": "Production debugging items ask for the **first** broken component in the chain (router, policy, human queue, tool idempotency).",
+        "architecture_example": "Warnings: spike in `evaluated_permission: ask` with no matching confirmations (stuck sessions); `escalate` calls without `user.custom_tool_result` within SLA; duplicate payments with same idempotency key absent.",
+        "pitfalls": "Blaming ‘hallucination’ when the app ran a tool despite `deny`; long-lived HTTP streams holding human review instead of webhook + idle pattern.",
+        "exercise": "From a trace with `requires_action` and a duplicate payment, circle the first violated boundary (policy, human, integration).",
+        "links": [
+          {
+            "title": "Permission policies — evaluation fields on tool events",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          },
+          {
+            "title": "OpenTelemetry — API tracing for tool uses",
+            "url": "https://docs.anthropic.com/en/docs/build-with-claude/opentelemetry"
+          },
+          {
+            "title": "Session event stream / async tools run",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/async-tools-run"
+          }
+        ],
+        "follow_ups": [
+          "Root-Cause Isolation from Logs and Traces",
+          "Production Reliability Controls"
+        ]
+      },
+      "Cross-domain link": {
+        "concept": "Delegation sits at the intersection of **architecture (Domain 1)**, **tool integration (Domain 3)**, **eval coverage (Domain 4)**, and **governance (Domain 5)**. Shipping gates without evals for the ungated path is a joint failure.",
+        "anthropic_docs": "Governance: `always_ask` + confirmations (*Permission policies*). Integration: your app must honor `allow`/`ask`/`deny` on custom tools. Evaluation: *Outcomes* (Managed Agents) let a grader check session results against a rubric—useful for regression when you change escalation thresholds.",
+        "why_cert": "Blended scenarios ask for one **metric** (eval pass rate on escalations) and one **guardrail** (no billing tool without `ask`) together.",
+        "architecture_example": "Release gate: eval suite includes near-threshold receipts → expect `escalate`; load test confirms tier-1 p95; policy audit proves billing MCP tools are `always_ask`; on-call runbook names human queue owner.",
+        "pitfalls": "Evaluating only happy-path auto-approvals; governance review that ignores tool default `always_allow` on agent toolsets.",
+        "exercise": "Name one eval case + one permission_policy setting that jointly protect refund delegation.",
+        "links": [
+          {
+            "title": "Outcomes — rubric grading for agent sessions",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/outcomes"
+          },
+          {
+            "title": "Tool use + least-privilege posture",
+            "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"
+          },
+          {
+            "title": "Permission policies",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          }
+        ],
+        "follow_ups": [
+          "Evaluation Coverage Gaps",
+          "Human-in-the-Loop Checkpoints"
+        ]
+      },
+      "Rapid review": {
+        "concept": "3-minute brief: (1) workflow vs agent, (2) reversible → Claude fast path, (3) irreversible → `always_ask` or custom escalate, (4) `auto` ≠ human, (5) accountability in logs (`evaluated_permission`, owner id).",
+        "anthropic_docs": "Memorize doc phrases: ‘agents may pause for human feedback at checkpoints’ (Engineering); ‘`auto` is not a human checkpoint’ (Permission policies); custom tools pause with `agent.custom_tool_use` (Cookbook / async tools run).",
+        "why_cert": "Teach-back items reward crisp production vocabulary tied to Anthropic mechanisms, not ‘we’ll monitor it.’",
+        "architecture_example": "Checklist: classify request → pick pattern → scope tools → set permission_policy per irreversible tool → webhook on idle for human → OTel + session viewer → named owner for escalations.",
+        "pitfalls": "Product name dropping without policy semantics; skipping subprocess accountability for AI-generated actions (Domain 7 link).",
+        "exercise": "Recite the five-point brief aloud, naming one doc URL you’d open for each point.",
+        "links": [
+          {
+            "title": "Building effective agents — summary principles",
+            "url": "https://www.anthropic.com/engineering/building-effective-agents"
+          },
+          {
+            "title": "Permission policies — quick reference table",
+            "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+          },
+          {
+            "title": "Features overview — Managed Agents (permission policies, outcomes)",
+            "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+          }
+        ],
+        "follow_ups": [
+          "Task Delegation Between Claude and Humans",
+          "Human-in-the-Loop Checkpoints"
+        ]
+      }
+    }
+  }
+}

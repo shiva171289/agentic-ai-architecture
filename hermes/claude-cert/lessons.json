@@ -6,21 +6,32 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Foundations",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on foundations: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "CCAR-P items test whether you can explain Task Delegation Between Claude and Humans in production terms, not buzzwords.",
-    "architecture_example": "A team wires Claude into an existing service mesh. You document where Task Delegation Between Claude and Humans applies in the request path, which component owns the decision, and what telemetry proves it worked.",
+    "concept": "Anthropic separates **workflows** (orchestrated, predefined code paths) from **agents** (the model plans and chooses tools). Task delegation picks who owns each step—Claude, a human, or a shared seam—using three lenses: **reversibility** (can you undo the effect?), **stakes** (customer, financial, or compliance harm), and **accountability** (which role signs the outcome, not who typed faster).",
+    "why_cert": "CCAR-P scenarios ask who is accountable when Claude routed a refund, changed billing, or escalated badly—not whether you ‘used AI.’ You must name the owning component and cite reversibility, not vibes.",
+    "architecture_example": "Support ingress → router workflow sends FAQ lookups to Claude with read-only tools; refund requests hit `escalate(receipt_id, question)` (custom tool, session idles until `user.custom_tool_result`). Billing plan changes use `permission_policy: always_ask` on the payments MCP tool. Logs: `evaluated_permission`, `evaluation.reason_code`, and ticket owner on every irreversible path.",
     "code_sample": null,
-    "pitfalls": "Teams skip Task Delegation Between Claude and Humans when rushing pilots; exam scenarios punish optimistic assumptions.",
+    "pitfalls": "Treating permission policy `auto` as HR approval; gating every tool call (hours of delay) instead of only irreversible tools; no named human owner in the audit trail when Claude ‘decided.’",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents — workflows vs agents, human checkpoints",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Permission policies — always_ask vs auto (auto is not a human gate)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      },
+      {
+        "title": "Cookbook: Gate human-in-the-loop (decide / escalate custom tools)",
+        "url": "https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_gate_human_in_the_loop.ipynb"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Human-in-the-Loop Checkpoints",
+      "Architectural Pattern Selection"
     ],
-    "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Task Delegation Between Claude and Humans.",
-    "prerequisite_slugs": []
+    "exercise": "Draw two boxes (Claude / Human). For refunds, ticket notes, and billing changes, label: reversible?, stakes, accountable role, and which Anthropic mechanism applies (`always_ask`, custom `escalate`, or workflow-only).",
+    "prerequisite_slugs": [],
+    "anthropic_docs": "Docs anchor: the Engineering post *Building effective agents* defines workflows vs agents and states that agents may pause for human feedback at checkpoints. Managed Agents *Permission policies* warn that `auto` is **not** a human checkpoint—use `always_ask` or a custom `escalate()` tool when a person must approve before execution. The cookbook notebook *Gate: human-in-the-loop with custom tools* shows `decide()` vs `escalate()` as the application seam where humans take over."
   },
   {
     "sequence_order": 2,
@@ -29,23 +40,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Exam lens",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on exam lens: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Scenario items pair a constraint (residency, SLA, cost, risk) with a partial design. You must pick the option that satisfies the binding constraint.",
-    "architecture_example": "Given a workload where Task Delegation Between Claude and Humans is the stated pain, compare two designs and name which fails first under load or misuse.",
+    "concept": "Exam items pair a **binding constraint** (latency, residency, risk) with partial architectures. For delegation, the trap is ‘human everywhere’ vs ‘Claude everywhere.’ Anthropic’s guidance: gate **irreversible** actions; use routing workflows for distinct request classes; keep reversible paths fast.",
+    "why_cert": "Wrong answers often satisfy one constraint while violating accountability (e.g., full auto-approve for billing) or SLA (approve every bash call). State the binding constraint first, then eliminate options.",
+    "architecture_example": "Scenario A: approve every MCP call → p95 explodes. Scenario B: no gates on billing API → duplicate charges on retry. Correct: route low-risk contact edits to Claude; `always_ask` only on `change_billing_plan`; idempotency keys on payments (see Integration domain).",
     "code_sample": null,
-    "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
+    "pitfalls": "Choosing ‘confidence threshold’ gates for irreversible money movement; picking designs with zero trade-offs; ignoring who operates session persistence on marketplace deployments.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Routing workflow (customer service example)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Permission policies — approve risky actions",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      },
+      {
+        "title": "Tool use — side effects and your application layer",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Production Reliability Controls",
+      "Value-Based Architectural Decisions"
     ],
-    "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
+    "exercise": "Given: ‘billing change is irreversible; contact email must stay on-file only.’ List binding constraint, reject A/B/C options, residual risk.",
     "prerequisite_slugs": [
       "d1-task-delegation-foundations"
-    ]
+    ],
+    "anthropic_docs": "Use the *Building effective agents* **Routing** workflow (classify → specialized downstream) for mixed support queues. Pair with *Permission policies*: irreversible financial tools → `always_ask`; reversible reads → `always_allow` or scoped tools. Sample capstone logic in this repo’s billing gate lesson mirrors exam style."
   },
   {
     "sequence_order": 3,
@@ -54,23 +76,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Architecture pattern",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on architecture pattern: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Architect questions expect you to map business language to pattern names (workflow, agentic, Skills, RAG, supervisor).",
-    "architecture_example": "Reference flow: ingress → policy/orchestrator → Claude with tools/MCP → human gate on irreversible steps → audit sink. Highlight how Task Delegation Between Claude and Humans changes control flow.",
+    "concept": "Delegation architecture stacks Anthropic patterns: **augmented LLM** + tools, optional **orchestrator–workers** for unpredictable subtasks, **routing** for request classes, and explicit human seams on irreversible tools.",
+    "why_cert": "You must map a diagram to pattern names (workflow route, agent loop, subagent, human gate)—not generic ‘AI layer.’",
+    "architecture_example": "ingress → policy router (workflow) → primary Claude session with scoped tools → subagent for research-only thread (orchestrator–workers) → human queue on `escalate` / `always_ask` tools → OpenTelemetry + session viewer for audit.",
     "code_sample": null,
-    "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
+    "pitfalls": "Subagents without trace correlation IDs; human webhook on hot path instead of `session.status_idle` + webhooks in production; delegating money tools to subagents with `always_allow` defaults.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Multiagent orchestration — subagents vs dynamic workflows",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      },
+      {
+        "title": "Run session with async/custom tools (custom_tool_use events)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/async-tools-run"
+      },
+      {
+        "title": "Orchestrator–workers pattern",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Orchestrator and Subagent Decomposition",
+      "Instrumentation and Monitoring Gaps"
     ],
-    "exercise": "Draw the smallest diagram that still shows delegation boundaries for Task Delegation Between Claude and Humans.",
+    "exercise": "Minimal diagram: label workflow vs agent segments, one human seam, one telemetry sink. Mark where Managed Agents events appear (`agent.tool_use`, `session.status_idle`).",
     "prerequisite_slugs": [
       "d1-task-delegation-exam-lens"
-    ]
+    ],
+    "anthropic_docs": "*Multiagent orchestration*: subagents delegate one level deep (≤25 child threads); workflows run background agents without follow-up. For human custody, prefer **custom tools** that emit `agent.custom_tool_use` and resume on `user.custom_tool_result`, or `user.tool_confirmation` when `evaluated_permission` is `ask`."
   },
   {
     "sequence_order": 4,
@@ -79,23 +112,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Trade-offs",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on trade-offs: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Professional items weigh efficiency, transformation, productivity, solution cost, and SLA together.",
-    "architecture_example": "When Task Delegation Between Claude and Humans conflicts with cost or latency, state the quality floor you will not violate and the metric that guards it.",
+    "concept": "Delegation trades **latency and cost** for **control**. Anthropic notes agents trade latency/cost for task performance—your job is to delegate only where the business pillar (accuracy, risk, SLA) requires it.",
+    "why_cert": "Domain 1 items weigh efficiency vs transformation vs risk. Justify gates with a **quality floor** (e.g., no unapproved billing change) and a metric (p95 for tier-1, approval queue depth for tier-2).",
+    "architecture_example": "Tier-1: Haiku + routing workflow for FAQs (cost/latency). Tier-2: Sonnet agent with `escalate` only near policy thresholds (quality). Non-negotiable: zero auto-execute on billing write tools.",
     "code_sample": null,
-    "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
+    "pitfalls": "Optimizing token cost while moving irreversible actions to ungated tools; calibrating `escalate` so Claude escalates everything (reviewer fatigue) or nothing (risk).",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "When (not) to use agents — latency/cost tradeoff",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Permission policies — per-tool overrides",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      },
+      {
+        "title": "Models overview — tier routing (Haiku vs Sonnet)",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Model Tier Selection",
+      "Cost and Latency Optimization"
     ],
-    "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
+    "exercise": "One sentence per pillar: why you chose `always_ask` on tool X but not tool Y, citing reversibility.",
     "prerequisite_slugs": [
       "d1-task-delegation-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": "*Building effective agents*: start with the simplest pattern; add agentic complexity only when measured improvement warrants it. *Permission policies*: `always_ask` on every tool destroys throughput; `always_allow` on side-effecting tools shifts accountability to you. Use per-tool overrides (e.g., bash `always_ask`, reads `always_allow`)."
   },
   {
     "sequence_order": 5,
@@ -104,23 +148,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Failure modes",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on failure modes: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Production debugging items ask you to read traces and pick root cause among prompt, retrieval, tool, subagent, and model mismatch.",
-    "architecture_example": "For Task Delegation Between Claude and Humans, list two early warning signals (metric or log line) and the runbook step that contains blast radius.",
+    "concept": "Delegation failures show up in **traces**, not model vibes: wrong `evaluated_permission`, missing `user.tool_confirmation`, escalations that never resume, or subagents that synthesized without human-required evidence.",
+    "why_cert": "Production debugging items ask for the **first** broken component in the chain (router, policy, human queue, tool idempotency).",
+    "architecture_example": "Warnings: spike in `evaluated_permission: ask` with no matching confirmations (stuck sessions); `escalate` calls without `user.custom_tool_result` within SLA; duplicate payments with same idempotency key absent.",
     "code_sample": null,
-    "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
+    "pitfalls": "Blaming ‘hallucination’ when the app ran a tool despite `deny`; long-lived HTTP streams holding human review instead of webhook + idle pattern.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Permission policies — evaluation fields on tool events",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      },
+      {
+        "title": "OpenTelemetry — API tracing for tool uses",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/opentelemetry"
+      },
+      {
+        "title": "Session event stream / async tools run",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/async-tools-run"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Root-Cause Isolation from Logs and Traces",
+      "Production Reliability Controls"
     ],
-    "exercise": "From a trace snippet, circle the first component that violated Task Delegation Between Claude and Humans.",
+    "exercise": "From a trace with `requires_action` and a duplicate payment, circle the first violated boundary (policy, human, integration).",
     "prerequisite_slugs": [
       "d1-task-delegation-trade-offs"
-    ]
+    ],
+    "anthropic_docs": "Inspect `evaluated_permission` and `evaluation.reason_code` on each tool event (*Permission policies*). On idle sessions, `session.status_idle` with `stop_reason.type: requires_action` lists pending confirmations. Denied `auto` calls cannot be overridden client-side—fix policy or prompt, not retries."
   },
   {
     "sequence_order": 6,
@@ -129,23 +184,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Cross-domain link",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on cross-domain link: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Domains are weighted separately but scenarios blend them—design choices in Domain 1 change integration risk in Domain 3.",
-    "architecture_example": "Relate Task Delegation Between Claude and Humans to at least one objective in governance and one in evaluation so releases stay gated.",
+    "concept": "Delegation sits at the intersection of **architecture (Domain 1)**, **tool integration (Domain 3)**, **eval coverage (Domain 4)**, and **governance (Domain 5)**. Shipping gates without evals for the ungated path is a joint failure.",
+    "why_cert": "Blended scenarios ask for one **metric** (eval pass rate on escalations) and one **guardrail** (no billing tool without `ask`) together.",
+    "architecture_example": "Release gate: eval suite includes near-threshold receipts → expect `escalate`; load test confirms tier-1 p95; policy audit proves billing MCP tools are `always_ask`; on-call runbook names human queue owner.",
     "code_sample": null,
-    "pitfalls": "Shipping without eval coverage for the path Task Delegation Between Claude and Humans protects is a governance gap.",
+    "pitfalls": "Evaluating only happy-path auto-approvals; governance review that ignores tool default `always_allow` on agent toolsets.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Outcomes — rubric grading for agent sessions",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/outcomes"
+      },
+      {
+        "title": "Tool use + least-privilege posture",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"
+      },
+      {
+        "title": "Permission policies",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Evaluation Coverage Gaps",
+      "Human-in-the-Loop Checkpoints"
     ],
-    "exercise": "Name one metric and one guardrail that jointly cover Task Delegation Between Claude and Humans.",
+    "exercise": "Name one eval case + one permission_policy setting that jointly protect refund delegation.",
     "prerequisite_slugs": [
       "d1-task-delegation-failure-modes"
-    ]
+    ],
+    "anthropic_docs": "Governance: `always_ask` + confirmations (*Permission policies*). Integration: your app must honor `allow`/`ask`/`deny` on custom tools. Evaluation: *Outcomes* (Managed Agents) let a grader check session results against a rubric—useful for regression when you change escalation thresholds."
   },
   {
     "sequence_order": 7,
@@ -154,23 +220,34 @@
     "domain_title": "Solution Design and Architecture",
     "week_number": 1,
     "title": "Task Delegation Between Claude and Humans: Rapid review",
-    "concept": "Assign work to Claude, humans, or shared paths using reversibility, stakes, and accountability. This card focuses on rapid review: how Task Delegation Between Claude and Humans shows up when designing Claude systems.",
-    "why_cert": "Use this card the day before mocks: can you teach Task Delegation Between Claude and Humans to a senior engineer in three minutes?",
-    "architecture_example": "Checklist: requirement → pattern → surface/runtime → tools/MCP scope → eval metric → guardrail → handoff owner.",
+    "concept": "3-minute brief: (1) workflow vs agent, (2) reversible → Claude fast path, (3) irreversible → `always_ask` or custom escalate, (4) `auto` ≠ human, (5) accountability in logs (`evaluated_permission`, owner id).",
+    "why_cert": "Teach-back items reward crisp production vocabulary tied to Anthropic mechanisms, not ‘we’ll monitor it.’",
+    "architecture_example": "Checklist: classify request → pick pattern → scope tools → set permission_policy per irreversible tool → webhook on idle for human → OTel + session viewer → named owner for escalations.",
     "code_sample": null,
-    "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
+    "pitfalls": "Product name dropping without policy semantics; skipping subprocess accountability for AI-generated actions (Domain 7 link).",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents — summary principles",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Permission policies — quick reference table",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/permission-policies"
+      },
+      {
+        "title": "Features overview — Managed Agents (permission policies, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      }
     ],
     "follow_ups": [
-      "Task Delegation Between Claude and Humans"
+      "Task Delegation Between Claude and Humans",
+      "Human-in-the-Loop Checkpoints"
     ],
-    "exercise": "Recite the checklist aloud without notes.",
+    "exercise": "Recite the five-point brief aloud, naming one doc URL you’d open for each point.",
     "prerequisite_slugs": [
       "d1-task-delegation-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": "Memorize doc phrases: ‘agents may pause for human feedback at checkpoints’ (Engineering); ‘`auto` is not a human checkpoint’ (Permission policies); custom tools pause with `agent.custom_tool_use` (Cookbook / async tools run)."
   },
   {
     "sequence_order": 8,
@@ -185,15 +262,25 @@
     "code_sample": null,
     "pitfalls": "Teams skip End-to-End Architecture Evaluation when rushing pilots; exam scenarios punish optimistic assumptions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to End-to-End Architecture Evaluation.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 9,
@@ -208,9 +295,18 @@
     "code_sample": null,
     "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -218,7 +314,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d1-e2e-eval-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 10,
@@ -233,9 +330,18 @@
     "code_sample": null,
     "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -243,7 +349,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for End-to-End Architecture Evaluation.",
     "prerequisite_slugs": [
       "d1-e2e-eval-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 11,
@@ -258,9 +365,18 @@
     "code_sample": null,
     "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -268,7 +384,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d1-e2e-eval-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 12,
@@ -283,9 +400,18 @@
     "code_sample": null,
     "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -293,7 +419,8 @@
     "exercise": "From a trace snippet, circle the first component that violated End-to-End Architecture Evaluation.",
     "prerequisite_slugs": [
       "d1-e2e-eval-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 13,
@@ -308,9 +435,18 @@
     "code_sample": null,
     "pitfalls": "Shipping without eval coverage for the path End-to-End Architecture Evaluation protects is a governance gap.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -318,7 +454,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover End-to-End Architecture Evaluation.",
     "prerequisite_slugs": [
       "d1-e2e-eval-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 14,
@@ -333,9 +470,18 @@
     "code_sample": null,
     "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "End-to-End Architecture Evaluation"
@@ -343,7 +489,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d1-e2e-eval-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 15,
@@ -358,15 +505,25 @@
     "code_sample": null,
     "pitfalls": "Teams skip Architectural Pattern Selection when rushing pilots; exam scenarios punish optimistic assumptions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Architectural Pattern Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 16,
@@ -381,9 +538,18 @@
     "code_sample": null,
     "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -391,7 +557,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d1-pattern-selection-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 17,
@@ -406,9 +573,18 @@
     "code_sample": null,
     "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -416,7 +592,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Architectural Pattern Selection.",
     "prerequisite_slugs": [
       "d1-pattern-selection-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 18,
@@ -431,9 +608,18 @@
     "code_sample": null,
     "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -441,7 +627,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d1-pattern-selection-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 19,
@@ -456,9 +643,18 @@
     "code_sample": null,
     "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -466,7 +662,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Architectural Pattern Selection.",
     "prerequisite_slugs": [
       "d1-pattern-selection-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 20,
@@ -481,9 +678,18 @@
     "code_sample": null,
     "pitfalls": "Shipping without eval coverage for the path Architectural Pattern Selection protects is a governance gap.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -491,7 +697,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Architectural Pattern Selection.",
     "prerequisite_slugs": [
       "d1-pattern-selection-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 21,
@@ -506,9 +713,18 @@
     "code_sample": null,
     "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Architectural Pattern Selection"
@@ -516,7 +732,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d1-pattern-selection-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 22,
@@ -531,15 +748,25 @@
     "code_sample": null,
     "pitfalls": "Teams skip Orchestrator and Subagent Decomposition when rushing pilots; exam scenarios punish optimistic assumptions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Orchestrator and Subagent Decomposition.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 23,
@@ -554,9 +781,18 @@
     "code_sample": null,
     "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -564,7 +800,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 24,
@@ -579,9 +816,18 @@
     "code_sample": null,
     "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -589,7 +835,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Orchestrator and Subagent Decomposition.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 25,
@@ -604,9 +851,18 @@
     "code_sample": null,
     "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -614,7 +870,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 26,
@@ -629,9 +886,18 @@
     "code_sample": null,
     "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -639,7 +905,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Orchestrator and Subagent Decomposition.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 27,
@@ -654,9 +921,18 @@
     "code_sample": null,
     "pitfalls": "Shipping without eval coverage for the path Orchestrator and Subagent Decomposition protects is a governance gap.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -664,7 +940,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Orchestrator and Subagent Decomposition.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 28,
@@ -679,9 +956,18 @@
     "code_sample": null,
     "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Orchestrator and Subagent Decomposition"
@@ -689,7 +975,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d1-orchestrator-subagent-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 29,
@@ -704,15 +991,25 @@
     "code_sample": null,
     "pitfalls": "Teams skip Value-Based Architectural Decisions when rushing pilots; exam scenarios punish optimistic assumptions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Value-Based Architectural Decisions.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 30,
@@ -727,9 +1024,18 @@
     "code_sample": null,
     "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -737,7 +1043,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d1-value-decisions-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 31,
@@ -752,9 +1059,18 @@
     "code_sample": null,
     "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -762,7 +1078,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Value-Based Architectural Decisions.",
     "prerequisite_slugs": [
       "d1-value-decisions-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 32,
@@ -777,9 +1094,18 @@
     "code_sample": null,
     "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -787,7 +1113,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d1-value-decisions-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 33,
@@ -802,9 +1129,18 @@
     "code_sample": null,
     "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -812,7 +1148,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Value-Based Architectural Decisions.",
     "prerequisite_slugs": [
       "d1-value-decisions-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 34,
@@ -827,9 +1164,18 @@
     "code_sample": null,
     "pitfalls": "Shipping without eval coverage for the path Value-Based Architectural Decisions protects is a governance gap.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -837,7 +1183,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Value-Based Architectural Decisions.",
     "prerequisite_slugs": [
       "d1-value-decisions-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 35,
@@ -852,9 +1199,18 @@
     "code_sample": null,
     "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Value-Based Architectural Decisions"
@@ -862,7 +1218,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d1-value-decisions-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 36,
@@ -877,15 +1234,25 @@
     "code_sample": null,
     "pitfalls": "Teams skip Deployment Surface and Agent Runtime Selection when rushing pilots; exam scenarios punish optimistic assumptions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Deployment Surface and Agent Runtime Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 37,
@@ -900,9 +1267,18 @@
     "code_sample": null,
     "pitfalls": "Do not choose answers that claim zero trade-offs; the professional exam rewards explicit trade-off language.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -910,7 +1286,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d1-deployment-surface-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 38,
@@ -925,9 +1302,18 @@
     "code_sample": null,
     "pitfalls": "Over-decomposing into subagents without observability is a common wrong answer.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -935,7 +1321,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Deployment Surface and Agent Runtime Selection.",
     "prerequisite_slugs": [
       "d1-deployment-surface-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 39,
@@ -950,9 +1337,18 @@
     "code_sample": null,
     "pitfalls": "Optimizing only for token cost while accuracy collapses is a trap in Domain 4 items.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -960,7 +1356,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d1-deployment-surface-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 40,
@@ -975,9 +1372,18 @@
     "code_sample": null,
     "pitfalls": "Blaming the model when tools lack idempotency is a frequent integration miss.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -985,7 +1391,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Deployment Surface and Agent Runtime Selection.",
     "prerequisite_slugs": [
       "d1-deployment-surface-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 41,
@@ -1000,9 +1407,18 @@
     "code_sample": null,
     "pitfalls": "Shipping without eval coverage for the path Deployment Surface and Agent Runtime Selection protects is a governance gap.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -1010,7 +1426,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Deployment Surface and Agent Runtime Selection.",
     "prerequisite_slugs": [
       "d1-deployment-surface-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 42,
@@ -1025,9 +1442,18 @@
     "code_sample": null,
     "pitfalls": "Memorizing product names without custody/latency implications fails deployment-surface questions.",
     "links": [
-      "https://docs.anthropic.com/en/docs/intro",
-      "https://www.anthropic.com/engineering",
-      "https://academy.claude.com/courses"
+      {
+        "title": "Building effective agents (workflows, routing, orchestrator–workers)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Platform features overview (Managed Agents, tools, outcomes)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/overview"
+      },
+      {
+        "title": "Multiagent orchestration (subagents vs workflows)",
+        "url": "https://docs.anthropic.com/en/docs/managed-agents/multiagent-orchestration"
+      }
     ],
     "follow_ups": [
       "Deployment Surface and Agent Runtime Selection"
@@ -1035,7 +1461,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d1-deployment-surface-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 43,
@@ -1058,7 +1485,8 @@
       "Model Tier Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Model Tier Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 44,
@@ -1083,7 +1511,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-model-tier-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 45,
@@ -1108,7 +1537,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Model Tier Selection.",
     "prerequisite_slugs": [
       "d2-model-tier-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 46,
@@ -1133,7 +1563,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-model-tier-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 47,
@@ -1158,7 +1589,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Model Tier Selection.",
     "prerequisite_slugs": [
       "d2-model-tier-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 48,
@@ -1183,7 +1615,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Model Tier Selection.",
     "prerequisite_slugs": [
       "d2-model-tier-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 49,
@@ -1208,7 +1641,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-model-tier-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 50,
@@ -1231,7 +1665,8 @@
       "System Prompt Diagnosis and Revision"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to System Prompt Diagnosis and Revision.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 51,
@@ -1256,7 +1691,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-system-prompt-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 52,
@@ -1281,7 +1717,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for System Prompt Diagnosis and Revision.",
     "prerequisite_slugs": [
       "d2-system-prompt-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 53,
@@ -1306,7 +1743,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-system-prompt-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 54,
@@ -1331,7 +1769,8 @@
     "exercise": "From a trace snippet, circle the first component that violated System Prompt Diagnosis and Revision.",
     "prerequisite_slugs": [
       "d2-system-prompt-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 55,
@@ -1356,7 +1795,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover System Prompt Diagnosis and Revision.",
     "prerequisite_slugs": [
       "d2-system-prompt-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 56,
@@ -1381,7 +1821,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-system-prompt-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 57,
@@ -1404,7 +1845,8 @@
       "Prompting Technique Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Prompting Technique Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 58,
@@ -1429,7 +1871,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-prompting-technique-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 59,
@@ -1454,7 +1897,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Prompting Technique Selection.",
     "prerequisite_slugs": [
       "d2-prompting-technique-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 60,
@@ -1479,7 +1923,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-prompting-technique-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 61,
@@ -1504,7 +1949,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Prompting Technique Selection.",
     "prerequisite_slugs": [
       "d2-prompting-technique-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 62,
@@ -1529,7 +1975,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Prompting Technique Selection.",
     "prerequisite_slugs": [
       "d2-prompting-technique-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 63,
@@ -1554,7 +2001,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-prompting-technique-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 64,
@@ -1577,7 +2025,8 @@
       "Context Composition and Token Economics"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Context Composition and Token Economics.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 65,
@@ -1602,7 +2051,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-token-economics-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 66,
@@ -1627,7 +2077,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Context Composition and Token Economics.",
     "prerequisite_slugs": [
       "d2-token-economics-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 67,
@@ -1652,7 +2103,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-token-economics-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 68,
@@ -1677,7 +2129,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Context Composition and Token Economics.",
     "prerequisite_slugs": [
       "d2-token-economics-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 69,
@@ -1702,7 +2155,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Context Composition and Token Economics.",
     "prerequisite_slugs": [
       "d2-token-economics-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 70,
@@ -1727,7 +2181,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-token-economics-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 71,
@@ -1750,7 +2205,8 @@
       "Cache Breakpoints and Reusable Packaging"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Cache Breakpoints and Reusable Packaging.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 72,
@@ -1775,7 +2231,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-cache-packaging-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 73,
@@ -1800,7 +2257,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Cache Breakpoints and Reusable Packaging.",
     "prerequisite_slugs": [
       "d2-cache-packaging-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 74,
@@ -1825,7 +2283,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-cache-packaging-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 75,
@@ -1850,7 +2309,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Cache Breakpoints and Reusable Packaging.",
     "prerequisite_slugs": [
       "d2-cache-packaging-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 76,
@@ -1875,7 +2335,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Cache Breakpoints and Reusable Packaging.",
     "prerequisite_slugs": [
       "d2-cache-packaging-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 77,
@@ -1900,7 +2361,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-cache-packaging-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 78,
@@ -1923,7 +2385,8 @@
       "Reasoning Effort and Context Lifecycle"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Reasoning Effort and Context Lifecycle.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 79,
@@ -1948,7 +2411,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 80,
@@ -1973,7 +2437,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Reasoning Effort and Context Lifecycle.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 81,
@@ -1998,7 +2463,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 82,
@@ -2023,7 +2489,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Reasoning Effort and Context Lifecycle.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 83,
@@ -2048,7 +2515,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Reasoning Effort and Context Lifecycle.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 84,
@@ -2073,7 +2541,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d2-context-lifecycle-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 85,
@@ -2096,7 +2565,8 @@
       "Least-Privilege Tool Configuration"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Least-Privilege Tool Configuration.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 86,
@@ -2121,7 +2591,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 87,
@@ -2146,7 +2617,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Least-Privilege Tool Configuration.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 88,
@@ -2171,7 +2643,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 89,
@@ -2196,7 +2669,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Least-Privilege Tool Configuration.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 90,
@@ -2221,7 +2695,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Least-Privilege Tool Configuration.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 91,
@@ -2246,7 +2721,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-least-privilege-tools-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 92,
@@ -2269,7 +2745,8 @@
       "Authentication and Authorization Posture"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Authentication and Authorization Posture.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 93,
@@ -2294,7 +2771,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-authn-authz-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 94,
@@ -2319,7 +2797,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Authentication and Authorization Posture.",
     "prerequisite_slugs": [
       "d3-authn-authz-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 95,
@@ -2344,7 +2823,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-authn-authz-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 96,
@@ -2369,7 +2849,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Authentication and Authorization Posture.",
     "prerequisite_slugs": [
       "d3-authn-authz-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 97,
@@ -2394,7 +2875,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Authentication and Authorization Posture.",
     "prerequisite_slugs": [
       "d3-authn-authz-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 98,
@@ -2419,7 +2901,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-authn-authz-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 99,
@@ -2442,7 +2925,8 @@
       "Relieving the Binding Performance Constraint"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Relieving the Binding Performance Constraint.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 100,
@@ -2467,7 +2951,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-binding-constraint-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 101,
@@ -2492,7 +2977,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Relieving the Binding Performance Constraint.",
     "prerequisite_slugs": [
       "d3-binding-constraint-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 102,
@@ -2517,7 +3003,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-binding-constraint-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 103,
@@ -2542,7 +3029,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Relieving the Binding Performance Constraint.",
     "prerequisite_slugs": [
       "d3-binding-constraint-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 104,
@@ -2567,7 +3055,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Relieving the Binding Performance Constraint.",
     "prerequisite_slugs": [
       "d3-binding-constraint-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 105,
@@ -2592,7 +3081,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-binding-constraint-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 106,
@@ -2615,7 +3105,8 @@
       "Instrumentation and Monitoring Gaps"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Instrumentation and Monitoring Gaps.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 107,
@@ -2640,7 +3131,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 108,
@@ -2665,7 +3157,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Instrumentation and Monitoring Gaps.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 109,
@@ -2690,7 +3183,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 110,
@@ -2715,7 +3209,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Instrumentation and Monitoring Gaps.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 111,
@@ -2740,7 +3235,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Instrumentation and Monitoring Gaps.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 112,
@@ -2765,7 +3261,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-monitoring-gaps-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 113,
@@ -2788,7 +3285,8 @@
       "Retrieval Architecture Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Retrieval Architecture Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 114,
@@ -2813,7 +3311,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 115,
@@ -2838,7 +3337,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Retrieval Architecture Selection.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 116,
@@ -2863,7 +3363,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 117,
@@ -2888,7 +3389,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Retrieval Architecture Selection.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 118,
@@ -2913,7 +3415,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Retrieval Architecture Selection.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 119,
@@ -2938,7 +3441,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-retrieval-arch-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 120,
@@ -2961,7 +3465,8 @@
       "Connection Mechanism Selection"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Connection Mechanism Selection.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 121,
@@ -2986,7 +3491,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 122,
@@ -3011,7 +3517,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Connection Mechanism Selection.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 123,
@@ -3036,7 +3543,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 124,
@@ -3061,7 +3569,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Connection Mechanism Selection.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 125,
@@ -3086,7 +3595,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Connection Mechanism Selection.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 126,
@@ -3111,7 +3621,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-connection-mechanism-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 127,
@@ -3134,7 +3645,8 @@
       "Progressive Discovery vs Monolithic Context"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Progressive Discovery vs Monolithic Context.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 128,
@@ -3159,7 +3671,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 129,
@@ -3184,7 +3697,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Progressive Discovery vs Monolithic Context.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 130,
@@ -3209,7 +3723,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 131,
@@ -3234,7 +3749,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Progressive Discovery vs Monolithic Context.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 132,
@@ -3259,7 +3775,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Progressive Discovery vs Monolithic Context.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 133,
@@ -3284,7 +3801,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-progressive-discovery-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 134,
@@ -3307,7 +3825,8 @@
       "Production Reliability Controls"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Production Reliability Controls.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 135,
@@ -3332,7 +3851,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d3-reliability-controls-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 136,
@@ -3357,7 +3877,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Production Reliability Controls.",
     "prerequisite_slugs": [
       "d3-reliability-controls-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 137,
@@ -3382,7 +3903,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d3-reliability-controls-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 138,
@@ -3407,7 +3929,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Production Reliability Controls.",
     "prerequisite_slugs": [
       "d3-reliability-controls-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 139,
@@ -3432,7 +3955,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Production Reliability Controls.",
     "prerequisite_slugs": [
       "d3-reliability-controls-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 140,
@@ -3457,7 +3981,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d3-reliability-controls-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 141,
@@ -3479,7 +4004,8 @@
       "Evaluation Coverage Gaps"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Evaluation Coverage Gaps.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 142,
@@ -3503,7 +4029,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-eval-coverage-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 143,
@@ -3527,7 +4054,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Evaluation Coverage Gaps.",
     "prerequisite_slugs": [
       "d4-eval-coverage-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 144,
@@ -3551,7 +4079,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-eval-coverage-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 145,
@@ -3575,7 +4104,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Evaluation Coverage Gaps.",
     "prerequisite_slugs": [
       "d4-eval-coverage-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 146,
@@ -3599,7 +4129,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Evaluation Coverage Gaps.",
     "prerequisite_slugs": [
       "d4-eval-coverage-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 147,
@@ -3623,7 +4154,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-eval-coverage-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 148,
@@ -3645,7 +4177,8 @@
       "Deriving Evaluations from Business Processes"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Deriving Evaluations from Business Processes.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 149,
@@ -3669,7 +4202,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-business-evals-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 150,
@@ -3693,7 +4227,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Deriving Evaluations from Business Processes.",
     "prerequisite_slugs": [
       "d4-business-evals-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 151,
@@ -3717,7 +4252,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-business-evals-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 152,
@@ -3741,7 +4277,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Deriving Evaluations from Business Processes.",
     "prerequisite_slugs": [
       "d4-business-evals-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 153,
@@ -3765,7 +4302,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Deriving Evaluations from Business Processes.",
     "prerequisite_slugs": [
       "d4-business-evals-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 154,
@@ -3789,7 +4327,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-business-evals-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 155,
@@ -3811,7 +4350,8 @@
       "LLM-as-Judge Design and Bias"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to LLM-as-Judge Design and Bias.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 156,
@@ -3835,7 +4375,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-llm-judge-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 157,
@@ -3859,7 +4400,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for LLM-as-Judge Design and Bias.",
     "prerequisite_slugs": [
       "d4-llm-judge-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 158,
@@ -3883,7 +4425,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-llm-judge-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 159,
@@ -3907,7 +4450,8 @@
     "exercise": "From a trace snippet, circle the first component that violated LLM-as-Judge Design and Bias.",
     "prerequisite_slugs": [
       "d4-llm-judge-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 160,
@@ -3931,7 +4475,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover LLM-as-Judge Design and Bias.",
     "prerequisite_slugs": [
       "d4-llm-judge-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 161,
@@ -3955,7 +4500,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-llm-judge-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 162,
@@ -3977,7 +4523,8 @@
       "Experimental Design for Configuration Comparison"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Experimental Design for Configuration Comparison.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 163,
@@ -4001,7 +4548,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-experiment-design-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 164,
@@ -4025,7 +4573,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Experimental Design for Configuration Comparison.",
     "prerequisite_slugs": [
       "d4-experiment-design-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 165,
@@ -4049,7 +4598,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-experiment-design-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 166,
@@ -4073,7 +4623,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Experimental Design for Configuration Comparison.",
     "prerequisite_slugs": [
       "d4-experiment-design-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 167,
@@ -4097,7 +4648,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Experimental Design for Configuration Comparison.",
     "prerequisite_slugs": [
       "d4-experiment-design-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 168,
@@ -4121,7 +4673,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-experiment-design-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 169,
@@ -4143,7 +4696,8 @@
       "Root-Cause Isolation from Logs and Traces"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Root-Cause Isolation from Logs and Traces.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 170,
@@ -4167,7 +4721,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-root-cause-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 171,
@@ -4191,7 +4746,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Root-Cause Isolation from Logs and Traces.",
     "prerequisite_slugs": [
       "d4-root-cause-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 172,
@@ -4215,7 +4771,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-root-cause-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 173,
@@ -4239,7 +4796,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Root-Cause Isolation from Logs and Traces.",
     "prerequisite_slugs": [
       "d4-root-cause-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 174,
@@ -4263,7 +4821,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Root-Cause Isolation from Logs and Traces.",
     "prerequisite_slugs": [
       "d4-root-cause-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 175,
@@ -4287,7 +4846,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-root-cause-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 176,
@@ -4309,7 +4869,8 @@
       "Cost and Latency Optimization"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Cost and Latency Optimization.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 177,
@@ -4333,7 +4894,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-cost-latency-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 178,
@@ -4357,7 +4919,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Cost and Latency Optimization.",
     "prerequisite_slugs": [
       "d4-cost-latency-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 179,
@@ -4381,7 +4944,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-cost-latency-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 180,
@@ -4405,7 +4969,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Cost and Latency Optimization.",
     "prerequisite_slugs": [
       "d4-cost-latency-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 181,
@@ -4429,7 +4994,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Cost and Latency Optimization.",
     "prerequisite_slugs": [
       "d4-cost-latency-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 182,
@@ -4453,7 +5019,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-cost-latency-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 183,
@@ -4475,7 +5042,8 @@
       "Model Version Migration"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Model Version Migration.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 184,
@@ -4499,7 +5067,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d4-model-migration-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 185,
@@ -4523,7 +5092,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Model Version Migration.",
     "prerequisite_slugs": [
       "d4-model-migration-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 186,
@@ -4547,7 +5117,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d4-model-migration-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 187,
@@ -4571,7 +5142,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Model Version Migration.",
     "prerequisite_slugs": [
       "d4-model-migration-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 188,
@@ -4595,7 +5167,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Model Version Migration.",
     "prerequisite_slugs": [
       "d4-model-migration-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 189,
@@ -4619,7 +5192,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d4-model-migration-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 190,
@@ -4641,7 +5215,8 @@
       "Guardrail Placement"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Guardrail Placement.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 191,
@@ -4665,7 +5240,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 192,
@@ -4689,7 +5265,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Guardrail Placement.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 193,
@@ -4713,7 +5290,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 194,
@@ -4737,7 +5315,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Guardrail Placement.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 195,
@@ -4761,7 +5340,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Guardrail Placement.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 196,
@@ -4785,7 +5365,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-guardrail-placement-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 197,
@@ -4807,7 +5388,8 @@
       "Prompt Injection Surface and Controls"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Prompt Injection Surface and Controls.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 198,
@@ -4831,7 +5413,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-injection-surface-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 199,
@@ -4855,7 +5438,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Prompt Injection Surface and Controls.",
     "prerequisite_slugs": [
       "d5-injection-surface-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 200,
@@ -4879,7 +5463,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-injection-surface-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 201,
@@ -4903,7 +5488,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Prompt Injection Surface and Controls.",
     "prerequisite_slugs": [
       "d5-injection-surface-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 202,
@@ -4927,7 +5513,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Prompt Injection Surface and Controls.",
     "prerequisite_slugs": [
       "d5-injection-surface-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 203,
@@ -4951,7 +5538,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-injection-surface-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 204,
@@ -4973,7 +5561,8 @@
       "Risk Assessment and Ranking"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Risk Assessment and Ranking.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 205,
@@ -4997,7 +5586,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-risk-ranking-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 206,
@@ -5021,7 +5611,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Risk Assessment and Ranking.",
     "prerequisite_slugs": [
       "d5-risk-ranking-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 207,
@@ -5045,7 +5636,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-risk-ranking-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 208,
@@ -5069,7 +5661,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Risk Assessment and Ranking.",
     "prerequisite_slugs": [
       "d5-risk-ranking-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 209,
@@ -5093,7 +5686,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Risk Assessment and Ranking.",
     "prerequisite_slugs": [
       "d5-risk-ranking-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 210,
@@ -5117,7 +5711,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-risk-ranking-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 211,
@@ -5139,7 +5734,8 @@
       "Human-in-the-Loop Checkpoints"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Human-in-the-Loop Checkpoints.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 212,
@@ -5163,7 +5759,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 213,
@@ -5187,7 +5784,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Human-in-the-Loop Checkpoints.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 214,
@@ -5211,7 +5809,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 215,
@@ -5235,7 +5834,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Human-in-the-Loop Checkpoints.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 216,
@@ -5259,7 +5859,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Human-in-the-Loop Checkpoints.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 217,
@@ -5283,7 +5884,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-hitl-checkpoints-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 218,
@@ -5305,7 +5907,8 @@
       "Architectural Controls for Compliance"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Architectural Controls for Compliance.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 219,
@@ -5329,7 +5932,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-compliance-controls-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 220,
@@ -5353,7 +5957,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Architectural Controls for Compliance.",
     "prerequisite_slugs": [
       "d5-compliance-controls-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 221,
@@ -5377,7 +5982,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-compliance-controls-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 222,
@@ -5401,7 +6007,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Architectural Controls for Compliance.",
     "prerequisite_slugs": [
       "d5-compliance-controls-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 223,
@@ -5425,7 +6032,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Architectural Controls for Compliance.",
     "prerequisite_slugs": [
       "d5-compliance-controls-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 224,
@@ -5449,7 +6057,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-compliance-controls-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 225,
@@ -5471,7 +6080,8 @@
       "Bias Source Identification and Mitigation"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Bias Source Identification and Mitigation.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 226,
@@ -5495,7 +6105,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 227,
@@ -5519,7 +6130,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Bias Source Identification and Mitigation.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 228,
@@ -5543,7 +6155,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 229,
@@ -5567,7 +6180,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Bias Source Identification and Mitigation.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 230,
@@ -5591,7 +6205,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Bias Source Identification and Mitigation.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 231,
@@ -5615,7 +6230,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d5-bias-mitigation-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 232,
@@ -5637,7 +6253,8 @@
       "Unsupportable Commitments in SLAs"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Unsupportable Commitments in SLAs.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 233,
@@ -5661,7 +6278,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 234,
@@ -5685,7 +6303,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Unsupportable Commitments in SLAs.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 235,
@@ -5709,7 +6328,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 236,
@@ -5733,7 +6353,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Unsupportable Commitments in SLAs.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 237,
@@ -5757,7 +6378,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Unsupportable Commitments in SLAs.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 238,
@@ -5781,7 +6403,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d6-unsupported-sla-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 239,
@@ -5803,7 +6426,8 @@
       "Architecture Decision Records"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Architecture Decision Records.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 240,
@@ -5827,7 +6451,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d6-adr-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 241,
@@ -5851,7 +6476,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Architecture Decision Records.",
     "prerequisite_slugs": [
       "d6-adr-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 242,
@@ -5875,7 +6501,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d6-adr-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 243,
@@ -5899,7 +6526,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Architecture Decision Records.",
     "prerequisite_slugs": [
       "d6-adr-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 244,
@@ -5923,7 +6551,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Architecture Decision Records.",
     "prerequisite_slugs": [
       "d6-adr-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 245,
@@ -5947,7 +6576,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d6-adr-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 246,
@@ -5969,7 +6599,8 @@
       "Operational Handoff Completeness"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Operational Handoff Completeness.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 247,
@@ -5993,7 +6624,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d6-handoff-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 248,
@@ -6017,7 +6649,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Operational Handoff Completeness.",
     "prerequisite_slugs": [
       "d6-handoff-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 249,
@@ -6041,7 +6674,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d6-handoff-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 250,
@@ -6065,7 +6699,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Operational Handoff Completeness.",
     "prerequisite_slugs": [
       "d6-handoff-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 251,
@@ -6089,7 +6724,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Operational Handoff Completeness.",
     "prerequisite_slugs": [
       "d6-handoff-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 252,
@@ -6113,7 +6749,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d6-handoff-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 253,
@@ -6135,7 +6772,8 @@
       "Packaging Claude Code Workflows"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Packaging Claude Code Workflows.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 254,
@@ -6159,7 +6797,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d7-package-workflows-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 255,
@@ -6183,7 +6822,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Packaging Claude Code Workflows.",
     "prerequisite_slugs": [
       "d7-package-workflows-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 256,
@@ -6207,7 +6847,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d7-package-workflows-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 257,
@@ -6231,7 +6872,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Packaging Claude Code Workflows.",
     "prerequisite_slugs": [
       "d7-package-workflows-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 258,
@@ -6255,7 +6897,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Packaging Claude Code Workflows.",
     "prerequisite_slugs": [
       "d7-package-workflows-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 259,
@@ -6279,7 +6922,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d7-package-workflows-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 260,
@@ -6301,7 +6945,8 @@
       "Agent SDK and Claude Code Configuration"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Agent SDK and Claude Code Configuration.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 261,
@@ -6325,7 +6970,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d7-sdk-config-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 262,
@@ -6349,7 +6995,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Agent SDK and Claude Code Configuration.",
     "prerequisite_slugs": [
       "d7-sdk-config-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 263,
@@ -6373,7 +7020,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d7-sdk-config-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 264,
@@ -6397,7 +7045,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Agent SDK and Claude Code Configuration.",
     "prerequisite_slugs": [
       "d7-sdk-config-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 265,
@@ -6421,7 +7070,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Agent SDK and Claude Code Configuration.",
     "prerequisite_slugs": [
       "d7-sdk-config-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 266,
@@ -6445,7 +7095,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d7-sdk-config-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 267,
@@ -6467,7 +7118,8 @@
       "Accountability for AI-Generated Code"
     ],
     "exercise": "Sketch one box for Claude, one for humans, and label accountability for outcomes tied to Accountability for AI-Generated Code.",
-    "prerequisite_slugs": []
+    "prerequisite_slugs": [],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 268,
@@ -6491,7 +7143,8 @@
     "exercise": "Read a scenario and list: binding constraint, rejected options, residual risk.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-foundations"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 269,
@@ -6515,7 +7168,8 @@
     "exercise": "Draw the smallest diagram that still shows delegation boundaries for Accountability for AI-Generated Code.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-exam-lens"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 270,
@@ -6539,7 +7193,8 @@
     "exercise": "Write one sentence justifying your choice using a business pillar, not model enthusiasm.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-architecture-pattern"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 271,
@@ -6563,7 +7218,8 @@
     "exercise": "From a trace snippet, circle the first component that violated Accountability for AI-Generated Code.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-trade-offs"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 272,
@@ -6587,7 +7243,8 @@
     "exercise": "Name one metric and one guardrail that jointly cover Accountability for AI-Generated Code.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-failure-modes"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "sequence_order": 273,
@@ -6611,7 +7268,8 @@
     "exercise": "Recite the checklist aloud without notes.",
     "prerequisite_slugs": [
       "d7-ai-code-accountability-cross-domain-link"
-    ]
+    ],
+    "anthropic_docs": null
   },
   {
     "topic_slug": "capstone-sample1-residency",

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 DEFAULT_DB = Path(os.path.expanduser("~/data/claude_cert_learn.sqlite"))
 
 CERT_ROOT = Path(__file__).resolve().parents[1] / "claude-cert"
@@ -39,6 +39,7 @@ def lesson_body_hash(fields: dict[str, Any]) -> str:
         "links_json",
         "follow_ups_json",
         "exercise",
+        "anthropic_docs",
     )
     payload = {k: fields.get(k) for k in keys}
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False)
@@ -97,6 +98,7 @@ def migrate(db_path: Path | None = None) -> None:
                     links_json TEXT NOT NULL DEFAULT '[]',
                     follow_ups_json TEXT NOT NULL DEFAULT '[]',
                     exercise TEXT,
+                    anthropic_docs TEXT,
                     prerequisite_slugs_json TEXT NOT NULL DEFAULT '[]',
                     body_hash TEXT NOT NULL UNIQUE,
                     sent_at TEXT
@@ -116,6 +118,19 @@ def migrate(db_path: Path | None = None) -> None:
                 "INSERT INTO schema_meta(key, value) VALUES ('version', ?)",
                 (str(SCHEMA_VERSION),),
             )
+        else:
+            version = int(row["value"])
+            if version < 2:
+                cols = {
+                    r["name"]
+                    for r in conn.execute("PRAGMA table_info(lessons)").fetchall()
+                }
+                if "anthropic_docs" not in cols:
+                    conn.execute("ALTER TABLE lessons ADD COLUMN anthropic_docs TEXT")
+                conn.execute(
+                    "UPDATE schema_meta SET value=? WHERE key='version'",
+                    (str(SCHEMA_VERSION),),
+                )
         conn.commit()
 
 
