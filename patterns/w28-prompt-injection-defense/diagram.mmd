@@ -1,0 +1,19 @@
+flowchart TB
+  ing[Ingress: email, retrieved docs, tool results, peer messages]
+  san[Sanitizer: PII firewall and tokenizer]
+  exi[Intent extractor]
+  agt[Agent runtime - LLM]
+  cal[Proposed tool call]
+  gat[Intent gate: validates vs intent and policy]
+  tls[Tool / MCP gateway]
+  aud[Audit log]
+  ing --> san
+  san --> exi
+  exi --> agt
+  agt --> cal
+  cal --> gat
+  gat -->|allow| tls
+  gat -->|block| aud
+  tls --> aud
+  %% AWS deployment view: API Gateway -> sanitizer (Lambda / Local Zone PII firewall) -> AgentCore Runtime (agent) -> proposed tool call -> AgentCore Gateway intent gate -> MCP tools -> CloudWatch Logs + CloudTrail (audit). Per-agent IAM workload identity on every hop; guardrails as managed proactive controls in CloudFormation/CDK.
+  %% Azure deployment view: APIM at the boundary -> sanitizer (Foundry / APIM policy) -> Foundry Agent Service -> proposed tool call -> intent gate (APIM policy / Foundry guardrail) -> Foundry Toolbox tools -> Application Insights (audit). Entra managed identity per agent.
