@@ -8,6 +8,8 @@ from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from telegram_markup import format_link_html, inline_markup, pre_block, section_heading
+
 MESSAGE_MAX = 4096
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -24,16 +26,6 @@ def _loads_list(raw: str | list | None) -> list:
         return []
 
 
-def _format_link(item) -> str:
-    if isinstance(item, dict):
-        title = (item.get("title") or "").strip()
-        url = (item.get("url") or "").strip()
-        if title and url:
-            return f"{title}: {url}"
-        return url or title
-    return str(item).strip()
-
-
 def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
     """Return one or more Telegram message bodies (≤4096 chars each)."""
     title = row.get("title") or "Lesson"
@@ -42,46 +34,46 @@ def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
     seq = row.get("sequence_order") or sent + 1
 
     parts: list[str] = [
-        f"🎓 {title}",
-        f"📚 {domain_title} · Week {week}",
+        f"🎓 {inline_markup(title)}",
+        f"📚 {inline_markup(domain_title)} · Week {week}",
         "",
-        "Concept",
-        (row.get("concept") or "").strip(),
+        section_heading("Concept"),
+        inline_markup((row.get("concept") or "").strip()),
         "",
-        "Why it matters for CCAR-P",
-        (row.get("why_cert") or "").strip(),
+        section_heading("Why it matters for CCAR-P"),
+        inline_markup((row.get("why_cert") or "").strip()),
         "",
-        "Architecture example",
-        (row.get("architecture_example") or "").strip(),
+        section_heading("Architecture example"),
+        inline_markup((row.get("architecture_example") or "").strip()),
     ]
     doc_tie = (row.get("anthropic_docs") or "").strip()
     if doc_tie:
-        parts.extend(["", "Anthropic docs tie-in", doc_tie])
+        parts.extend(["", section_heading("Anthropic docs tie-in"), inline_markup(doc_tie)])
     code = (row.get("code_sample") or "").strip()
     if code:
-        parts.extend(["", "Sample code", code])
+        parts.extend(["", section_heading("Sample code"), pre_block(code)])
     parts.extend(
         [
             "",
-            "Common pitfalls",
-            (row.get("pitfalls") or "").strip(),
+            section_heading("Common pitfalls"),
+            inline_markup((row.get("pitfalls") or "").strip()),
         ]
     )
     links = _loads_list(row.get("links_json"))
     if links:
         parts.append("")
-        parts.append("Go deeper")
+        parts.append(section_heading("Go deeper"))
         for link in links[:6]:
-            parts.append(f"• {_format_link(link)}")
+            parts.append(f"• {format_link_html(link)}")
     follow = _loads_list(row.get("follow_ups_json"))
     if follow:
         parts.append("")
-        parts.append("Suggested follow-up topics")
+        parts.append(section_heading("Suggested follow-up topics"))
         for item in follow[:5]:
-            parts.append(f"• {item}")
+            parts.append(f"• {inline_markup(str(item).strip())}")
     exercise = (row.get("exercise") or "").strip()
     if exercise:
-        parts.extend(["", "Exercise", exercise])
+        parts.extend(["", section_heading("Exercise"), inline_markup(exercise)])
     parts.extend(
         [
             "",

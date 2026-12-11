@@ -23,6 +23,7 @@ def send_message(
     chat_id: str,
     text: str,
     *,
+    parse_mode: str | None = None,
     reply_markup: dict | None = None,
     disable_preview: bool = False,
 ) -> dict:
@@ -31,6 +32,8 @@ def send_message(
         "text": text[:4096],
         "disable_web_page_preview": disable_preview,
     }
+    if parse_mode:
+        params["parse_mode"] = parse_mode
     if reply_markup:
         params["reply_markup"] = json.dumps(reply_markup)
     return call(token, "sendMessage", params)
