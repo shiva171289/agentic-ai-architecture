@@ -43,6 +43,9 @@ PATH=/home/hermes/.local/bin:/usr/local/bin:/usr/bin:/bin
 45 6 * * * cd ~/work/agentic-ai-architecture && python3 hermes/tools/harvest_sources.py --days 7 --json-out ~/.hermes/news-queue/harvest-latest.json >> ~/logs/news-harvest.log 2>&1 && python3 hermes/tools/news_ingest.py --max-per-publisher 4 >> ~/logs/news-ingest.log 2>&1 && python3 hermes/tools/news_summarize.py >> ~/logs/news-summarize.log 2>&1 && python3 hermes/tools/news_cleanup.py >> ~/logs/news-cleanup.log 2>&1
 
 5 * * * * cd ~/work/agentic-ai-architecture && python3 hermes/tools/news_pulse_send.py >> ~/logs/news-pulse.log 2>&1
+
+# CCAR-P learning — hourly :30 UTC 03:30–12:30 (= 09:00–18:00 IST). Deterministic SQLite drip to owner DM.
+30 3-12 * * * cd ~/work/agentic-ai-architecture && python3 hermes/tools/claude_cert_send.py >> ~/logs/claude-cert-send.log 2>&1
 ```
 
 Exact `hermes run` syntax depends on Hermes version — replace with documented CLI or Telegram-triggered jobs if cron integration differs.

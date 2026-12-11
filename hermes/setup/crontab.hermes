@@ -30,6 +30,9 @@ PATH=/home/hermes/.local/bin:/usr/local/bin:/usr/bin:/bin
 # an hourly pulse (24/day) drained the queue and logged 34 dry runs out of 95.
 5 */2 * * * cd ~/work/agentic-ai-architecture && python3 hermes/tools/news_pulse_send.py >> ~/logs/news-pulse.log 2>&1
 
+# CCAR-P cert learning — hourly 03:30–12:30 UTC = 09:00–18:00 IST (:30). Send-only; no LLM.
+30 3-12 * * * cd ~/work/agentic-ai-architecture && python3 hermes/tools/claude_cert_send.py >> ~/logs/claude-cert-send.log 2>&1
+
 # Deliberately NOT scheduled: telegram_poll_approvals.py. Telegram allows one
 # getUpdates consumer per bot and the Hermes gateway owns it, so that poller got
 # HTTP 409 on every tick (1,464 consecutive failures) and never handled a single
