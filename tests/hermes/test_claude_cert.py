@@ -95,6 +95,22 @@ class ClaudeCertTests(unittest.TestCase):
         for part in parts:
             self.assertLessEqual(len(part), 4096)
 
+    def test_first_lesson_has_anthropic_doc_tie_in(self) -> None:
+        build(self.db_path, force=True)
+        with connect(self.db_path) as conn:
+            row = conn.execute(
+                "SELECT * FROM lessons WHERE topic_slug=?",
+                ("d1-task-delegation-foundations",),
+            ).fetchone()
+        assert row is not None
+        self.assertIn("workflows", (row["concept"] or "").lower())
+        self.assertIn("permission policies", (row["anthropic_docs"] or "").lower())
+        parts = format_lesson(dict(row), sent=0, total=280)
+        body = parts[0]
+        self.assertIn("Anthropic docs tie-in", body)
+        self.assertIn("building-effective-agents", body)
+        self.assertIn("permission-policies", body)
+
     def test_ist_window(self) -> None:
         inside = datetime(2026, 6, 1, 10, 30, tzinfo=IST)
         outside_morning = datetime(2026, 6, 1, 8, 59, tzinfo=IST)

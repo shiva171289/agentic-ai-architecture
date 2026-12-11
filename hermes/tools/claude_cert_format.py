@@ -12,16 +12,26 @@ MESSAGE_MAX = 4096
 IST = ZoneInfo("Asia/Kolkata")
 
 
-def _loads_list(raw: str | list | None) -> list[str]:
+def _loads_list(raw: str | list | None) -> list:
     if raw is None:
         return []
     if isinstance(raw, list):
-        return [str(x) for x in raw]
+        return raw
     try:
         data = json.loads(raw)
-        return [str(x) for x in data] if isinstance(data, list) else []
+        return data if isinstance(data, list) else []
     except json.JSONDecodeError:
         return []
+
+
+def _format_link(item) -> str:
+    if isinstance(item, dict):
+        title = (item.get("title") or "").strip()
+        url = (item.get("url") or "").strip()
+        if title and url:
+            return f"{title}: {url}"
+        return url or title
+    return str(item).strip()
 
 
 def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
@@ -44,6 +54,9 @@ def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
         "Architecture example",
         (row.get("architecture_example") or "").strip(),
     ]
+    doc_tie = (row.get("anthropic_docs") or "").strip()
+    if doc_tie:
+        parts.extend(["", "Anthropic docs tie-in", doc_tie])
     code = (row.get("code_sample") or "").strip()
     if code:
         parts.extend(["", "Sample code", code])
@@ -59,7 +72,7 @@ def format_lesson(row: dict[str, Any], *, sent: int, total: int) -> list[str]:
         parts.append("")
         parts.append("Go deeper")
         for link in links[:6]:
-            parts.append(f"• {link}")
+            parts.append(f"• {_format_link(link)}")
     follow = _loads_list(row.get("follow_ups_json"))
     if follow:
         parts.append("")

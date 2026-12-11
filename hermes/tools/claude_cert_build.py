@@ -109,6 +109,7 @@ def build(db_path: Path, *, force: bool) -> None:
                 "links_json": les.get("links"),
                 "follow_ups_json": les.get("follow_ups"),
                 "exercise": les.get("exercise"),
+                "anthropic_docs": les.get("anthropic_docs"),
             }
             bhash = lesson_body_hash(
                 {
@@ -128,9 +129,9 @@ def build(db_path: Path, *, force: bool) -> None:
                 INSERT INTO lessons(
                     sequence_order, topic_slug, domain, domain_title, week_number,
                     title, concept, why_cert, architecture_example, code_sample,
-                    pitfalls, links_json, follow_ups_json, exercise,
+                    pitfalls, links_json, follow_ups_json, exercise, anthropic_docs,
                     prerequisite_slugs_json, body_hash, sent_at
-                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)
                 """,
                 (
                     seq,
@@ -147,6 +148,7 @@ def build(db_path: Path, *, force: bool) -> None:
                     json.dumps(les.get("links") or [], ensure_ascii=False),
                     json.dumps(les.get("follow_ups") or [], ensure_ascii=False),
                     les.get("exercise"),
+                    les.get("anthropic_docs"),
                     json.dumps(les.get("prerequisite_slugs") or [], ensure_ascii=False),
                     bhash,
                 ),
