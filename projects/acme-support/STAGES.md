@@ -68,3 +68,4 @@ Return to latest work: `git checkout main`.
 | w25 | Knowledge-graph retrieval across product–symptom–policy |
 | w26 | Multi-agent reference architecture map for Acme v2 |
 | w27 | Q2 retrospective: fleet failure-mode catalogue and design challenge |
+| w28 | Prompt injection defense: sanitize the customer email at the boundary before the agent reads it |
