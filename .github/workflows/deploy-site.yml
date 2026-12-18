@@ -24,14 +24,21 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Cache Puppeteer browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('site/package-lock.json') }}
       - name: Install site deps
         working-directory: site
         run: npm ci || npm install
       - name: Install headless Chrome for Mermaid CLI
         working-directory: site
-        run: npx puppeteer browsers install chrome-headless-shell
+        run: npm run install:diagram-browser
       - name: Build
         working-directory: site
+        env:
+          CI: true
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

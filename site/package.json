@@ -7,7 +7,8 @@
     "dev": "npm run sync && astro dev",
     "build": "npm run sync && astro build",
     "preview": "astro preview",
-    "validate-links": "node ../scripts/validate-site-links.mjs"
+    "validate-links": "node ../scripts/validate-site-links.mjs",
+    "install:diagram-browser": "puppeteer browsers install chrome-headless-shell"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
@@ -24,6 +25,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@mermaid-js/mermaid-cli": "^11.4.0"
+    "@mermaid-js/mermaid-cli": "^11.4.0",
+    "puppeteer": "^25.19.0"
   }
 }

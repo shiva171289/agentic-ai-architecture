@@ -1,0 +1,17 @@
+flowchart TB
+  ing[Ingress: email, retrieved docs, tool results, peer messages]
+  san[Sanitizer: PII firewall and tokenizer]
+  exi[Intent extractor]
+  agt[Agent runtime - LLM]
+  cal[Proposed tool call]
+  gat[Intent gate: validates vs intent and policy]
+  tls[Tool / MCP gateway]
+  aud[Audit log]
+  ing --> san
+  san --> exi
+  exi --> agt
+  agt --> cal
+  cal --> gat
+  gat -->|allow| tls
+  gat -->|block| aud
+  tls --> aud

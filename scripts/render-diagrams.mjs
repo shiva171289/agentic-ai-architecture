@@ -1,23 +1,39 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteDir = path.join(root, "site");
 const patternsDir = path.join(root, "patterns");
-const diagramsPublic = path.join(root, "site", "public", "diagrams");
-const ogPublic = path.join(root, "site", "public", "og");
+const diagramsPublic = path.join(siteDir, "public", "diagrams");
+const ogPublic = path.join(siteDir, "public", "og");
 
 fs.mkdirSync(diagramsPublic, { recursive: true });
 fs.mkdirSync(ogPublic, { recursive: true });
 
 const mmdc = path.join(
-  root,
-  "site",
+  siteDir,
   "node_modules",
   ".bin",
   process.platform === "win32" ? "mmdc.cmd" : "mmdc",
 );
+
+function mmdcEnv() {
+  const env = { ...process.env };
+  try {
+    const require = createRequire(path.join(siteDir, "package.json"));
+    const puppeteer = require("puppeteer");
+    const executablePath = puppeteer.executablePath();
+    if (fs.existsSync(executablePath)) {
+      env.PUPPETEER_EXECUTABLE_PATH = executablePath;
+    }
+  } catch {
+    // puppeteer not installed or browser not downloaded yet
+  }
+  return env;
+}
 
 function extractLogicalMermaid(full) {
   const lines = [];
@@ -42,11 +58,16 @@ function writeOgThumb(weekId, title) {
   fs.writeFileSync(path.join(ogPublic, `${weekId}.svg`), svg);
 }
 
+const renderEnv = mmdcEnv();
 let rendered = 0;
+let expected = 0;
+let loggedMmdcError = false;
+
 for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
   if (!dir.isDirectory() || !dir.name.startsWith("w")) continue;
   const mmdPath = path.join(patternsDir, dir.name, "diagram.mmd");
   if (!fs.existsSync(mmdPath)) continue;
+  expected += 1;
 
   const full = fs.readFileSync(mmdPath, "utf8");
   const logical = extractLogicalMermaid(full);
@@ -58,11 +79,17 @@ for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
     try {
       execSync(`"${mmdc}" -i "${tmpMmd}" -o "${outSvg}" -b transparent`, {
         stdio: "pipe",
-        cwd: root,
+        cwd: siteDir,
+        env: renderEnv,
       });
       rendered += 1;
     } catch (e) {
-      console.warn("mmdc failed for", dir.name, e.message?.slice(0, 120));
+      console.warn("mmdc failed for", dir.name, e.message?.split("\n")[0]);
+      if (!loggedMmdcError && e.stderr) {
+        loggedMmdcError = true;
+        const detail = e.stderr.toString().trim();
+        if (detail) console.warn("mmdc stderr (first failure):\n", detail);
+      }
     }
   } else {
     console.warn("mmdc not found; skip SVG for", dir.name);
@@ -78,4 +105,11 @@ for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
   writeOgThumb(weekId, title);
 }
 
-console.log(`diagrams: ${rendered} SVG(s) in ${diagramsPublic}`);
+console.log(`diagrams: ${rendered}/${expected} SVG(s) in ${diagramsPublic}`);
+
+if (expected > 0 && rendered < expected && process.env.CI) {
+  console.error(
+    "diagram render incomplete — run `npm run install:diagram-browser` in site/ (Chrome for mmdc)",
+  );
+  process.exit(1);
+}

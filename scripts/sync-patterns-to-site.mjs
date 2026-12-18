@@ -33,7 +33,8 @@ for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
 
 try {
   execSync(`node "${path.join(scriptsDir, "render-diagrams.mjs")}"`, { stdio: "inherit" });
-} catch {
+} catch (e) {
+  if (process.env.CI) throw e;
   console.warn("diagram render skipped or partial");
 }
 
