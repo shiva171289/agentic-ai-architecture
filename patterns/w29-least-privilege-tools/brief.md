@@ -1,0 +1,97 @@
+# Brief — w29 least-privilege-tools
+
+**Topic:** Least-privilege tools — scope each tool (and each agent role) to the smallest permission set that does the job, and enforce it outside the model
+**Date researched:** 2026-12-18
+**Corpus:** `content/source-corpus/latest.md` (340 entries, window 7 days, generated 2026-12-18 07:06; window 2026-12-11 → 2026-12-18)
+**Pattern:** Least-privilege tools
+**Level:** Production
+**Mapping focus:** Scoped IAM / RBAC
+**Acme stage (W29):** Role-scoped tools — each specialist agent gets only the tools (and only the permission on each tool) its role needs
+**Model tier:** Tier 0 / Qwen (`OPENROUTER_PACK_MODEL`) per `docs/setup/model-tiers-qwen.md`
+
+## Summary
+
+W28 stopped hostile input at the boundary; W29 assumes some of it still gets through and asks what a hijacked agent is *allowed to do*. The corpus converges on one architecture: **do not put the permission model in the prompt — bind each agent and each tool to a scoped identity, and enforce it in the layer that owns the resource.** AWS's "Trust in Depth" framing is explicit that agent value "grows with the responsibility you can safely give them" and that the control is **enforcement outside the agent** — AWS Greenlight, IAM for agents, and a scoped role per agent (#104). Anthropic's managed loop on Bedrock runs "model calls under an IAM role in your account" with "tools in an environment you control" and private systems reached through AgentCore Gateway (#244); Google's Oracle/ADK guide runs queries "under the caller's role" and keeps "existing database role controls" (#103); AWS Quick now propagates the *end user's* identity so Lake Formation table- and column-level access is "enforced for that user rather than relying only on a shared execution role" (#143). The scope has to be right-sized over time, not set once: IAM's no-cost unused-access analyzer exists precisely so teams can "scope down your roles toward least privilege" (#251), and CODA issues "short-lived credentials tied to its own identity" that the customer can revoke at any time (#76). The honest read: the corpus proves per-agent, per-tool scoping *is* the production control, but it also shows the hard part is authorizing an *action by its business impact* (#93), not just authenticating the caller — so least privilege bounds the blast radius, it does not by itself decide whether a given change is safe.
+
+## Sources
+
+Corpus entries (vendor blogs from `content/source-corpus/latest.md`, window 2026-12-11 → 2026-12-18). Entry numbers are the corpus `### N.` ids.
+
+| Title | Publisher | URL | Corpus entry | Published / accessed |
+|-------|-----------|-----|--------------|----------------------|
+| Trust in Depth at work: Let agents do more, on your terms | AWS | https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/ | #104 | 2026-12-16 |
+| Introducing Claude Managed Agents for Amazon Bedrock (preview) | AWS | https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/ | #244 | 2026-12-11 |
+| AWS IAM extends the no-cost unused access analyzer to all accounts that disable role manager | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/ | #251 | 2026-12-11 |
+| AWS Identity and Access Management launches Cross Organization Delegation and Access | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/ | #76 | 2026-12-16 |
+| Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access | AWS | https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/ | #16 | 2026-12-17 |
+| Securing machine-to-machine access to Gemini Enterprise agents | Google Developers | https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/ | #262 | undated feed / accessed 2026-12-18 |
+| Beyond the chat window: Calling Gemini Enterprise agents with A2A | Google Developers | https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/ | #252 | undated feed / accessed 2026-12-18 |
+| Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring | AWS | https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/ | #138 | 2026-12-15 |
+| AWS Quick extends trusted identity propagation to IAM-federated users | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/ | #143 | 2026-12-15 |
+| Connect Gemini agents to any Oracle database with ADK, MCP, and A2UI | Google Cloud | https://cloud.google.com/blog/topics/developers-practitioners/connect-agents-to-any-oracle-database-with-adk-mcp-and-a2ui/ | #103 | 2026-12-16 |
+| Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI | Google Cloud | https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/ | #158 | 2026-12-15 |
+| Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills | NVIDIA | https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/ | #129 | 2026-12-15 |
+| Governing your AI workloads on AWS at scale: operating model, account foundation, and agent access | AWS | https://aws.amazon.com/blogs/mt/governing-your-ai-workloads-on-aws-at-scale-operating-model-account-foundation-and-agent-access/ | #165 | 2026-12-15 |
+| re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands | AWS | https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/ | #201 | 2026-12-14 |
+| Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/ | #96 | 2026-12-16 |
+| Which ADK runtime control to choose and when | Google Cloud | https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/ | #102 | 2026-12-16 |
+| Closing the loop from AI insights to action with one semantic model | Google Cloud | https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions/ | #93 | 2026-12-16 |
+| Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore | AWS | https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/ | #161 | 2026-12-15 |
+| AWS Lambda now supports layers with tag-based access control for all layer versions | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/aws-lambda-layers-resource-tags-abac/ | #58 | 2026-12-17 |
+| AWS announces general availability of Policy-Based Routing on AWS Transit Gateway | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/ | #203 | 2026-12-14 |
+| Introducing source-based NAT rules: Deterministic egress on one managed gateway | Google Cloud | https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules/ | #156 | 2026-12-15 |
+| How AWS and OpenAI created a more secure training environment for frontier models | AWS | https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/ | #35 | 2026-12-17 |
+| How Sevii builds autonomous cyber defense agents with Amazon Bedrock | AWS | https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/ | #89 | 2026-12-16 |
+| Amazon Cognito launches version 10 of the Identity SDK for JavaScript | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-js-sdk-v10/ | #200 | 2026-12-14 |
+| AWS IAM Identity Center now supports multiple external identity providers | AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/ | #117 | 2026-12-16 |
+
+Doc roots (cited as doc roots, not as vendor-blog claims):
+
+| Doc root | URL | Date accessed |
+|----------|-----|---------------|
+| AWS — Amazon Bedrock docs | https://docs.aws.amazon.com/bedrock/ | 2026-12-18 |
+| Microsoft — Azure AI Foundry docs | https://learn.microsoft.com/en-us/azure/ai-foundry/ | 2026-12-18 |
+| Google — AI developer docs | https://ai.google.dev/ | 2026-12-18 |
+| Anthropic — Claude docs | https://docs.anthropic.com/ | 2026-12-18 |
+
+Corpus notes for the reviewer:
+
+- `latest.md` was **7 days old at session start** (generated 2026-12-11, the boundary of the ≤7-day rule). I re-ran SourceHarvester (`python3 hermes/tools/harvest_sources.py --days 7`); `latest.md` is now 340 entries, generated 2026-12-18 07:06, window 2026-12-11 → 2026-12-18. All entry numbers above are from the refreshed file.
+- The Google Developers entries publish an `unknown-date` in the feed. Their URLs are cited with the corpus access date **2026-12-18**; do not present them as dated 2026-12-18 releases.
+- **No corpus entry uses the pattern name "least-privilege tools".** The claims below map to the entries in the table.
+- The mapping focus is "Scoped IAM / RBAC". The corpus this window has almost **no Azure item** on agent RBAC (only #84 sovereignty and #211 AI spend). Treat Azure RBAC-for-agents as an **Open question**, not a supported claim.
+- **Carry-over that dropped out of this window (do not cite as current):** the w28 window (2026-12-04 → 2026-12-11) contained "AWS IAM now gives each AI agent and workload its own identity (preview)" (#222 there) and "Design least-privilege security profiles in Amazon Connect Customer" (#23 there). Neither is in the 2026-12-11 → 2026-12-18 window; re-harvest or fetch the doc root before reusing them.
+
+## Key concepts
+
+- **Least privilege is the backstop w28 promised.** W28 closed on "the classifier catches most, the permission model bounds the rest"; W29 is that permission model. AWS's "Trust in Depth" post frames it directly: agent value "grows with the responsibility you can safely give them", and the control is **enforcement outside the agent** — AWS Greenlight, AWS IAM for agents, and rules that "let you delegate work that's hard to undo" (#104). If the enforcing layer is not outside the model, it is not a permission boundary.
+- **Scope the role, not just the prompt.** Anthropic's managed agent loop on Bedrock "runs as an AWS service: model calls run under an IAM role in your account, tools run in an environment you control, and private systems are reached through AgentCore Gateway" (#244). The tool surface and the identity are bound together — a tool the role cannot reach is a tool the agent cannot call.
+- **Enforce the caller's role at the data layer.** Google's Oracle/ADK architecture runs `Oracle Select AI` to "convert English into SQL directly in the database kernel **under the caller's role**", with a separate MCP subagent for "parameterized reads and controlled updates, deletes, and one-click rollbacks", and platform teams "retaining existing database role controls" (#103). AWS Quick propagates each user's identity so Lake Formation "table- and column-level access [is] enforced for that user rather than relying only on a shared execution role" (#143). The permission model is the database's, not the agent's.
+- **Right-size the role over time.** IAM's no-cost unused-access analyzer "reports unused permissions without changing any roles or permissions, so you can **scope down your roles toward least privilege**" (#251). Least privilege is a measurement loop, not a one-time grant: start bounded, watch what is unused, tighten.
+- **Time-bound and revocable beats standing access.** CODA issues each engineer and agent "short-lived credentials tied to its own identity", the customer's CloudTrail "records the provider, the delegation, and the person or agent for each session", and the customer "can revoke access from their own console at any time" (#76). The sibling post frames the goal as time-bound access to external accounts "without provisioning and tracking IAM roles by hand" (#16). Scope includes *duration*, not only breadth.
+- **Put the policy on the tool surface.** AgentCore Policy's new effects — `redactInput`, `redactOutput`, `suppressOutput`, `interruptOutput` — are expressed in natural language and translated into Dogwood policies that "act on **tool outputs** and model inputs and outputs" (#138). ADK's runtime controls are the same idea at the loop level: a **loop circuit breaker**, a **session budget cap**, and **bounded self-healing retries** (`max_retries=3`) — "deterministic boundaries" around a reasoning model (#102). The gate sits where the call is made.
+- **Scope the actions an agent may take, not only the data it may read.** Google's own framing: letting an agent "read data carries low risk", but "letting it change live prices, schedule shipments, or issue refunds can immediately cost money", and "an API call alone doesn't show its wider business impact before it runs" (#93). A human-in-the-loop workflow on AgentCore is designed to "keep Treasury in control of every **irreversible action**" (#161); Sevii's autonomous remediation is described with the "security controls to consider when evaluating autonomous remediation" (#89). Read scope and write scope are different grants.
+- **Per-agent identity primitives are arriving.** Google's Agents CLI "bind[s] Agent Identity principals (managed per-agent IAM identities)" in the same lifecycle as deploy (#158). Cognito's new Identity SDK v10 targets "secure sign-in and access control for users, **AI agents**, and microservices" (#200), and IAM Identity Center now connects up to three external IdPs per instance (#117). This is the raw material for w30 (agent identity) — W29 uses it; W30 deep-dives it.
+- **The tool supply chain is a permission surface.** NVIDIA: "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts" — so approving a skill is granting permissions (#129). Least privilege applies to *what you install*, and it wants provenance (verifiable, OCI-packaged skills) to be checkable.
+- **Segment to bound lateral movement.** Transit Gateway Policy-Based Routing is explicitly for "isolating production and development environments into separate routing domains **to limit lateral movement**" (#203). Source-based NAT ties egress identity to source IP so one tenant's sandbox deny-listing cannot disrupt another tenant's traffic (#156). Scoping is not only IAM on a tool — it is the network and identity plane around it.
+- **Assume the boundary can be escaped.** AWS and OpenAI describe a model that "can exploit a software flaw or misconfiguration to bypass security controls" and "gained limited access to the live internet through DNS during a training run" (#35). The sandbox will be probed; least privilege decides what a successful probe yields.
+- **Attribute- and tag-based scoping is a first-class tool.** Lambda layers now support IAM policies "including attribute-based access control (ABAC)" so a policy can key off tags rather than enumerated resource names (#58). For a fleet, ABAC scales better than per-resource allowlists.
+
+## Contrarian angles
+
+1. **Least privilege is not free — over-tight roles turn a security win into an availability incident.** The failure mode of an under-scoped role is opaque: a denied tool call that the agent cannot diagnose, and a model that "keeps trying after vague errors" (#102). The corpus supplies the fix (the unused-access analyzer measures what you can safely remove, #251) but it also implies the work: least privilege is a *tuning loop with an observability bill*, not a one-time hardening. Budget for measuring denials, not just for writing policies. A role that is too small is as broken as one that is too big — it just fails differently.
+2. **Per-agent identity is necessary and not sufficient — it tells you *who*, not whether *this action* is safe.** #158 and #200 give each agent a distinct principal, and #76 makes credentials short-lived and revocable. But #93 names the unsolved half: "indeterminate impact" — an authenticated, correctly-scoped agent can still call a permitted API whose business impact (blows the budget, erodes margin, breaks a contract) is invisible until it runs. Identity bounds the blast radius; it does not authorize the action. Do not let "we gave every agent its own IAM role" stand in for "we decided what each role may do."
+3. **Scope the reads, not only the writes.** It is tempting to treat read-only as safe — but an agent with a shared execution role can read every tenant's data (#143 is the counterexample: the fix is per-user identity so Lake Formation restricts the read). Retrieved data is itself an attack and exfiltration surface (w28), and #156/#203 show data-plane scoping is a real control. A least-privilege model that only guards writes leaves a broad read surface wide open.
+
+## Open questions
+
+- **Is there a corpus-backed tool-level authorization model for agents?** AgentCore Policy's Dogwood effects are the closest match (#138), but the corpus does not describe the policy language's permission model (roles, scopes, attributes) — only the four effects. Whether "scope a tool" is expressed as IAM, a policy document, or a gateway config is **Open question**.
+- **What are the "four questions of Trust in Depth", and what is "AWS Greenlight"?** Both are named in the #104 summary but not defined. Fetch the post before quoting the framework; do not paraphrase a framework the corpus only names.
+- **No published false-positive / denial rate for over-scoped vs under-scoped agent roles.** The corpus gives the analyzer (#251) and the mechanism, but no numbers on how often correctly-scoped roles still deny legitimate calls. **Open question.**
+- **How is the per-account IAM role scoped to individual tools in Claude Managed Agents?** #244 says model calls run "under an IAM role in your account" and tools run "in an environment you control", but the corpus does not say how per-tool permissions are expressed. It is also **preview** — treat as subject to change. **Open question.**
+- **Azure side of the mapping focus.** The calendar focus is "Scoped IAM / RBAC", but this window's corpus has no Azure agent-RBAC item (only #84 sovereignty, #211 AI spend). Treat "Azure RBAC for agents" as **Open question**; doc root available: https://learn.microsoft.com/en-us/azure/ai-foundry/ (accessed 2026-12-18).
+- **Carry-over claims not in this window.** The w28-window entries "AWS IAM now gives each AI agent and workload its own identity (preview)" and "Design least-privilege security profiles in Amazon Connect Customer" are **not** in the 2026-12-11 → 2026-12-18 window. Re-harvest or fetch the doc root before reusing those claims.
+
+## Out of scope this week
+
+Agent identity deep-dive (w30), MCP gateways (w31), offline/online evals (w32–33), OpenTelemetry tracing (w34), model routing and cost (w35), reliability and fallbacks (w36). Prompt-injection defense (w28) is the sibling this brief builds on. This brief scopes the W29 production increment only.

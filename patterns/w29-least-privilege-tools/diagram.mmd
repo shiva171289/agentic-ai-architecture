@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph Agents
+    sup[Supervisor]
+    pol[Policy agent]
+    ord[Order agent]
+    ref[Refund agent]
+  end
+  subgraph Scope["Scoped tool surface per role"]
+    tls[Tool surface]
+  end
+  subgraph Enforce["Enforcement layer outside the model"]
+    pdp[Policy decision point / gateway]
+    cred[Credential issuer]
+    aud[Audit log]
+  end
+  subgraph Res["Resource layer that owns the data"]
+    odb[Orders DB]
+    crm[CRM]
+    pst[Policy store]
+  end
+  sup -->|routes| pol
+  sup -->|routes| ord
+  sup -->|routes| ref
+  pol -->|role scope| tls
+  ord -->|role scope| tls
+  ref -->|role scope| tls
+  tls -->|authorize each call| pdp
+  cred -->|short-lived, revocable| tls
+  pdp -->|in scope| odb
+  pdp -->|in scope| crm
+  pdp -->|in scope| pst
+  odb -->|read runs under caller role| aud
+  crm -->|read runs under caller role| aud
+  pst -->|read runs under caller role| aud
+  ref -.->|hijacked: proposes update_order| pdp
+  pdp -->|out of scope: deny| aud
+  pdp -->|verdict| aud
+  %% AWS deployment view: API Gateway -> each agent under its own IAM role -> agent runtime -> proposed tool call -> AgentCore Gateway / AgentCore Policy (decision outside the model) -> tool -> data layer enforcing the caller's role (Lake Formation) -> CloudTrail audit; short-lived credentials from IAM.
+  %% Azure deployment view: API Management at the boundary -> each agent under an Entra managed identity with scoped RBAC -> Foundry Agent Service -> proposed tool call -> APIM policy / Azure Policy decision -> tool -> data layer enforcing the caller's role (Entra + RBAC) -> Application Insights audit; short-lived credentials from Key Vault.

@@ -69,3 +69,4 @@ Return to latest work: `git checkout main`.
 | w26 | Multi-agent reference architecture map for Acme v2 |
 | w27 | Q2 retrospective: fleet failure-mode catalogue and design challenge |
 | w28 | Prompt injection defense: sanitize the customer email at the boundary before the agent reads it |
+| w29 | Least-privilege tools: bind each specialist role to its own tool surface and enforce the scope at the resource |
