@@ -19,6 +19,10 @@ const mmdc = path.join(
   ".bin",
   process.platform === "win32" ? "mmdc.cmd" : "mmdc",
 );
+const puppeteerConfigFile = path.join(siteDir, "mmdc-puppeteer.json");
+const mmdcPuppeteerFlag = fs.existsSync(puppeteerConfigFile)
+  ? `-p "${puppeteerConfigFile}" `
+  : "";
 
 function mmdcEnv() {
   const env = { ...process.env };
@@ -77,11 +81,14 @@ for (const dir of fs.readdirSync(patternsDir, { withFileTypes: true })) {
   const outSvg = path.join(diagramsPublic, `${dir.name}.svg`);
   if (fs.existsSync(mmdc)) {
     try {
-      execSync(`"${mmdc}" -i "${tmpMmd}" -o "${outSvg}" -b transparent`, {
+      execSync(
+        `"${mmdc}" ${mmdcPuppeteerFlag}-i "${tmpMmd}" -o "${outSvg}" -b transparent`,
+        {
         stdio: "pipe",
         cwd: siteDir,
         env: renderEnv,
-      });
+      },
+      );
       rendered += 1;
     } catch (e) {
       console.warn("mmdc failed for", dir.name, e.message?.split("\n")[0]);
