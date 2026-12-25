@@ -1,0 +1,40 @@
+flowchart TB
+  subgraph Callers
+    cust[Customer]
+  end
+  subgraph Agents
+    sup[Supervisor agent]
+    pol[Policy agent]
+    ref[Refund agent]
+  end
+  subgraph Identity["Identity plane outside the agent"]
+    fed[Workload identity federation]
+    iss[Credential issuer]
+    reg[Identity registry lifecycle]
+  end
+  subgraph Relying["Relying resources"]
+    odb[Orders DB]
+    pst[Policy store]
+    rsvc[Refund service]
+  end
+  subgraph Audit["Audit"]
+    log[Audit log actor on-behalf-of session]
+  end
+  cust -->|request as caller| sup
+  sup -->|routes| pol
+  sup -->|routes| ref
+  sup -.->|acts with the caller identity| fed
+  fed -->|keyless exchange no static key| iss
+  iss -->|short-lived token per agent principal| sup
+  iss -->|short-lived token per agent principal| pol
+  iss -->|short-lived token per agent principal| ref
+  reg -->|inventory and expiry| iss
+  sup -->|call as acme.agent.supervisor| odb
+  pol -->|call as acme.agent.policy| pst
+  ref -->|call as acme.agent.refund| rsvc
+  odb -->|verdict| log
+  pst -->|verdict| log
+  rsvc -->|verdict| log
+  iss -->|revoke independent of deployment| log
+  %% AWS deployment view: API Gateway -> each agent under its own IAM principal -> workload-identity federation exchanges a trusted identity for a short-lived STS token (no static key) -> proposed tool call -> AgentCore Policy decides -> tool -> CloudTrail records the actor, the delegation, and the session; IAM Access Analyzer feeds the inventory loop.
+  %% Azure deployment view: API Management at the boundary -> each agent under its own Entra managed identity -> workload identity federation exchanges a trusted identity for a short-lived Entra token -> proposed tool call -> Azure Policy / APIM policy decides -> tool -> Application Insights and Entra sign-in logs record the actor and session; Entra access reviews feed the lifecycle loop.
