@@ -47,7 +47,7 @@ The session appends a `session_id:` line — strip it before saving the artifact
 - Before staging, `git add` only `patterns/wNN-slug` and `projects/acme-support` — the repo root can hold stray untracked `q_*.txt` / `*_raw.txt` from prior or concurrent runs that must never be committed, alongside the generated `content/source-corpus` and `content/daily-brief`.
 - The ground-rules block is `hermes/skills/_shared/ground-rules.md`, not `_shared/ground-rules.md` inside each skill directory.
 - The pattern-sample suite and the Acme suite use different `pythonpath` roots: run them from their own directories (`cd patterns/wNN-slug/code && pytest`, `cd projects/acme-support && pytest`). A single root invocation fails collection.
-- Where no `uv` is on PATH, run the bundled interpreter: `"$(dirname "$(readlink -f "$(which python)")")/python" -m pytest -q`.
+- Where no `uv` is on PATH, reuse the Acme venv interpreter: `projects/acme-support/.venv/bin/python -m pytest -q`. It has pytest and works for BOTH suites — run the pattern sample from `patterns/wNN-slug/code` and the Acme suite from `projects/acme-support`. (The "bundled interpreter" via `$(which python)` is the Hermes venv and usually has no pytest.)
 - Send the step-9 checklist with `python3 hermes/tools/notify_dm.py --file <path>`. It sources `~/.hermes/.env` itself (terminal sessions do not inherit it) and resolves the owner's DM internally: `TELEGRAM_APPROVAL_CHAT_ID` → `TELEGRAM_HOME_CHANNEL` → first `TELEGRAM_ALLOWED_USERS` entry. Do **not** build a chat id from `TELEGRAM_CHAT_ID` — that is the news group, and a checklist landing there is the exact bug this helper exists to prevent.
 
 Never commit secrets. Never push to `main`.
