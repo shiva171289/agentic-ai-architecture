@@ -1,5 +1,5 @@
 {
-  "last_published_week": "w30",
-  "last_merged_to_main_week": "w30",
+  "last_published_week": "w31",
+  "last_merged_to_main_week": "w31",
   "notes": "Automation targets the week AFTER last_published_week."
 }

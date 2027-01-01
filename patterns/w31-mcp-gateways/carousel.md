@@ -1,0 +1,9 @@
+# Carousel — w31
+
+1. **The question w29 and w30 left open.** W29 scoped *what* each agent may do and W30 named *who* it is. But with several servers and several agents, the permission model lives in N×M places. W31 asks: where does the governed boundary live?
+2. **The pattern.** Front every MCP server with one gateway that enforces identity, policy, and audit at the boundary — and keep the agent a caller. One place decides "which agent, which tool, on whose behalf, this session".
+3. **Enforce outside the agent.** The gateway makes the allow/deny call outside the agent's code. Policy expressed in the caller is bypassable by construction.
+4. **Tool-level policy, not request counts.** The policy unit is the `(caller, tool)` pair. A classic API gateway governs volume; it does not govern which tool, called by which agent, on whose behalf.
+5. **The gateway must be the only path.** A reachable direct MCP endpoint turns the gateway into well-governed traffic beside an ungoverned one. Close the direct paths by network and credential scope — convention is not a control.
+6. **AWS vs Azure.** AWS: one identity-aware MCP gateway on AgentCore, tool-level policy outside the agent, OAuth 2.0 client-credentials for unattended agents, CloudTrail for the audit record. Azure: an APIM-hosted MCP entry with managed MCP endpoints, per-tool APIM policy, Entra managed identity, Application Insights plus Entra sign-in logs. Several named gateway products are Public Beta or preview — treat each per its own post.
+7. **Earn the hop.** A gateway is a new single point of failure and a new latency hop, and it governs only the traffic that goes through it. Re-buying an API gateway you already run is not governance. Next: w32 — offline evaluations.

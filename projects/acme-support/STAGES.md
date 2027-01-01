@@ -71,3 +71,4 @@ Return to latest work: `git checkout main`.
 | w28 | Prompt injection defense: sanitize the customer email at the boundary before the agent reads it |
 | w29 | Least-privilege tools: bind each specialist role to its own tool surface and enforce the scope at the resource |
 | w30 | Agent identity: each specialist acts as its own non-human principal with a short-lived keyless credential and an audit actor per call |
+| w31 | Central MCP gateway: front the w11 MCP registry with one governed entry that decides identity, per-tool policy, and audit at the boundary; the agent stays a caller |
