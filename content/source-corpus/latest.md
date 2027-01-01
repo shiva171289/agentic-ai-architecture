@@ -1,6 +1,6 @@
 # Vendor source corpus
 
-**Generated (UTC):** 2026-12-25 07:06
+**Generated (UTC):** 2027-01-01 07:07
 **Window:** last 14 days
 **Keyword filter:** (none — all items in window)
 
@@ -10,7 +10,657 @@ Config: `hermes/sources/verified-sources.json` (version 3)
 
 ## Entries
 
-### 1. Customize Long-Lived Multi-Channel Proactive Engagements with Amazon Connect Customer Visual Journey Builder
+### 1. Faster, fairer, more accurate: Digital transformation and AI in tax
+
+- **Publisher:** AWS (`aws-public-sector-blog`)
+- **URL:** https://aws.amazon.com/blogs/publicsector/faster-fairer-more-accurate-digital-transformation-and-ai-in-tax/
+- **Published:** 2026-12-31
+
+Tax authorities worldwide are rebuilding their systems around real-time data and AI.
+This post covers three areas that matter most: resilience, moving AI from pilot to
+production, and trust. It shares success stories from Belgium, Israel, the UK,
+Australia, New Zealand and Singapore.
+
+### 2. Amazon Connect Customer now supports proficiency levels from 0 to 10
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/
+- **Published:** 2026-12-31
+
+Amazon Connect Customer now supports agent proficiency levels from 0 to 10, up from 1 to
+5. With agent proficiency-based routing, contact centers can match each contact to an
+agent with the right level of expertise in a required skill, helping to reduce transfers
+and handle times. The expanded levels give managers finer-grained control to
+differentiate between new hires and experts in the same skill. For example, an insurer
+can route complex claims to agents at level 8 or higher, and send routine policy
+questions to newer agents at levels 2 to 4, so experienced agents stay available for the
+contacts that need them. Existing proficiencies and routing criteria continue to work
+without changes. Expanded proficiency levels are available in all AWS Regions where
+Amazon Connect Customer is available. To learn more, see the Amazon Connect Customer
+Administrator Guide .
+
+### 3. Building AI agents with NVIDIA on AWS
+
+- **Publisher:** AWS (`aws-industries-blog`)
+- **URL:** https://aws.amazon.com/blogs/industries/building-ai-agents-with-nvidia-on-aws/
+- **Published:** 2026-12-31
+
+NVIDIA and AWS each offer tools for building AI agents. This post walks through each
+phase of building one and shows how the two work together, using a vehicle diagnostics
+agent as the running example.
+
+### 4. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/
+- **Published:** 2026-12-31
+
+Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the
+capacity you provision, so migrated volumes can keep their on-premises sizes without
+paying for empty space. AWS Transform recommends the right EBS volume type for each
+workload during a migration assessment and migrates it onto adaptive volumes.
+
+### 5. Query Apache Iceberg and Parquet data from Amazon Aurora PostgreSQL
+
+- **Publisher:** AWS (`aws-database-blog`)
+- **URL:** https://aws.amazon.com/blogs/database/query-apache-iceberg-and-parquet-data-from-amazon-aurora-postgresql/
+- **Published:** 2026-12-31
+
+Amazon Aurora PostgreSQL can now query Apache Iceberg and Apache Parquet data in place
+in Amazon S3, Amazon S3 Tables, and the AWS Glue Data Catalog, and join it with live
+Aurora data in a single SQL statement, with no ETL pipeline and no data copies. This
+post walks through a fraud-detection scenario end to end.
+
+### 6. 5 Questions Engineering Leaders Should Ask to Drive ROI
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/engineering-leaders-roi
+- **Published:** 2026-12-31
+
+Measure coding agent ROI with cost per merged pull request and cost per completed task,
+plus five questions engineering leaders should ask about spend.
+
+### 7. Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/
+- **Published:** 2026-12-30
+
+Amazon SageMaker AI inference recommendations now run on your Amazon SageMaker HyperPod
+clusters. A recommendation job benchmarks candidate serving configurations on a node it
+adds to your cluster, against your own traffic, and returns a ranked, deployment-ready
+Kubernetes manifest for each one.
+
+### 8. Kimi K3.2 Flash now available on Amazon Bedrock
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/
+- **Published:** 2026-12-30
+
+Today, Kimi K3.2 Flash from Moonshot AI is available on Amazon Bedrock, expanding our
+open weight model portfolio with the security and governance that customers rely on.
+Customers using Amazon Bedrock can now run high-volume, latency-sensitive use cases such
+as document processing, information extraction, and parallel agentic coding on Kimi K3.2
+Flash, which delivers fast, cost-efficient results. According to Moonshot AI, Kimi K3.2
+Flash is its first Flash model, an open-weight, natively multimodal model with a
+1-million-token context window and support for image and video inputs. Moonshot AI
+reports strong performance across coding, reasoning, and agentic tasks. Kimi K3.2 Flash
+complements Kimi K3.1 Pro, which remains the stronger choice for complex planning and
+code review, and the two work well together, with K3.1 Pro orchestrating and K3.2 Flash
+running parallel subagents. On Amazon Bedrock, it supports explicit prompt caching .
+Kimi K3.2 Flash is available in all commercial AWS Regions where Amazon Bedrock is
+available through cross-Region inference. To get started, visit the Amazon Bedrock
+console . To learn more, see the Amazon Bedrock documentation .
+
+### 9. Amazon ElastiCache re:Invent 2026 recap
+
+- **Publisher:** AWS (`aws-database-blog`)
+- **URL:** https://aws.amazon.com/blogs/database/amazon-elasticache-reinvent-2026-recap/
+- **Published:** 2026-12-30
+
+A recap of every Amazon ElastiCache session and launch at re:Invent 2026: cutting LLM
+inference cost with distributed KV caching, running cache, vector, and search on one
+Valkey engine, and defaulting to serverless. Includes customer results from Multiverse
+Computing, Nutanix, and inDrive, plus the full 2026 ElastiCache launch list.
+
+### 10. How Senpex built a logistics MCP server on Amazon Bedrock AgentCore
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/
+- **Published:** 2026-12-30
+
+Senpex, a last-mile delivery platform across the US and Canada, built a self-serve
+logistics agent on Amazon Bedrock AgentCore. Dispatchers now query live operational data
+in plain language, often in under 60 seconds, and driver performance reports generate
+automatically. See how New Math Data built the MCP server.
+
+### 11. Best practices for Well-Architected optimization with AWS Ops Agent – Part 3
+
+- **Publisher:** AWS (`aws-architecture-blog`)
+- **URL:** https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/
+- **Published:** 2026-12-30
+
+In the final post of the series, put your Well-Architected optimization recommendations
+to work with AWS Ops Agent: ask the agent about them, apply fixes through change
+control, share optimization profiles with workload teams, report across your
+organization, and shift left by reviewing infrastructure as code before it ships.
+
+### 12. Best practices for Well-Architected optimization with AWS Ops Agent – Part 2
+
+- **Publisher:** AWS (`aws-architecture-blog`)
+- **URL:** https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2/
+- **Published:** 2026-12-30
+
+Part 2 of the series goes deeper into tuning Well-Architected optimization in AWS Ops
+Agent: define application context and boundaries, choose Well-Architected pillars, write
+goals it can rank against, and turn on the data sources that sharpen recommendations for
+your own environment.
+
+### 13. Best practices for Well-Architected optimization with AWS Ops Agent – Part 1
+
+- **Publisher:** AWS (`aws-architecture-blog`)
+- **URL:** https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-1/
+- **Published:** 2026-12-30
+
+Well-Architected optimization, from AWS Support and integrated with AWS Ops Agent,
+continuously analyzes your accounts and delivers prioritized recommendations across
+cost, security, resilience, and performance. In this first post of a three-part series,
+learn how to design and onboard optimization profiles so your recommendations stay
+relevant from day one.
+
+### 14. Dropbox transforms product launch process with AWS Quick
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/
+- **Published:** 2026-12-30
+
+Learn how Dropbox used AWS Quick to automate product launch readiness. The Launch
+Readiness Content Orchestration Platform (LRCOP) replaces a 40-hour manual process of
+compiling release notes, FAQs, and support guides from more than 20 systems with an AI
+pipeline built on AWS Quick Flows and Knowledge Bases that non-technical teams own.
+
+### 15. From first sign-in to working app: AWS Quick User Group – Bengaluru
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/
+- **Published:** 2026-12-30
+
+Recap of the first AWS Quick User Group meetup in India and the APAC region, held in
+Bengaluru on October 13, 2026. Ninety-nine attendees, most seeing agentic AI for the
+first time, each built a working app in one afternoon. See how a consultant uses AWS
+Quick each week, what beginners built, and how to start with the free web version and
+the self-paced workshop.
+
+### 16. How Who We Play For scales with AWS to meet surging demand after Florida’s Second Chance Act
+
+- **Publisher:** AWS (`aws-public-sector-blog`)
+- **URL:** https://aws.amazon.com/blogs/publicsector/how-who-we-play-for-scales-with-aws-to-meet-surging-demand-after-floridas-second-chance-act/
+- **Published:** 2026-12-30
+
+When Florida's Second Chance Act made Who We Play For (WWPF) a primary ECG partner,
+demand for its youth heart screenings more than doubled. See how the nonprofit is
+building an ECG interpretation tool on AWS to scale expert capacity without diluting
+care.
+
+### 17. Query Atlan metadata using catalog federation in AWS Glue Data Catalog
+
+- **Publisher:** AWS (`aws-big-data-blog`)
+- **URL:** https://aws.amazon.com/blogs/big-data/query-atlan-metadata-using-catalog-federation-in-aws-glue-data-catalog/
+- **Published:** 2026-12-30
+
+Many customers run analytics on AWS while keeping metadata and governance in Atlan. This
+post shows how AWS Glue Data Catalog catalog federation lets you query Atlan-registered
+Apache Iceberg tables from Amazon Athena without copying metadata, and walks through
+three tested use cases plus reference patterns for AI agents.
+
+### 18. Amazon Neptune re:Invent 2026 recap
+
+- **Publisher:** AWS (`aws-database-blog`)
+- **URL:** https://aws.amazon.com/blogs/database/amazon-neptune-reinvent-2026-recap/
+- **Published:** 2026-12-30
+
+At re:Invent 2026, Lockheed Martin and Blue Origin showed how they use Amazon Neptune to
+give AI agents governed, enterprise-wide context. This recap covers the Neptune
+sessions, the customer stories from the stage, and the 2026 launches behind them,
+including AWS Context, Neptune Graph Sessions, and the Context Ontology Accelerator.
+
+### 19. Amazon S3 Tables as a cold tier for Amazon OpenSearch Service
+
+- **Publisher:** AWS (`aws-big-data-blog`)
+- **URL:** https://aws.amazon.com/blogs/big-data/amazon-s3-tables-as-a-cold-tier-for-amazon-opensearch-service/
+- **Published:** 2026-12-30
+
+Amazon OpenSearch Service can now publish aged indices from optimized-engine domains
+directly into Apache Iceberg tables in Amazon S3 Tables, giving you a low-cost cold tier
+for logs. Keep recent data searchable on the domain and query the aged data in place
+with DuckDB or Spark on Amazon EMR Serverless.
+
+### 20. When can an AI agent benefit from a Lakehouse?
+
+- **Publisher:** AWS (`aws-big-data-blog`)
+- **URL:** https://aws.amazon.com/blogs/big-data/when-can-an-ai-agent-benefit-from-a-lakehouse/
+- **Published:** 2026-12-30
+
+AI agents are changing how enterprises use their data, raising a practical architecture
+question: when does an AI agent need a lakehouse? This post presents a decision
+framework, working backward from a real insurance use case, for when an agent can read
+directly from individual systems and when a shared lakehouse is the right choice.
+
+### 21. What classic machine learning finds in your eval scores
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/machine-learning-eval-scores
+- **Published:** 2026-12-30
+
+Train a classic ML surrogate on your LangSmith eval scores to see what drives each
+evaluator, where evaluators need aligning, and which agent changes to test.
+
+### 22. How we built raven-1 to evaluate million-token agent trajectories
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
+- **Published:** 2026-12-30
+
+How raven-1 pairs a 70M-parameter projection model with a pruned mixture-of-experts
+decision model to evaluate trajectories of up to 5M tokens at low cost.
+
+### 23. Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data
+
+- **Publisher:** Hugging Face (`huggingface-blog`)
+- **URL:** https://huggingface.co/blog/agentic-resource-discovery
+- **Published:** 2026-12-30
+
+(no summary in feed)
+
+### 24. Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available
+
+- **Publisher:** Databricks (`databricks-blog`)
+- **URL:** https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally
+- **Published:** 2026-12-29
+
+Migrating from a legacy data warehouse requires teams to navigate years of accumulated
+tables, views, stored procedures...
+
+### 25. Amazon EC2 supports Organizations and OUs in Allowed AMIs
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/
+- **Published:** 2026-12-29
+
+Amazon EC2 now allows customers to stamp their organization path onto Amazon Machine
+Images (AMIs), and use that path in Allowed AMIs to allowlist AMIs from an organization
+or organizational units (OUs). This makes it easy to enforce AMI governance at scale
+through a single configuration instead of managing a list of individual account lists.
+Customers can turn on organization path stamping, and EC2 will add the owning account's
+organization path on every new AMI created in that Region. This path persists on the AMI
+whether it is shared privately, across an organization, or made public, making it easy
+for AMI consumers to identify the source organization and filter accordingly. Customers
+can also add organization and OUs in Allowed AMIs, enabling them to allow AMIs from
+their entire organization or OU. This feature is available in all AWS Regions at no
+additional cost. For more information, please visit the documentation .
+
+### 26. Amazon Connect Customer now lets you disable after contact work for individual agents
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/
+- **Published:** 2026-12-29
+
+Amazon Connect Customer now lets contact center administrators disable After Contact
+Work (ACW) for individual agents, so an agent moves straight to the next contact as soon
+as one ends and the contact center runs leaner operations. Previously, ACW applied to
+every contact, with no way to skip it or let agents enter it only when needed.
+Administrators can now also let agents manually request ACW with a configurable timeout
+when follow-up work is needed. For example, an agent handling routine, high-volume calls
+can move straight to the next contact, while an agent handling complex contacts can
+request ACW to finish their notes first. Administrators apply these settings per channel
+to tailor after contact work configuration based on agent's role. The ability to disable
+after contact work or let agents request it on demand is available in all AWS commercial
+and AWS GovCloud (US-West) &nbsp; regions&nbsp; where Amazon Connect Customer is
+offered. To learn more, see &nbsp; Configure agent settings&nbsp; in the Amazon Connect
+Customer Administrator Guide. To learn more about Amazon Connect Customer, visit the
+&nbsp; Amazon Connect Customer website&nbsp; .
+
+### 27. Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces Personal
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/
+- **Published:** 2026-12-29
+
+Amazon WorkSpaces Personal now supports AWS Identity and Access Management (IAM) roles,
+so a WorkSpace, or every WorkSpace in a directory, can access AWS services without long-
+term access keys stored on the desktop. Previously, reaching services such as Amazon S3
+or Amazon CloudWatch meant creating IAM users and distributing access keys to each
+desktop. With IAM roles, applications, scripts, and the AWS Command Line Interface (CLI)
+and software development kits (SDKs) use temporary credentials from the role
+automatically, with no profile or additional configuration. Roles can be set at the
+directory level, where every WorkSpace in the directory inherits the role by default, or
+on an individual WorkSpace, where the role overrides the directory role. Administrators
+can give a whole fleet the same permissions, or give specific desktops different ones.
+Roles can be created in the WorkSpaces console, where the trust policy is configured
+automatically, or an existing role can be attached. Credentials are valid for up to one
+hour and refresh automatically.Roles can be set at the directory level, where every
+WorkSpace in the directory inherits the role by default, or on an individual WorkSpace,
+where the role overrides the directory role. Administrators can give a whole fleet the
+same permissions, or give specific desktops different ones. Roles can be created in the
+WorkSpaces console, where the trust policy is configured automatically, or an existing
+role can be attached. Credentials are valid for up to one hour and refresh
+automatically. IAM role support is available in all commercial&nbsp; AWS Regions where
+Amazon WorkSpaces is offered. There is no additional charge for using IAM roles with
+WorkSpaces. For setup steps, see the Manage IAM roles for WorkSpaces Personal guide in
+the Amazon WorkSpaces Administrator Guide, and for pricing, see the Amazon WorkSpaces
+pricing page .
+
+### 28. Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/
+- **Published:** 2026-12-29
+
+Amazon Relational Database Service (Amazon RDS) Blue/Green Deployments now support
+encrypting the green environment with a different AWS Key Management Service (KMS) key
+than the blue environment. You can use this to encrypt an unencrypted database with an
+AWS managed key or a customer managed key, or to change an encrypted database from one
+KMS key to another. Previously, changing the encryption configuration of a production
+database meant taking a snapshot and restoring it with a different KMS key, which
+required extended downtime and manual coordination. Now you can create a Blue/Green
+deployment with your target KMS key, let the green environment stay in sync with the
+blue environment through replication, and switch over with minimal downtime. This
+feature is available for Amazon Aurora MySQL-Compatible Edition, Amazon Aurora
+PostgreSQL-Compatible Edition, Amazon RDS for MySQL, Amazon RDS for PostgreSQL, and
+Amazon RDS for MariaDB in all AWS Regions. To get started, use the AWS Management
+Console , AWS CLI , or AWS SDKs. Learn more about Amazon RDS Blue/Green Deployments and
+the supported engine versions in the Amazon RDS User Guide .
+
+### 29. Reuse Layer: What compounds when AI engineers leave the room
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/
+- **Published:** 2026-12-29
+
+When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they
+tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed
+catalog that ingests, enriches, and surfaces validated building blocks by intent, so
+both engineers and AI agents can find, trust, and reuse what already exists.
+
+### 30. No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/
+- **Published:** 2026-12-29
+
+Coding agents increasingly run unattended, with no human present to complete a browser
+sign-in. This post shows how to give each agent its own short-lived, revocable machine
+identity and governed access to models through Amazon Bedrock AgentCore gateway
+inference targets, using the OAuth 2.0 client credentials grant.
+
+### 31. Run an always-on coding agent with Kiro Crew on Amazon Lightsail
+
+- **Publisher:** AWS (`aws-compute-blog`)
+- **URL:** https://aws.amazon.com/blogs/compute/run-an-always-on-coding-agent-with-kiro-crew-on-amazon-lightsail/
+- **Published:** 2026-12-29
+
+Run an always-on coding agent on Amazon Lightsail with the Kiro Crew blueprint. Starting
+where the quick start guide ends, you attach a static IP, set the firewall and security
+rules, connect GitHub, and schedule recurring pull request reviews the agent runs while
+your laptop is closed.
+
+### 32. Customer Experience (CX) Agents in Production: Lessons from Lyft, Vodafone, and LATAM Airlines
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines
+- **Published:** 2026-12-29
+
+Customer Experience (CX) Agents in Production: Lessons from Lyft, Vodafone, and LATAM
+Airlines
+
+### 33. Eval Engineering Skill: Build Evals From Repo Context and Traces
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/towards-automating-eval-engineering
+- **Published:** 2026-12-29
+
+LangChain's Eval Engineering Skill inspects your agent's repo and traces, proposes evals
+through user interviews, and outputs runnable Harbor tasks.
+
+### 34. How a global trading firm runs real-time dashboards on 100x more data
+
+- **Publisher:** Databricks (`databricks-blog`)
+- **URL:** https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data
+- **Published:** 2026-12-29
+
+For a proprietary trading firm, dashboards are the main way to see, minute by minute,...
+
+### 35. Deconstructing Lakebase
+
+- **Publisher:** Databricks (`databricks-blog`)
+- **URL:** https://www.databricks.com/blog/deconstructing-lakebase
+- **Published:** 2026-12-28
+
+This post is adapted from this&nbsp;talk at PGConf.EU 2026.&nbsp;Databricks Lakebase is
+a fully...
+
+### 36. AWS IoT Core now supports P-384 server certificates for custom domains
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/
+- **Published:** 2026-12-28
+
+AWS IoT Core now supports server certificates that use the Elliptic Curve Digital
+Signature Algorithm (ECDSA) P-384 keys for custom domains . With custom domains, your
+devices connect to AWS IoT Core through a domain name you own, using a server
+certificate you provide. P-384 certificates improve the security posture of your custom
+domains, helping you better protect device connections and meet security and compliance
+requirements that call for P-384. When your devices or other clients connect to an AWS
+IoT Core endpoint over TLS, AWS IoT Core presents a certificate chain that the devices
+use to verify that they're communicating with AWS IoT Core and not a server
+impersonating it. Until now, custom domains have accepted server certificates with RSA
+2048 and ECDSA P-256 keys, which provide 112-bit and 128-bit security strength
+respectively. The newly added P-384 certificates offer 192-bit security strength for
+stronger protection of your device connections. You can get started by creating a domain
+configuration with an ECDSA P-384 certificate from AWS Certificate Manager (ACM). Before
+you switch, confirm that the TLS libraries on your devices support P-384. Support for
+P-384 server certificates for custom domains is available in all AWS Regions where AWS
+IoT Core is available, at no additional cost. To learn more, see Creating and
+configuring customer managed domains in the AWS IoT Core Developer Guide.
+
+### 37. How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/
+- **Published:** 2026-12-28
+
+How WEX and AWS Professional Services built a shared, identity-aware Model Context
+Protocol (MCP) gateway on Amazon Bedrock AgentCore. It gives nearly 6,500 people and a
+growing number of AI agents governed, Okta-authenticated access to enterprise systems
+like Jira, GitHub, and Splunk, with every action attributable to a named identity.
+
+### 38. Building a self-fixing pull request loop with AWS Ops Agent and Kiro Crew
+
+- **Publisher:** AWS (`aws-management-blog`)
+- **URL:** https://aws.amazon.com/blogs/mt/building-a-self-fixing-pull-request-loop-with-aws-ops-agent-and-kiro-crew/
+- **Published:** 2026-12-28
+
+A self-fixing pull request loop lets a coding agent fix the pull requests that a code
+reviewer blocks, while a person keeps the final say. Coding agents open pull requests
+faster than your team can review them, and each change still needs a careful read for
+risk. AWS Ops Agent (formerly AWS DevOps Agent) takes […]
+
+### 39. Fix AWS incidents from OpenAI Codex with AWS Ops Agent
+
+- **Publisher:** AWS (`aws-management-blog`)
+- **URL:** https://aws.amazon.com/blogs/mt/fix-aws-incidents-from-openai-codex-with-aws-ops-agent/
+- **Published:** 2026-12-28
+
+A checkout service on Amazon Elastic Kubernetes Service (Amazon EKS) suddenly can’t
+reach its orders database on Amazon Relational Database Service (Amazon RDS). The API
+returns errors, the application logs fill with connection timeouts, and an Amazon
+CloudWatch alarm fires. The cause isn’t in the code. Minutes earlier, someone revoked a
+security group ingress rule, […]
+
+### 40. Introducing Amazon Bedrock Managed Agents for OpenAI (preview)
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/
+- **Published:** 2026-12-28
+
+Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent loop as a
+managed capability on Amazon Bedrock, so you can build and run stateful, long-running
+agents while keeping inference and session state on Amazon Bedrock and tool execution on
+compute you control. Learn what an agent is and create your first agent and session.
+
+### 41. Know when to switch Amazon Aurora MySQL-Compatible Edition to Aurora I/O-Optimized
+
+- **Publisher:** AWS (`aws-database-blog`)
+- **URL:** https://aws.amazon.com/blogs/database/know-when-to-switch-amazon-aurora-mysql-compatible-edition-to-aurora-i-o-optimized/
+- **Published:** 2026-12-28
+
+Amazon Aurora offers two storage configurations, Aurora Standard and Aurora
+I/O-Optimized. Learn how to decide whether Aurora I/O-Optimized fits your Amazon Aurora
+MySQL-Compatible Edition workload, using your Aurora bill and three signals in Amazon
+CloudWatch and Amazon CloudWatch Database Insights.
+
+### 42. Scale GPU-accelerated Android virtual devices on AWS with remote GPU
+
+- **Publisher:** AWS (`aws-industries-blog`)
+- **URL:** https://aws.amazon.com/blogs/industries/scale-gpu-accelerated-android-virtual-devices-on-aws-with-remote-gpu/
+- **Published:** 2026-12-28
+
+Automotive and Android teams test on large fleets of GPU-accelerated Android virtual
+devices. Learn how remote GPU (rGPU) runs Cuttlefish on GPU-less AWS Graviton hosts and
+renders on Amazon EC2 G4dn, G5, G6, and G6e instances, so you can scale the device fleet
+and the GPU fleet separately.
+
+### 43. Keep logical replication slots across RDS for PostgreSQL upgrades
+
+- **Publisher:** AWS (`aws-database-blog`)
+- **URL:** https://aws.amazon.com/blogs/database/keep-logical-replication-slots-across-rds-for-postgresql-upgrades/
+- **Published:** 2026-12-28
+
+With PostgreSQL 17, Amazon RDS for PostgreSQL keeps logical replication slots across
+major version upgrades, so you no longer drop and rebuild them. This post walks through
+two upgrades from version 17 to 18, using native logical replication and AWS DMS, with
+replication pipelines staying intact throughout.
+
+### 44. Monitor Amazon MWAA database health using Amazon CloudWatch
+
+- **Publisher:** AWS (`aws-big-data-blog`)
+- **URL:** https://aws.amazon.com/blogs/big-data/monitor-amazon-mwaa-database-health-using-amazon-cloudwatch/
+- **Published:** 2026-12-28
+
+Learn how to deploy an Amazon CloudWatch dashboard and alarms that give you early
+visibility into the health of your Amazon MWAA metadata database, so you can catch
+connection spikes and memory pressure before they cascade into environment outages.
+
+### 45. Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock
+
+- **Publisher:** AWS (`aws-ml-blog`)
+- **URL:** https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/
+- **Published:** 2026-12-28
+
+Foundation models on Amazon Bedrock follow a published Active, Legacy, and End-of-Life
+lifecycle, yet many teams treat it as permanent and scramble when the Legacy notice
+lands. This post shows how to build model-lifecycle readiness at design time: a model-
+by-Region inventory, model ID as configuration, a standing evaluation harness, and a
+pre-qualified fallback.
+
+### 46. AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/
+- **Published:** 2026-12-28
+
+AWS Quick Flows, research, and upgraded chat agents are now available in the AWS
+GovCloud (US-West) Region. This launch builds on the dashboards, chat agents, and data
+Q&amp;A that Quick customers in AWS GovCloud (US-West) already use. With Flows, you
+describe a process in chat and Quick builds an automation you can run on demand or on a
+schedule. Research turns a single question into an in-depth report with citations drawn
+from many sources. Chat agents can now work together on complex tasks, apply skills that
+teach Quick how your team handles a specific task, and keep working after you close your
+browser. Chat modes let you balance speed and depth for each request, using models
+available through Amazon Bedrock, and BI teams can now generate analyses and edit
+dashboards by asking in plain language. With Microsoft 365 GCC High connectivity
+(Microsoft's environment for US government data), teams can bring their Outlook, Word,
+OneDrive, and SharePoint content into this work, moving from a question to research,
+analysis, and a repeatable automation without leaving Quick. &nbsp; AWS GovCloud (US)
+Regions are AWS Regions operated by U.S. citizens on U.S. soil, purpose-built to host
+sensitive data and regulated workloads. Data and model inference for Quick stay within
+the AWS GovCloud (US-West) Region. &nbsp; To get started, sign in to AWS Quick on the
+web. To learn more, see the&nbsp; Amazon Quick in AWS GovCloud (US) &nbsp;User Guide,
+Flows and skills in the AWS Quick User Guide , and the AWS Quick product page .&nbsp;
+
+### 47. Celebrating our Google Intelligent Endpoints Champions and Partners
+
+- **Publisher:** Google Cloud (`google-cloud-blog`)
+- **URL:** https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/
+- **Published:** 2026-12-28
+
+Organizations around the world are redefining modern work, security, and productivity
+with Google Intelligent Endpoints . From safeguarding sensitive data in heavily
+regulated industries to mobilizing frontline workforces at scale, our enterprise
+customers and partners are constantly pushing boundaries. Together, we are building
+solutions and devices that aren’t just improving daily workflows, they’re setting new
+standards for entire industries. Read on to learn about the customers and partners
+leading the charge! Celebrating our enterprise customer champions Decathlon: Sébastien
+Morier challenged retail IT norms by replacing legacy devices with ChromeOS and Android
+Enterprise across store teammates— championing their cloud-first storefront and secure
+browsing blueprint with peers. FBI: Represented by David Waters, the Federal Bureau of
+Investigation set the gold standard for Android in the public sector, proving the power
+and security of Android Enterprise and Pixel devices across the most stringent, highly
+regulated environments. Industrious: Philippe Bouffaut led Industrious to become an
+early mover with Google Beam , building the first Beam Network in flexible co-working
+and hosting over 300 demonstrations across 160 customers to elevate high-stakes
+collaboration. Kingston Council: Represented by Ian Hewitt and Garen Arevian, Kingston
+council brought municipal public services together under a cloud-native model, deploying
+ChromeOS licenses, Google Workspace , and managed Android devices across multiple sites.
+Meta : Standardizing on Chrome Enterprise and Google Workspace allowed Meta to unify its
+security stack and power agentic AI workflows across its workforce. Randstad: Roman
+Spantgar, Rik Van Renesse, and Vasantha Rajan made Randstad as an essential co-
+innovation partner, sharing real-world enterprise feedback through Gemini Discovery Labs
+and Customer Advisory Boards to directly shape Google’s commercial roadmap across Chrome
+Enterprise, Google Workspace, and Gemini. Salesforce: Amit Vasani led an enterprise-wide
+rollout of Chrome Enterprise Premium across 80,000+ employees at remarkable speed,
+safeguarding sensitive customer data and future-proofing the organization. Snap Inc.:
+Vaidehi Thakur and the Snap team built a robust zero-trust browser boundary via Chrome
+Enterprise Premium, shrinking their attack surface with extension controls and granular
+DLP—all with zero downtime. Spotify: As the first external deployment customer for
+Google Beam, Spotify piloted the technology across four global hubs and shared product
+feedback that directly shaped our commercial roadmap. UK Department for Work and
+Pensions: Represented by Steven Megit and Karen Percy, DWP achieved rapid deployment
+speeds by remotely rolling out ChromeOS Flex onto public-facing kiosks across Jobcentres
+nationwide, significantly reducing hardware procurement costs and e-waste. Village
+Hotels: Jon Davis, Dan Morley and Neil Cryer led a cloud-first transformation by uniting
+ChromeOS, Cameyo cloud virtualization, Android Enterprise, and Chrome Enterprise
+establishing a secure cloud-first posture while seamlessly virtualising specialist line-
+of-business applications. Walmart: Jason Harbison empowered frontline workers by
+deploying Android Enterprise across more than one million corporate-owned endpoints,
+connecting supercenters and supply chains at unmatched scale. Partner Champions BT: Arif
+Judge drove product excellence across BT Business including the launch of Google
+Workspace and Android eSIM management, supported by sales enablement on Gemini AI
+capabilities. Citrix: Abhilash Verma partnered to expand the reach of Chrome Enterprise
+Premium, delivering key integrations to safeguard mission-critical enterprise workflows.
+Gapps: Vesa Sironen navigated complex public sector procurement to secure a landmark
+Chrome Enterprise Premium agreement for Gapps, establishing a benchmark for Nordic
+public sector and healthcare adoption. ITS Ibelem: Pierre Cadiot and
+
+### 48. Everything You Need to Take an Agent to Production
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production
+- **Published:** 2026-12-26
+
+A pre-build checklist for serving agents in production, with seven design questions and
+the infrastructure each one calls for.
+
+### 49. How current models misbehave
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/how-current-models-misbehave
+- **Published:** 2026-12-26
+
+We ran 13 models through four realistic agent scenarios and recorded when they used a
+teammate's credentials or money, and when their reports left it out.
+
+### 50. Customize Long-Lived Multi-Channel Proactive Engagements with Amazon Connect Customer Visual Journey Builder
 
 - **Publisher:** AWS (`aws-contact-center-blog`)
 - **URL:** https://aws.amazon.com/blogs/contact-center/customize-long-lived-multi-channel-proactive-engagements-with-amazon-connect-customer-visual-journey-builder/
@@ -22,7 +672,7 @@ sufficient because the conditions that called for that engagement will have pass
 shortly after the outreach. An example of such an engagement is a traffic incident
 alert. In that case, a single […]
 
-### 2. Email security deep dive: Defending against DKIM replay when sending with Amazon SES
+### 51. Email security deep dive: Defending against DKIM replay when sending with Amazon SES
 
 - **Publisher:** AWS (`aws-contact-center-blog`)
 - **URL:** https://aws.amazon.com/blogs/contact-center/email-security-deep-dive-defending-against-dkim-replay-when-sending-with-amazon-ses/
@@ -34,7 +684,7 @@ SES). Industry reports, such as Abnormal AI’s analysis of DKIM replay using Go
 security alerts and Kaseya’s report on DKIM replay of Apple and PayPal invoice emails,
 […]
 
-### 3. Amazon EC2 M8a instances now available in the Europe (London) Region
+### 52. Amazon EC2 M8a instances now available in the Europe (London) Region
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/
@@ -58,7 +708,7 @@ in to the AWS Management Console. Customers can purchase these instances via Sav
 Plans, On-Demand instances, and Spot instances. For more information visit the Amazon
 EC2 M8a instance page .
 
-### 4. Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server
+### 53. Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/
@@ -77,7 +727,7 @@ or by using the AWS SDK or CLI. You can learn more about upgrading your database
 instance in the Amazon RDS SQL Server User Guide for upgrading your RDS Microsoft SQL
 Server DB engine .
 
-### 5. Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore
+### 54. Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/
@@ -88,7 +738,7 @@ checks from providers you already use to agent prompts, model responses, and too
 interactions. AgentCore policy makes the final allow or deny decision outside the
 agent's code.
 
-### 6. How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick
+### 55. How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/
@@ -99,7 +749,7 @@ semantic layer on AWS Quick. Engineers and executives can now ask natural langua
 questions about AWS and other cloud provider costs and get fast, trustworthy answers in
 seconds, instead of filing a ticket and waiting for the FinOps team.
 
-### 7. Announcing Amazon Redshift Metadata Discovery: help AI agents find and query your data with AWS Context
+### 56. Announcing Amazon Redshift Metadata Discovery: help AI agents find and query your data with AWS Context
 
 - **Publisher:** AWS (`aws-big-data-blog`)
 - **URL:** https://aws.amazon.com/blogs/big-data/announcing-amazon-redshift-metadata-discovery-help-ai-agents-find-and-query-your-data-with-aws-context/
@@ -110,7 +760,7 @@ auto-discovery, and AWS Context uses it so your agents can find your Amazon Reds
 assets and learn what each one means, with no crawlers and no per-warehouse metadata
 queries.
 
-### 8. Agent sprawl: Guardrails for a growing AI agent fleet
+### 57. Agent sprawl: Guardrails for a growing AI agent fleet
 
 - **Publisher:** AWS (`aws-industries-blog`)
 - **URL:** https://aws.amazon.com/blogs/industries/agent-sprawl-guardrails-for-a-growing-ai-agent-fleet/
@@ -122,7 +772,7 @@ pillars (an agent registry, runtime guardrails, and lifecycle controls) plus
 observability and cost management to keep a growing AI agent fleet discoverable,
 bounded, and safe.
 
-### 9. Amazon ECS Service Connect now supports FIPS mode for service-to-service communication
+### 58. Amazon ECS Service Connect now supports FIPS mode for service-to-service communication
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/
@@ -150,7 +800,7 @@ There is no additional charge for Service Connect FIPS mode. Standard pricing ap
 for AWS Private Certificate Authority, which Service Connect TLS uses. To learn more,
 see Service Connect TLS in the Amazon ECS Developer Guide and FIPS on AWS .
 
-### 10. Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI
+### 59. Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/
@@ -161,7 +811,7 @@ attendees learned and built with agentic AI using AWS Quick, including a persona
 "second brain" that runs on your calendar and email and an app built and published in a
 single session.
 
-### 11. Building partition-aware infrastructure as code for the AWS European Sovereign Cloud
+### 60. Building partition-aware infrastructure as code for the AWS European Sovereign Cloud
 
 - **Publisher:** AWS (`aws-architecture-blog`)
 - **URL:** https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/
@@ -172,7 +822,7 @@ AWS Regions and to the AWS European Sovereign Cloud. This post covers four princ
 for partition-aware infrastructure as code and introduces esc-preflight, an open source
 CLI that scans your templates, CDK assembly, or Terraform plan before you deploy.
 
-### 12. EdTech security in the age of AI: What’s changing and what to do about it
+### 61. EdTech security in the age of AI: What’s changing and what to do about it
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/edtech-security-in-the-age-of-ai-whats-changing-and-what-to-do-about-it/
@@ -182,7 +832,7 @@ Security is changing fast for education technology (EdTech) companies, and AI is
 the stakes. AWS security specialists explain what's changing, how to secure AI features
 that touch student records, and how a small team can protect a large platform.
 
-### 13. Auto scale Amazon ElastiCache for Valkey and Redis OSS on custom metrics
+### 62. Auto scale Amazon ElastiCache for Valkey and Redis OSS on custom metrics
 
 - **Publisher:** AWS (`aws-database-blog`)
 - **URL:** https://aws.amazon.com/blogs/database/auto-scale-amazon-elasticache-for-valkey-and-redis-oss-on-custom-metrics/
@@ -193,7 +843,7 @@ custom metric beyond the predefined options. This walkthrough shows how to targe
 on the outbound network utilization of each node using Application Auto Scaling, a
 Lambda-published CloudWatch metric, and a CloudFormation demo environment.
 
-### 14. Upgrade Bring Your Own License (BYOL) WorkSpaces in place
+### 63. Upgrade Bring Your Own License (BYOL) WorkSpaces in place
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/
@@ -213,7 +863,7 @@ it can still use it, for example to choose whether user profiles are restored to
 or drive D after the upgrade. For details, see Upgrade Windows BYOL WorkSpaces in
 WorkSpaces Personal .
 
-### 15. Keep business context and reference links in sync across the AWS Glue Data Catalog and Atlan
+### 64. Keep business context and reference links in sync across the AWS Glue Data Catalog and Atlan
 
 - **Publisher:** AWS (`aws-big-data-blog`)
 - **URL:** https://aws.amazon.com/blogs/big-data/keep-business-context-and-reference-links-in-sync-across-the-aws-glue-data-catalog-and-atlan/
@@ -224,25 +874,7 @@ shows how to add a glossary term, business description, metadata form, and refer
 link to a table, grant Atlan access through a cross-account IAM role, and review the
 imported context in Atlan as changes sync in both directions.
 
-### 16. Everything You Need to Take an Agent to Production
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production
-- **Published:** 2026-12-23
-
-A pre-build checklist for serving agents in production, with seven design questions and
-the infrastructure each one calls for.
-
-### 17. What classic machine learning finds in your eval scores
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/machine-learning-eval-scores
-- **Published:** 2026-12-23
-
-Train a classic ML surrogate on your LangSmith eval scores to see what drives each
-evaluator, where evaluators need aligning, and which agent changes to test.
-
-### 18. New AWS experience now places builders in four additional AWS Regions
+### 65. New AWS experience now places builders in four additional AWS Regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-experience-four-new-regions/
@@ -260,16 +892,7 @@ in a closer Region. You can find your project's home Region in your project sett
 under "Additional info." For a complete list of country to Region assignment, see AWS
 Regions for your projects .
 
-### 19. How current models misbehave
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/how-current-models-misbehave
-- **Published:** 2026-12-23
-
-We ran 13 models through four realistic agent scenarios and recorded when they used a
-teammate's credentials or money, and when their reports left it out.
-
-### 20. Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25
+### 66. Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/
@@ -291,7 +914,7 @@ resilience, Aurora I/O-Optimized for improved price performance on I/O-intensive
 workloads, and built-in security and continuous backups. To get started, take a look at
 our getting started page .
 
-### 21. Amazon EC2 M9g instances are now available in additional regions
+### 67. Amazon EC2 M9g instances are now available in additional regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/
@@ -312,7 +935,7 @@ purchase in these four regions via Savings Plans, On-Demand, Spot instances, Ded
 instances, or Dedicated hosts. Level up your compute with AWS Graviton and get started
 today.
 
-### 22. Announcing data lineage in AWS Glue Data Catalog: From source tables to trained models, with impact analysis in AWS Context
+### 68. Announcing data lineage in AWS Glue Data Catalog: From source tables to trained models, with impact analysis in AWS Context
 
 - **Publisher:** AWS (`aws-big-data-blog`)
 - **URL:** https://aws.amazon.com/blogs/big-data/announcing-data-lineage-in-aws-glue-data-catalog-from-source-tables-to-trained-models-with-impact-analysis-in-aws-context/
@@ -323,7 +946,7 @@ transformation jobs to the Amazon SageMaker AI models built on them. You can tra
 model back to its training data, run impact analysis before a schema change, query
 lineage with SQL in Amazon Athena, and explore it with AI agents in AWS Context.
 
-### 23. Amazon EC2 C9g instances are now available in additional regions
+### 69. Amazon EC2 C9g instances are now available in additional regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/
@@ -347,7 +970,7 @@ available for purchase in these regions via Savings Plans, On-Demand, Spot Insta
 Dedicated Instances, or Dedicated Hosts. Level up your compute with AWS Graviton and get
 started with C9g today .
 
-### 24. Centralize your dashboards in AWS Quick with agentic BI migration
+### 70. Centralize your dashboards in AWS Quick with agentic BI migration
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/
@@ -358,7 +981,7 @@ Quick Sight analysis from a single conversation in Quick chat. Upload a file or 
 from a connected account, approve a migration plan, and get a working analysis plus a
 report of what was migrated, approximated, or left to finish.
 
-### 25. Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference
+### 71. Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/
@@ -377,7 +1000,7 @@ without residency requirements. See the Claude Fable 5.2 and Claude Mythos 5.2 m
 cards. For the most current information about model availability in each Region, see
 Regional availability by models in the Amazon Bedrock User Guide.
 
-### 26. Mind the gap between rocket ships and reality
+### 72. Mind the gap between rocket ships and reality
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality
@@ -385,7 +1008,7 @@ Regional availability by models in the Amazon Bedrock User Guide.
 
 Mina Alaghband, Field Chief Customer Officer at Databricks, has spoken with dozens...
 
-### 27. Transforming raw NMR spectra into precise molecular structures
+### 73. Transforming raw NMR spectra into precise molecular structures
 
 - **Publisher:** Google Research (`google-research-blog`)
 - **URL:** https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/
@@ -393,7 +1016,7 @@ Mina Alaghband, Field Chief Customer Officer at Databricks, has spoken with doze
 
 General Science
 
-### 28. AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions
+### 74. AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/
@@ -414,7 +1037,16 @@ operations that need to maintain consistent security postures, compliance requir
 and operational standards across geographically distributed teams and resources. To
 learn more, visit the AWS Systems Manager Quick Setup documentation .
 
-### 29. Building Persistent Agents
+### 75. How to Build a Company Coding Agent with LangSmith
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/how-to-build-a-company-coding-agent
+- **Published:** 2026-12-23
+
+A step-by-step guide to building a company coding agent with LangSmith Managed Agents
+that writes code in a sandbox and opens pull requests for human approval.
+
+### 76. Building Persistent Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/building-persistent-agents
@@ -423,7 +1055,7 @@ learn more, visit the AWS Systems Manager Quick Setup documentation .
 Persistent agents work toward goals, stay always on, improve over time, and span teams
 and tools. Learn how to design, observe, and govern their behavior.
 
-### 30. AWS Account Management now supports self-service account reopening
+### 77. AWS Account Management now supports self-service account reopening
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/
@@ -442,7 +1074,7 @@ reopen it. To learn more, see Reopen an AWS account in the AWS Account Managemen
 Reference Guide. Self-service account reopening is available in all AWS Regions except
 the AWS GovCloud (US) Regions and the China Regions.
 
-### 31. Animating worlds
+### 78. Animating worlds
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/animating-worlds
@@ -451,7 +1083,7 @@ the AWS GovCloud (US) Regions and the China Regions.
 A deeper preview of how artists can use AI to create and refine fully editable
 animations.
 
-### 32. A Sonnet for Another Machine
+### 79. A Sonnet for Another Machine
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/surprising-agent-behavior-in-eim1
@@ -460,7 +1092,7 @@ animations.
 OpenAI investigates unexpected creative and social behaviors in teams of AI agents and
 explores the implications for alignment and control.
 
-### 33. Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI
+### 80. Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/
@@ -472,7 +1104,7 @@ optimization and Amazon SageMaker AI multi-turn reinforcement learning, Zuora ra
 incident recall from 45.3% to 93.3% on live shadow traffic, with no human-labeled data
 required.
 
-### 34. From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock
+### 81. From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/
@@ -483,16 +1115,7 @@ replaced keyword search with AI-powered semantic search on Amazon Bedrock and Am
 OpenSearch Service. See how the team built intent-aware Arabic search, the pragmatic
 engineering choices they made, and the results it delivered for customers.
 
-### 35. How to Build a Company Coding Agent with LangSmith
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/how-to-build-a-company-coding-agent
-- **Published:** 2026-12-22
-
-A step-by-step guide to building a company coding agent with LangSmith Managed Agents
-that writes code in a sandbox and opens pull requests for human approval.
-
-### 36. Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock
+### 82. Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/
@@ -503,7 +1126,7 @@ SDK. A single AWS CloudFormation template provisions the vector store, semantic 
 and multi-engine connectors for Amazon Redshift, Amazon RDS, and Snowflake, deployable
 in under 30 minutes on AgentCore runtime with full observability.
 
-### 37. How NORAD Tracks Santa handles Christmas Eve calls with Amazon Connect
+### 83. How NORAD Tracks Santa handles Christmas Eve calls with Amazon Connect
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/how-norad-tracks-santa-handles-christmas-eve-calls-with-amazon-connect/
@@ -514,7 +1137,16 @@ Children everywhere can call or chat to get live updates on Santa's whereabouts,
 once again Amazon Web Services (AWS) and Amazon Connect will be there to help make it
 happen.
 
-### 38. Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore
+### 84. Patterns for building persistent agents
+
+- **Publisher:** LangChain (`langchain-blog`)
+- **URL:** https://www.langchain.com/blog/patterns-for-building-persistent-agents
+- **Published:** 2026-12-22
+
+Six patterns for building persistent agents with LangSmith Managed Agents, each with the
+code to set it up.
+
+### 85. Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/
@@ -525,7 +1157,7 @@ Dogwood policies for Amazon Bedrock AgentCore, right inside your coding agent. T
 shows how the skill translates a bank's policy document, which authoring decisions it
 makes, and how the wording of a rule shapes the policy you get.
 
-### 39. How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore
+### 86. How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore
 
 - **Publisher:** AWS (`aws-architecture-blog`)
 - **URL:** https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/
@@ -536,7 +1168,7 @@ it lowers mobile testing costs by 79%, with reviewable evidence from real Androi
 iOS devices. See how QyrusAI turns a natural-language test objective into a managed,
 auditable agent run on AWS.
 
-### 40. Using CloudEvents with the Amazon EventBridge Custom event bus
+### 87. Using CloudEvents with the Amazon EventBridge Custom event bus
 
 - **Publisher:** AWS (`aws-compute-blog`)
 - **URL:** https://aws.amazon.com/blogs/compute/using-cloudevents-with-the-amazon-eventbridge-custom-event-bus/
@@ -547,7 +1179,7 @@ how to use CloudEvents on the Custom event bus with the AWS CLI: create a bus an
 Subscriber, publish a structured-mode CloudEvent, then filter and transform events with
 JSONata.
 
-### 41. Inside the new architecture behind AWS Continuum for Penetration Testing
+### 88. Inside the new architecture behind AWS Continuum for Penetration Testing
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing/
@@ -558,7 +1190,7 @@ at machine speed by testing it as an attacker would. It signs in with the roles 
 provide, maps the application, and tests hypotheses about how those roles could cross
 security boundaries. It is designed to report a finding only after validation […]
 
-### 42. Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions
+### 89. Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/
@@ -580,7 +1212,7 @@ Tables documentation . You can get started using the AWS CLI, AWS SDKs, or the S
 API. For pricing details, visit the S3 pricing page . To learn more, visit the S3 Tables
 overview page and documentation .
 
-### 43. How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge
+### 90. How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/
@@ -591,7 +1223,7 @@ This post covers a joint AWS and SAP engagement that post-trained Amazon Nova 2 
 ABAP and the SAP Ariba codebase using a two-stage continued pre-training and supervised
 fine-tuning recipe, with execution-based evaluation on a live SAP system.
 
-### 44. Build agentic workflows for in-house legal teams with AWS Quick and Harvey
+### 91. Build agentic workflows for in-house legal teams with AWS Quick and Harvey
 
 - **Publisher:** AWS (`aws-ml-blog`)
 - **URL:** https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/
@@ -602,7 +1234,7 @@ cited responses from Harvey Vaults and research knowledge sources, and combine t
 business data. We walk through two agentic workflows, a cross-border tax memo and a
 clause review across agreements, then save the process as a reusable Skill.
 
-### 45. Part 2: Best practices for reducing cross-AZ charges when using AWS Transit Gateway
+### 92. Part 2: Best practices for reducing cross-AZ charges when using AWS Transit Gateway
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/part-2-best-practices-for-reducing-cross-az-charges-when-using-aws-transit-gateway/
@@ -612,7 +1244,7 @@ Part two of our series on reducing avoidable cross-AZ charges in Amazon VPC. Thi
 covers AWS Transit Gateway cross-AZ routing, Gateway Load Balancer inspection traffic,
 and using AWS Cost Explorer to diagnose networking cost issues.
 
-### 46. Part 1: Best practices for reducing cross-AZ and NAT gateway charges in Amazon VPC
+### 93. Part 1: Best practices for reducing cross-AZ and NAT gateway charges in Amazon VPC
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/part-1-best-practices-for-reducing-cross-az-and-nat-gateway-charges-in-amazon-vpc/
@@ -623,7 +1255,7 @@ your workload runs without errors. This post walks through cross-Availability Zo
 transfer charges, NAT gateway processing fees, and missing gateway endpoint
 associations, and shares a checklist to identify and eliminate them.
 
-### 47. Amazon Cognito now supports shared managed login branding
+### 94. Amazon Cognito now supports shared managed login branding
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-shared-branding/
@@ -646,7 +1278,7 @@ available in all AWS Regions where Amazon Cognito managed login is available. Yo
 assign them with the Amazon Cognito console , API , AWS CLI, AWS SDKs, and AWS
 CloudFormation. To learn more, see Apply branding to managed login pages .
 
-### 48. The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra
+### 95. The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/chatgpt-financial-services-updates
@@ -656,7 +1288,7 @@ Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger fina
 reasoning, improved financial search, company screening tools, and expanded financial
 data.
 
-### 49. Fall 2026 SOC 1, 2, and 3 reports are now available with 188 services in scope
+### 96. Fall 2026 SOC 1, 2, and 3 reports are now available with 188 services in scope
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/fall-2026-soc-1-2-and-3-reports-are-now-available-with-188-services-in-scope/
@@ -668,7 +1300,7 @@ services over the 12-month period from October 1, 2025 – September 30, 2026, g
 customers a full year of assurance. These reports demonstrate our continuous commitment
 […]
 
-### 50. Amazon S3 Files is now available in the AWS European Sovereign Cloud
+### 97. Amazon S3 Files is now available in the AWS European Sovereign Cloud
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/
@@ -683,7 +1315,7 @@ scalability, durability, and cost-effectiveness of S3. For a full list of AWS Re
 where Amazon S3 Files is available, visit the AWS Capabilities tool . To learn more,
 visit the product and documentation pages.
 
-### 51. Amazon RDS for PostgreSQL announces Extended Support minor versions 13.23-rds.20261112 ,12.22-rds.20261113, and 11.22-rds.20261202
+### 98. Amazon RDS for PostgreSQL announces Extended Support minor versions 13.23-rds.20261112 ,12.22-rds.20261113, and 11.22-rds.20261202
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-postgresql-extended-support/
@@ -701,18 +1333,7 @@ operate, and scale PostgreSQL deployments in the cloud. Create or update a fully
 Amazon RDS database in the Amazon RDS Management Console or by using the AWS Command
 Line Interface (AWS CLI).
 
-### 52. Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/
-- **Published:** 2026-12-22
-
-The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your
-existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each
-evaluator to a deployment path, generates handlers, packages with AWS CDK, and validates
-every migration against your original scores.
-
-### 53. Embedding-free topic discovery in Google Shopping
+### 99. Embedding-free topic discovery in Google Shopping
 
 - **Publisher:** Google Research (`google-research-blog`)
 - **URL:** https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/
@@ -720,7 +1341,7 @@ every migration against your original scores.
 
 Machine Intelligence
 
-### 54. Your AI risk could be a disguised HCLS access-control problem
+### 100. Your AI risk could be a disguised HCLS access-control problem
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/your-ai-risk-could-be-a-disguised-hcls-access-control-problem/
@@ -732,7 +1353,7 @@ already apply to people. This post shows AI risk is largely an access-control pr
 and how resource-constrained HCLS teams can point existing AWS services at these non-
 human identities.
 
-### 55. Amazon EC2 C9gd instances are now available in Europe (Stockholm)
+### 101. Amazon EC2 C9gd instances are now available in Europe (Stockholm)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/
@@ -757,7 +1378,7 @@ files, and caches. C9gd instances are available for purchase in these regions vi
 Savings Plans, On-Demand, Spot Instances, Dedicated Instances, or Dedicated Hosts. Level
 up your compute with AWS Graviton and get started with C9gd today .
 
-### 56. Amazon EC2 M8gd instances are now available in additional regions
+### 102. Amazon EC2 M8gd instances are now available in additional regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions/
@@ -781,7 +1402,7 @@ metal-48xl sizes. To learn more, see Amazon M8gd Instances . To explore how to m
 your workloads to Graviton-based instances, see AWS Graviton Fast Start program and
 Porting Advisor for Graviton . To get started, see the AWS Management Console .
 
-### 57. Amazon EC2 M9gd instances are now available in Europe (Stockholm)
+### 103. Amazon EC2 M9gd instances are now available in Europe (Stockholm)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/
@@ -804,7 +1425,7 @@ standard for mathematically proven cloud security. M9gd instances are available 
 purchase via Savings Plans, On-Demand, Spot instances, Dedicated instances, or Dedicated
 hosts. Level up your compute with AWS Graviton and get started today.
 
-### 58. Amazon EC2 C8id instances now available in Europe (Ireland) and Europe (London)
+### 104. Amazon EC2 C8id instances now available in Europe (Ireland) and Europe (London)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8id-instances-europe-regions/
@@ -824,7 +1445,7 @@ media processing. These instances offer Elastic Fabric Adapter (EFA) networking 
 Savings Plans, On-Demand instances, and Spot instances. For more information, visit the
 Amazon EC2 C8id page.
 
-### 59. Amazon EC2 C8gd instances now available in Europe (Paris) Region
+### 105. Amazon EC2 C8gd instances now available in Europe (Paris) Region
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris/
@@ -846,7 +1467,7 @@ resources to better optimize workloads. These instances offer Elastic Fabric Ada
 (EFA) networking on 24xlarge, 48xlarge, metal-24xl, and metal-48xl sizes. To learn more,
 see Amazon C8gd instances . To get started, see the AWS Management Console .
 
-### 60. An update on OpenAI’s approach to safety cases
+### 106. An update on OpenAI’s approach to safety cases
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/openai-safety-cases-update
@@ -855,7 +1476,7 @@ see Amazon C8gd instances . To get started, see the AWS Management Console .
 OpenAI uses safety cases to decide when to start or pause a training run. We explain how
 teams assess alignment, containment, and monitoring.
 
-### 61. Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server
+### 107. Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/
@@ -871,7 +1492,7 @@ can upgrade your Amazon RDS Custom for SQL Server instances to apply these recom
 updates using Amazon RDS Management Console, or by using the AWS SDK or CLI. To learn
 more about upgrading your database instances, see Amazon RDS Custom User Guide .
 
-### 62. Amazon SES now supports hybrid post-quantum TLS key exchange
+### 108. Amazon SES now supports hybrid post-quantum TLS key exchange
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/
@@ -892,7 +1513,7 @@ key exchange is available in all AWS commercial Regions and AWS GovCloud (US) Re
 where SES is offered, including FIPS endpoints. To learn more, see the AWS Post-Quantum
 Cryptography readiness page .
 
-### 63. AWS Organizations now protects primary email with multi-party approval
+### 109. AWS Organizations now protects primary email with multi-party approval
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/
@@ -914,7 +1535,7 @@ reliance on external security tools while following AWS best practices of least
 privilege. This feature is available in all AWS commercial regions at no additional
 cost.&nbsp; To learn more, visit the AWS Multi-party approval documentation .
 
-### 64. Opening an OpenAI Office in Canada
+### 110. Opening an OpenAI Office in Canada
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/opening-an-openai-office-in-canada
@@ -923,7 +1544,7 @@ cost.&nbsp; To learn more, visit the AWS Multi-party approval documentation .
 OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies
 use AI to manage inventory and review financial documents.
 
-### 65. Amazon VPC now supports custom rule limits for individual security groups
+### 111. Amazon VPC now supports custom rule limits for individual security groups
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/
@@ -944,7 +1565,7 @@ rules it needs and attach up to 16 security groups to each network interface. Yo
 set the limit when you create a security group or change it later using the AWS CLI or
 AWS SDKs. &nbsp;
 
-### 66. AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager
+### 112. AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/
@@ -962,7 +1583,7 @@ complete view of what their fleets cost, so they can plan and control spend with
 confidence. Idle worker cost tracking is available in all AWS Regions where Deadline
 Cloud is available. To learn more, visit the AWS Deadline Cloud documentation .
 
-### 67. AWS Network Security Manager is now available in AWS GovCloud (US) Regions
+### 113. AWS Network Security Manager is now available in AWS GovCloud (US) Regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud
@@ -980,7 +1601,7 @@ protection. To see which regions AWS Network Security Manager is available in, v
 AWS Region Table . For pricing information, visit the AWS Network Security Manager
 Pricing page .
 
-### 68. Add partial name search to Amazon Connect Customer for B2B contact centers
+### 114. Add partial name search to Amazon Connect Customer for B2B contact centers
 
 - **Publisher:** AWS (`aws-contact-center-blog`)
 - **URL:** https://aws.amazon.com/blogs/contact-center/add-partial-name-search-to-amazon-connect-customer-for-b2b-contact-centers/
@@ -992,18 +1613,7 @@ that is what happens today in many business-to-business (B2B) contact centers, b
 Amazon Connect Customer Profiles matches search keys exactly. There is no native prefix,
 substring, […]
 
-### 69. Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/
-- **Published:** 2026-12-21
-
-Align an LLM-as-a-judge evaluator with human expert ratings using dataset generation in
-Amazon Bedrock AgentCore. Build a calibration set from stored sessions, capture SME
-ground truth and scores, compare candidate judges against that reference, and version
-the judge and dataset so future agent changes are measured against the same standard.
-
-### 70. Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
+### 115. Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents
 
 - **Publisher:** NVIDIA (`nvidia-developer-blog`)
 - **URL:** https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/
@@ -1012,7 +1622,7 @@ the judge and dataset so future agent changes are measured against the same stan
 Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then
 measure where its behavior changes Computer-use agents must understand what is...
 
-### 71. Announcing the developer preview of the AWS SDK for PHP v4
+### 116. Announcing the developer preview of the AWS SDK for PHP v4
 
 - **Publisher:** AWS (`aws-developer-blog`)
 - **URL:** https://aws.amazon.com/blogs/developer/announcing-the-developer-preview-of-the-aws-sdk-for-php-v4/
@@ -1023,7 +1633,7 @@ results, and configuration, your editor can autocomplete properties and a static
 analyzer can catch mistakes before you run your code. You install only the services that
 you use, and you can run calls concurrently. The v4 SDK provides typed clients […]
 
-### 72. Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)
+### 117. Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/
@@ -1054,7 +1664,7 @@ unified service with AWS-managed features like Guardrails and Knowledge Bases. T
 more, see the Amazon Bedrock documentation and regional availability . To get started,
 visit the Amazon Bedrock console in AWS GovCloud (US). &nbsp;
 
-### 73. Amazon Connect Customer adds 50 new voices for agentic self-service
+### 118. Amazon Connect Customer adds 50 new voices for agentic self-service
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/
@@ -1076,7 +1686,7 @@ Connect Customer features by Region in the Connect Customer Administrator Guide.
 learn more about Amazon Connect Customer, an agentic AI solution that helps enterprises
 deliver exceptional customer experiences, visit the Amazon Connect Customer website .
 
-### 74. Amazon Connect Customer Profiles now supports Amazon Connect Customer Global Resiliency
+### 119. Amazon Connect Customer Profiles now supports Amazon Connect Customer Global Resiliency
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/connect-profiles-global-resiliency/
@@ -1096,7 +1706,7 @@ continuity.&nbsp; This feature is available in the US East (N. Virginia) and US 
 representative. To learn more, see the Amazon Connect Administrator Guide and the Amazon
 Connect Customer Profiles API Reference .
 
-### 75. Azure Functions Hosted Skills, Meet The Squish
+### 120. Azure Functions Hosted Skills, Meet The Squish
 
 - **Publisher:** Microsoft (`microsoft-devblogs`)
 - **URL:** https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/
@@ -1106,28 +1716,7 @@ Use Azure Functions Hosted Skills to combine LLM intent routing with determinist
 event-driven business logic. The post Azure Functions Hosted Skills, Meet The Squish
 appeared first on Microsoft for Developers .
 
-### 76. Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/
-- **Published:** 2026-12-21
-
-Claude Opus 5.6 and Claude Sonnet 5.6 are now available on Amazon Bedrock and Claude
-Platform on AWS. Learn what's new in each model, how the two work together, and how to
-start building with them on Amazon Bedrock.
-
-### 77. Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/
-- **Published:** 2026-12-21
-
-SnapLogic built SLIM (SnapLogic Intelligent Modernizer), an AI-powered ETL and legacy-
-migration tool on Amazon Bedrock AgentCore that automates the full five-phase migration
-lifecycle. Learn how a managed agent runtime let SnapLogic cut migration costs by up to
-80% and go from concept to production without building its own agent infrastructure.
-
-### 78. Four flywheels: How government compounds agentic capability
+### 121. Four flywheels: How government compounds agentic capability
 
 - **Publisher:** AWS (`aws-public-sector-blog`)
 - **URL:** https://aws.amazon.com/blogs/publicsector/four-flywheels-how-government-compounds-agentic-capability/
@@ -1139,7 +1728,7 @@ retiring technical debt, shipping new services, and the shared foundation the ot
 three run on. Each is small enough to start on Monday, with the AWS services that make
 it turn.
 
-### 79. How Lumos automates secure key management and rotation
+### 122. How Lumos automates secure key management and rotation
 
 - **Publisher:** AWS (`aws-industries-blog`)
 - **URL:** https://aws.amazon.com/blogs/industries/how-lumos-automates-secure-key-management-and-rotation/
@@ -1150,30 +1739,7 @@ keys and certificates that secure payment messages to external partners. Learn h
 uses JWKS endpoints, gradual key activation, health monitoring, and automated rollback
 on AWS to rotate keys without interrupting payment processing.
 
-### 80. Introducing EFAv5: Nearly a decade of engineering on AWS Nitro
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/
-- **Published:** 2026-12-21
-
-EFAv5 is the fifth generation of the AWS Elastic Fabric Adapter, built on the AWS Nitro
-System and available on Amazon EC2 P7n UltraServers along with Trn3SR, Trn4, and C9gn
-instances. It delivers up to a 10x message rate improvement, 4x more throughput, and a
-step change in latency over EFAv4. We look back at the principles that got us here.
-
-### 81. Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/
-- **Published:** 2026-12-21
-
-To defend every financial transaction during an audit, businesses must link documents
-that share no common identifier. This post shows a pattern that uses generative AI once
-to discover linkage rules from sample document bundles, then runs them as deterministic
-SQL in Amazon Redshift, keeping each linkage decision traceable and cheap to repeat at
-scale.
-
-### 82. Insights Powered by Diagnostics
+### 123. Insights Powered by Diagnostics
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/insights-powered-diagnostics
@@ -1182,29 +1748,7 @@ scale.
 Microhuman.ai is working to make better use of diagnostic information already
 generated...
 
-### 83. Cyber security LLM training and long-context inference at TrendAI
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/
-- **Published:** 2026-12-21
-
-Learn how TrendAI and the AWS Forward Deployed Engineering improved reasoning quality
-and long-context inference efficiency for a production cyber security LLM, cutting P95
-latency in us-east-1 from 214 seconds to 25 seconds while improving detection across
-every evaluated task.
-
-### 84. Open source local AI for text, speech, and LLMs with memory on macOS
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/
-- **Published:** 2026-12-21
-
-cross-app-local-ai is an open source native macOS app that brings text generation,
-speech-to-text, and text-to-speech to any application through a single hotkey. All three
-AI capabilities can run entirely on-device, with optional Amazon Bedrock cloud
-inference. A per-app memory system learns your writing preferences over time.
-
-### 85. AWS achieves 2026 C5 Type 2 attestation report with 186 services in scope
+### 124. AWS achieves 2026 C5 Type 2 attestation report with 186 services in scope
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/
@@ -1216,7 +1760,7 @@ and two additional AWS Regions in scope. This alignment with C5 requirements
 demonstrates our ongoing commitment to meeting the heightened expectations for cloud
 service providers. AWS customers can run their […]
 
-### 86. Amazon Connect Customer now supports four new locales for agentic voice experiences
+### 125. Amazon Connect Customer now supports four new locales for agentic voice experiences
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/
@@ -1233,7 +1777,7 @@ Customer features by Region in the Connect Customer Administrator Guide. To lear
 about Amazon Connect Customer, an agentic AI solution that helps enterprises deliver
 exceptional customer experiences, visit the Amazon Connect Customer website .
 
-### 87. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters
+### 126. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters
 
 - **Publisher:** Hugging Face (`huggingface-blog`)
 - **URL:** https://huggingface.co/blog/LiquidAI/lfm3-dflash2
@@ -1241,7 +1785,7 @@ exceptional customer experiences, visit the Amazon Connect Customer website .
 
 (no summary in feed)
 
-### 88. Build Your Next AI Project Using Open Models on NVIDIA Jetson
+### 127. Build Your Next AI Project Using Open Models on NVIDIA Jetson
 
 - **Publisher:** NVIDIA (`nvidia-developer-blog`)
 - **URL:** https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/
@@ -1250,7 +1794,7 @@ exceptional customer experiences, visit the Amazon Connect Customer website .
 Turn a camera into an assistant that understands your workspace, give a robot a
 conversational interface, or build a video monitor that detects events and...
 
-### 89. AI for insurance underwriting, built on your own data
+### 128. AI for insurance underwriting, built on your own data
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data
@@ -1258,16 +1802,7 @@ conversational interface, or build a video monitor that detects events and...
 
 It's renewal planning week. The head of underwriting needs a straight answer: which...
 
-### 90. Patterns for building persistent agents
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/patterns-for-building-persistent-agents
-- **Published:** 2026-12-21
-
-Six patterns for building persistent agents with LangSmith Managed Agents, each with the
-code to set it up.
-
-### 91. Multi-AI on Databricks: the 2026 models and how to choose
+### 129. Multi-AI on Databricks: the 2026 models and how to choose
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose
@@ -1275,7 +1810,7 @@ code to set it up.
 
 Multi-AI means using the best model for each job, regardless of which provider builds...
 
-### 92. From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano
+### 130. From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano
 
 - **Publisher:** Hugging Face (`huggingface-blog`)
 - **URL:** https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck
@@ -1283,7 +1818,7 @@ Multi-AI means using the best model for each job, regardless of which provider b
 
 (no summary in feed)
 
-### 93. Introducing the new rule management experience in the AWS WAF console
+### 131. Introducing the new rule management experience in the AWS WAF console
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/introducing-the-new-rule-management-experience-in-the-aws-waf-console/
@@ -1294,7 +1829,7 @@ rules run in. In this post, protection pack and web ACL mean the same thing. As 
 protections grow to include managed rule groups, rate-based rules, IP set and geographic
 match rules, and custom rules with layered conditions, it becomes […]
 
-### 94. What’s new in AI infrastructure and orchestration in December
+### 132. What’s new in AI infrastructure and orchestration in December
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/
@@ -1348,7 +1883,7 @@ with far less energy. Building on XNNPACK and ML Drift, Lite RT added three desk
 and NPU backends co-engineered with NVIDIA, Apple, and Intel to run Gemma 4 up to 1.6x
 faster through a single portable API. Practitioner guides and how
 
-### 95. Cloud CISO Perspectives: 3 cloud security lessons from 2026
+### 133. Cloud CISO Perspectives: 3 cloud security lessons from 2026
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-3-cloud-security-lessons-from-2026/
@@ -1361,7 +1896,7 @@ Cloud blog . If you’re reading this on the website and you’d like to receive
 version, you can subscribe here . aside_block &lt;ListValue:
 [StructValue([(&#x27;title&#x27;, &#x27;Get vital board insights with Google
 Cloud&#x27;), (&#x27;body&#x27;, &lt;wagtail.rich_text.RichText object at
-0x7ff549c30a50&gt;), (&#x27;btn_text&#x27;, &#x27;Visit the hub&#x27;),
+0x7fbe92451590&gt;), (&#x27;btn_text&#x27;, &#x27;Visit the hub&#x27;),
 (&#x27;href&#x27;, &#x27;https://cloud.google.com/solutions/security/board-of-
 directors?utm_source=cgc-site&amp;utm_medium=et&amp;utm_campaign=FY26-Q2-GLOBAL-
 GCP39634-email-dl-dgcsm-CISOP-NL-177159&amp;utm_content=-&amp;utm_term=-&#x27;),
@@ -1403,7 +1938,7 @@ environment. Make identity and access resilient : Standard SMS and push prompts 
 routinely bypassed by phishing and voice-phishing crews. Require phishing-resistant
 multi-factor authentication (MFA) such as passk
 
-### 96. Production ML for the agentic era: 2026 in review
+### 134. Production ML for the agentic era: 2026 in review
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/production-ml-agentic-era-2026-review
@@ -1411,7 +1946,7 @@ multi-factor authentication (MFA) such as passk
 
 As frontier models become more capable and widely available, one of the most durable...
 
-### 97. OpenAI Voyager program is now available to AWS customers in gated preview
+### 135. OpenAI Voyager program is now available to AWS customers in gated preview
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/
@@ -1427,7 +1962,7 @@ they already rely on. Participation during the preview is limited, and all curre
 participants have already been notified. Access to the Voyager program is managed by
 OpenAI and limited to specific applications. To learn more, read the OpenAI blog.
 
-### 98. Amazon Connect Customer simplifies Cases APIs for faster integration
+### 136. Amazon Connect Customer simplifies Cases APIs for faster integration
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-simplifies-cases-apis
@@ -1449,7 +1984,7 @@ Cases is available in the following AWS Regions: US East (N. Virginia), US West
 Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Africa (Cape
 Town). To learn more and get started, visit the Cases webpage and documentation .
 
-### 99. Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock
+### 137. Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/
@@ -1481,7 +2016,7 @@ request access on AWS. To learn more, visit the OpenAI models documentation .&nb
 more information on Private Safety Processing (preview), refer to the Private Safety
 Processing for OpenAI models. &nbsp;
 
-### 100. Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS
+### 138. Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/
@@ -1515,7 +2050,18 @@ the same APIs, features, and console experience you'd get working with Anthropic
 directly, unified with AWS billing and authentication. To get started, see the Claude
 Platform on AWS documentation.
 
-### 101. Introducing OpenAI Voyager
+### 139. GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust
+
+- **Publisher:** Microsoft Azure (`azure-blog`)
+- **URL:** https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/
+- **Published:** 2026-12-21
+
+OpenAI's GPT-Ada arrives in Microsoft Foundry in private preview for a select group of
+customers. The post GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence
+for the world’s hardest problems, from the cloud customers trust appeared first on
+Microsoft Azure Blog .
+
+### 140. Introducing OpenAI Voyager
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/voyager
@@ -1525,7 +2071,7 @@ OpenAI Voyager is a new program giving companies and researchers access to the n
 major leaps in AI capabilities to solve longstanding problems and achieve previously
 impossible results.
 
-### 102. AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway
+### 141. AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/
@@ -1545,7 +2091,7 @@ LDAPS is available in all AWS Regions where S3 File Gateway is available. To lea
 see Using LDAPS in the Amazon S3 File Gateway User Guide, or visit the AWS Storage
 Gateway product page .
 
-### 103. Amazon SQS now supports up to 100 message attributes
+### 142. Amazon SQS now supports up to 100 message attributes
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/
@@ -1569,7 +2115,7 @@ available today in all commercial AWS Regions and the AWS GovCloud (US) Regions.
 learn more, see Amazon SQS message attributes in the Amazon SQS Developer Guide and
 Amazon SNS raw message delivery in the Amazon SNS Developer Guide.
 
-### 104. Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS
+### 143. Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/
@@ -1594,7 +2140,7 @@ Windows Desktop operating system (BYOL) is available in all the AWS Regions wher
 WorkSpaces Applications is available. To learn more, visit the Amazon WorkSpaces
 Documentation page .
 
-### 105. GPT-Ada helps physicists make progress on decades-old problems
+### 144. GPT-Ada helps physicists make progress on decades-old problems
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/gpt-ada-physics
@@ -1603,7 +2149,7 @@ Documentation page .
 In two preprints, physicists describe how GPT-Ada helped them model an accelerating
 universe and move closer to simulating the Standard Model in real time.
 
-### 106. The next generation of game development
+### 145. The next generation of game development
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/next-generation-game-development
@@ -1612,7 +2158,7 @@ universe and move closer to simulating the Standard Model in real time.
 OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the
 filmmakers and built Bite Size Town from scratch.
 
-### 107. Hebbia gets the right answer in 40% fewer steps with GPT-6.3
+### 146. Hebbia gets the right answer in 40% fewer steps with GPT-6.3
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra
@@ -1621,7 +2167,7 @@ filmmakers and built Bite Size Town from scratch.
 With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and
 more time weighing what they mean.
 
-### 108. Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak
+### 147. Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/introducing-gpt-6-2-cyber
@@ -1630,7 +2176,7 @@ more time weighing what they mean.
 Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and
 binary reverse engineering, with early access through Daybreak Red.
 
-### 109. Building a CLI for coding agents
+### 148. Building a CLI for coding agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/building-a-cli-for-coding-agents
@@ -1639,16 +2185,7 @@ binary reverse engineering, with early access through Daybreak Red.
 Coding agents now send most of the LangSmith CLI's traffic. We rebuilt it around what an
 agent needs, and on debugging tasks it now uses 30–78% fewer tokens than the raw API.
 
-### 110. How we built raven-1 to evaluate million-token agent trajectories
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
-- **Published:** 2026-12-20
-
-How raven-1 pairs a 70M-parameter projection model with a pruned mixture-of-experts
-decision model to evaluate trajectories of up to 5M tokens at low cost.
-
-### 111. raven-1: a model for evaluating agent trajectories
+### 149. raven-1: a model for evaluating agent trajectories
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
@@ -1657,7 +2194,7 @@ decision model to evaluate trajectories of up to 5M tokens at low cost.
 raven-1 evaluates agent trajectories spanning millions of tokens at 90% of Opus 5.5's
 accuracy for 450x less, and points to the evidence behind each answer.
 
-### 112. How to build a knowledge factory for AI agents
+### 150. How to build a knowledge factory for AI agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/knowledge-factory
@@ -1666,7 +2203,7 @@ accuracy for 450x less, and points to the evidence behind each answer.
 The knowledge factory is how LangChain keeps its agents' company knowledge current:
 agents flag what's missing, and a curator agent fixes it in the background.
 
-### 113. LangSmith Tool Gateway: Secure, governed tool use for agents
+### 151. LangSmith Tool Gateway: Secure, governed tool use for agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/langsmith-tool-gateway
@@ -1675,7 +2212,7 @@ agents flag what's missing, and a curator agent fixes it in the background.
 LangSmith Tool Gateway, now in Public Beta, handles credentials, identity, and access
 for every agent tool call, with policies, approvals, and traces.
 
-### 114. How our GTM Agent builds consistent, high-quality sales artifacts
+### 152. How our GTM Agent builds consistent, high-quality sales artifacts
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts
@@ -1684,7 +2221,7 @@ for every agent tool call, with policies, approvals, and traces.
 Learn how LangChain built GTM Agent on Deep Agents to build high-quality, custom sales
 artifacts trained on business context.
 
-### 115. Agents Are Going Async
+### 153. Agents Are Going Async
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/agents-are-going-async
@@ -1693,7 +2230,7 @@ artifacts trained on business context.
 Async subagents let an agent stay responsive while background workers run long tasks.
 How the orchestrator, notifications and approvals work in Deep Agents.
 
-### 116. LangSmith BYOC is now available on AWS, Azure, and Google Cloud
+### 154. LangSmith BYOC is now available on AWS, Azure, and Google Cloud
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure
@@ -1702,7 +2239,7 @@ How the orchestrator, notifications and approvals work in Deep Agents.
 LangSmith BYOC now runs on AWS (GA), Azure and Google Cloud (Beta). Your traces, evals,
 and agent deployments stay in your cloud account while LangChain runs it.
 
-### 117. New context engineering challenges in late 2026
+### 155. New context engineering challenges in late 2026
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/context-engineering-challenges-late-2026
@@ -1711,7 +2248,7 @@ and agent deployments stay in your cloud account while LangChain runs it.
 LangChain CEO Harrison Chase shares insights into the biggest harness engineering
 challenges with the emergence of proactive agents.
 
-### 118. Managed Agents v0.10: Browser Use and Async Subagents
+### 156. Managed Agents v0.10: Browser Use and Async Subagents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents
@@ -1720,7 +2257,7 @@ challenges with the emergence of proactive agents.
 Managed Agents v0.10 adds browser use, so agents can work on sites with no API and hand
 you the window to sign in, and async subagents for background work.
 
-### 119. How We Optimized Browser Use for Deep Agents
+### 157. How We Optimized Browser Use for Deep Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents
@@ -1729,7 +2266,7 @@ you the window to sign in, and async subagents for background work.
 We compared seven browser toolsets for Deep Agents, picked Stagehand from Browserbase,
 and tuned it with LangSmith traces and evals. Here's what we learned.
 
-### 120. How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents
+### 158. How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/proactive-agents
@@ -1738,7 +2275,7 @@ and tuned it with LangSmith traces and evals. Here's what we learned.
 Most proactive agents run on a simple cron. Learn what scheduled runs unlock, from
 memory to smart triage, and how to add them to Managed Agents.
 
-### 121. How We Built Our Design Agent
+### 159. How We Built Our Design Agent
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/design-agent
@@ -1747,7 +2284,7 @@ memory to smart triage, and how to add them to Managed Agents.
 How LangChain built Content Studio, an open-source design agent in Slack that makes on-
 brand videos, graphics and decks, and the harness that powers it.
 
-### 122. The five components of building a "company harness"
+### 160. The five components of building a "company harness"
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/components-building-company-harness
@@ -1756,7 +2293,7 @@ brand videos, graphics and decks, and the harness that powers it.
 Learn how LangChain built internal agents across marketing, sales, and engineering, and
 how they have completely changed how those teams work.
 
-### 123. How to build great out-of-the-box user experiences with Managed Agents
+### 161. How to build great out-of-the-box user experiences with Managed Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/slack-sdk-managed-deep-agents
@@ -1766,7 +2303,7 @@ Managed Agents includes a new API for managing reactions for your distributed ag
 and a system to dynamically assign emoji responses with your instrument of choice. Learn
 more.
 
-### 124. Agents that can pay: building Restock with Stripe's Link and Managed Agents
+### 162. Agents that can pay: building Restock with Stripe's Link and Managed Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link
@@ -1775,7 +2312,7 @@ more.
 Build an agent that pays for real purchases. Restock runs in Slack on Managed Agents and
 pays with Stripe's Link over the Machine Payments Protocol.
 
-### 125. What's New in Managed Agents: schedules, per-run configuration, and Slack reactions
+### 163. What's New in Managed Agents: schedules, per-run configuration, and Slack reactions
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack
@@ -1784,7 +2321,7 @@ pays with Stripe's Link over the Machine Payments Protocol.
 LangChain just released new capabilities in Managed Agents. Agents can now schedule
 follow-ups, reconfigure themselves on every run, and react to Slack messages.
 
-### 126. Managed Agents delivers a better user experience for agents in production
+### 164. Managed Agents delivers a better user experience for agents in production
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new
@@ -1794,7 +2331,7 @@ Managed Agents is the simplest way to build, deploy, and run agents in productio
 0.8 release adds support for user-owned credentials, user-level memory, HTTP channels,
 file transfer in Slack and a pre-built tool for web search.
 
-### 127. How We Built LangChain’s Paid Media Agent
+### 165. How We Built LangChain’s Paid Media Agent
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/paid-media-agent
@@ -1803,7 +2340,7 @@ file transfer in Slack and a pre-built tool for web search.
 How LangChain built a paid media agent to analyze campaign performance, optimize ads,
 propose changes, and turn marketing data into action.
 
-### 128. Connections: managed credentials and per-caller identity for Managed Agents
+### 166. Connections: managed credentials and per-caller identity for Managed Agents
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents
@@ -1812,7 +2349,7 @@ propose changes, and turn marketing data into action.
 Learn how Connections in Managed Agents securely manage credentials, support per-user
 OAuth, and let agents act with each caller’s identity.
 
-### 129. August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More
+### 167. August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/august-2026-langchain-newsletter
@@ -1821,7 +2358,7 @@ OAuth, and let agents act with each caller’s identity.
 Managed Agents and LLM Gateway hit public beta, plus Deep Agents v0.7, Tuned Evaluators,
 Bring Your Own Cloud on AWS, and LangSmith Engine upgrades.
 
-### 130. LangSmith BYOC on AWS is generally available
+### 168. LangSmith BYOC on AWS is generally available
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws
@@ -1830,7 +2367,7 @@ Bring Your Own Cloud on AWS, and LangSmith Engine upgrades.
 LangSmith Bring Your Own Cloud is now generally available on AWS, giving Enterprise
 teams managed observability, evaluation, and deployment inside their own VPC.
 
-### 131. Why managed agents are the next big thing in agent building
+### 169. Why managed agents are the next big thing in agent building
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building
@@ -1839,7 +2376,7 @@ teams managed observability, evaluation, and deployment inside their own VPC.
 Managed Agents gives developers a managed way to build, run, and deploy Deep Agents with
 built-in runtime, streaming, sandboxes, evals, memory, and auth.
 
-### 132. Managed Agents is now in public beta
+### 170. Managed Agents is now in public beta
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta
@@ -1848,7 +2385,7 @@ built-in runtime, streaming, sandboxes, evals, memory, and auth.
 Deploy Deep Agents to a managed LangSmith runtime with durable execution, memory,
 sandboxes, channels, evals, and production-ready infrastructure.
 
-### 133. Everything we shipped at Interrupt
+### 171. Everything we shipped at Interrupt
 
 - **Publisher:** LangChain (`langchain-blog`)
 - **URL:** https://www.langchain.com/blog/interrupt-2026-overview
@@ -1857,7 +2394,7 @@ sandboxes, channels, evals, and production-ready infrastructure.
 From autonomous debugging to one-line deploys, here's every product LangChain launched
 at Interrupt 2026 to help teams build, test, and ship agents in production.
 
-### 134. How to detect and defend against ARTEX AI agent activity in your AWS environment
+### 172. How to detect and defend against ARTEX AI agent activity in your AWS environment
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
@@ -1868,7 +2405,7 @@ hands-on skill at the keyboard. They pass the intrusion to an orchestrator; a co
 layer that plans, routes and governs tasks across a team of AI agents and their tools. A
 planner agent decides what to try next, and worker agents run offensive tools […]
 
-### 135. Managing vulnerabilities across the software lifecycle on AWS
+### 173. Managing vulnerabilities across the software lifecycle on AWS
 
 - **Publisher:** AWS (`aws-security-blog`)
 - **URL:** https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/
@@ -1880,7 +2417,7 @@ systems, remove exposure they do not need, and use advanced AI and super intelli
 (SI) models and tools to find, validate, and rank vulnerabilities. CISA’s June 2026
 Binding Operational Directive (BOD) 26-04 […]
 
-### 136. Disable Preview Features on the Foundry Project API
+### 174. Disable Preview Features on the Foundry Project API
 
 - **Publisher:** Microsoft (`microsoft-foundry-devblog`)
 - **URL:** https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/
@@ -1893,7 +2430,7 @@ call preview APIs through SDKs, REST clients, or custom integrations. The new co
 enforces the same rule at [&#8230;] The post Disable Preview Features on the Foundry
 Project API appeared first on Microsoft Foundry Blog .
 
-### 137. AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls
+### 175. AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/
@@ -1914,7 +2451,7 @@ builds. AFT 1.25.0 is available in all AWS Regions where AFT is supported, inclu
 AWS European Sovereign Cloud. To learn more about what's included in this release, visit
 the AFT 1.25.0 release notes on GitHub .
 
-### 138. Why Europe’s search data sharing mandate puts users’ privacy at risk
+### 176. Why Europe’s search data sharing mandate puts users’ privacy at risk
 
 - **Publisher:** Google Research (`google-research-blog`)
 - **URL:** https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/
@@ -1922,7 +2459,7 @@ the AFT 1.25.0 release notes on GitHub .
 
 Machine Intelligence
 
-### 139. Reduce your AI spend and accelerate coding agent development with Spanner Graph
+### 177. Reduce your AI spend and accelerate coding agent development with Spanner Graph
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/
@@ -1976,7 +2513,7 @@ agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. (Savin
 varied based on codebase structure, language, model reasoning effort, and agent harness
 output limits.) Team-wide compounding savings : Once enabled for your r
 
-### 140. AWS Payment Cryptography now available in Asia Pacific (New Zealand)
+### 178. AWS Payment Cryptography now available in Asia Pacific (New Zealand)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-payment-cryptography-asia/
@@ -2004,7 +2541,7 @@ started, download the latest AWS CLI or SDK, and see the AWS Payment Cryptograph
 Guide for more information. For pricing details, visit the AWS Payment Cryptography
 pricing page .
 
-### 141. Monitor Amazon RDS for Db2 with CloudWatch Database Insights
+### 179. Monitor Amazon RDS for Db2 with CloudWatch Database Insights
 
 - **Publisher:** AWS (`aws-database-blog`)
 - **URL:** https://aws.amazon.com/blogs/database/monitor-amazon-rds-for-db2-with-cloudwatch-database-insights/
@@ -2013,7 +2550,7 @@ pricing page .
 Turn on Amazon CloudWatch Database Insights for Amazon RDS for Db2 to see database load,
 top SQL, wait events, Db2 metrics, and slow queries.
 
-### 142. Top Sessions from the Developer Tools Track at AWS re:Invent 2026
+### 180. Top Sessions from the Developer Tools Track at AWS re:Invent 2026
 
 - **Publisher:** AWS (`aws-devops-blog`)
 - **URL:** https://aws.amazon.com/blogs/devops/top-sessions-from-the-developer-tools-track-at-aws-reinvent-2026/
@@ -2024,7 +2561,7 @@ event, I shared my guide to the Developer Tools track. Now that the attendee sur
 in, I want to follow up with the sessions that stood out. Whether you missed re:Invent
 or just could not get to everything, these […]
 
-### 143. How 10 cybersecurity startups are turning autonomous defense into a growth engine
+### 181. How 10 cybersecurity startups are turning autonomous defense into a growth engine
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/startups/how-10-cybersecurity-startups-are-turning-autonomous-defense-into-a-growth-engine/
@@ -2078,7 +2615,7 @@ defenders can focus on severing the few attack paths that actually reach critica
 assets." Tenzai replaces point-in-time pentesting with autonomous agents that can find,
 fix, and verify exploitable flaws across apps, APIs, mobile, and networks. "P
 
-### 144. How our field engineers fixed production issues faster with real-time agent evaluation
+### 182. How our field engineers fixed production issues faster with real-time agent evaluation
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/
@@ -2132,7 +2669,7 @@ container concurrency and ran the metric calls in parallel. Per-turn processing 
 dropped right away, so we got feedback much sooner. Shaping traffic and pacing retries:
 We widened the exponential backoff on Pub/Sub push delivery
 
-### 145. Mathematical proof discovery with Gemini
+### 183. Mathematical proof discovery with Gemini
 
 - **Publisher:** Google Research (`google-research-blog`)
 - **URL:** https://research.google/blog/mathematical-proof-discovery-with-gemini/
@@ -2140,7 +2677,7 @@ We widened the exponential backoff on Pub/Sub push delivery
 
 Algorithms & Theory
 
-### 146. Amazon Aurora DSQL now supports three-active multi-Region cluster peering
+### 184. Amazon Aurora DSQL now supports three-active multi-Region cluster peering
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/
@@ -2157,7 +2694,7 @@ clusters are available in all AWS Regions where Aurora DSQL supports multi-Regio
 clusters. To learn more, see Multi-Region cluster topologies in the Aurora DSQL User
 Guide.
 
-### 147. Amazon Aurora DSQL now supports PostgreSQL triggers
+### 185. Amazon Aurora DSQL now supports PostgreSQL triggers
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/
@@ -2173,28 +2710,7 @@ every status change on an orders table in an audit table. Triggers are available
 AWS Regions where Aurora DSQL is available, at no additional cost. To learn more, see
 Triggers in Aurora DSQL in the Aurora DSQL User Guide.
 
-### 148. Introducing GLM 5.4 on Amazon Bedrock
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/
-- **Published:** 2026-12-18
-
-GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In
-this post, we show you how to try it on the Amazon Bedrock console, call it through APIs
-from Python, and connect it to OpenCode for AI-assisted coding.
-
-### 149. Set numeric targets in Amazon SageMaker AI inference recommendations
-
-- **Publisher:** AWS (`aws-ml-blog`)
-- **URL:** https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/
-- **Published:** 2026-12-18
-
-Amazon SageMaker AI inference recommendations now support numeric performance targets.
-Instead of optimizing toward a direction such as lowest cost or lowest latency, you set
-the exact latency, throughput, or cost number your application needs, and get ranked,
-deployment-ready recommendations marked MET or NOT_MET against it.
-
-### 150. Peco Foods extends Zero Trust to AWS with Amazon VPC SSE connect and Cisco
+### 186. Peco Foods extends Zero Trust to AWS with Amazon VPC SSE connect and Cisco
 
 - **Publisher:** AWS (`aws-networking-blog`)
 - **URL:** https://aws.amazon.com/blogs/networking-and-content-delivery/peco-foods-extends-zero-trust-to-aws-with-amazon-vpc-sse-connect-and-cisco/
@@ -2205,7 +2721,7 @@ AWS workloads using Amazon VPC SSE connect with Cisco Secure Access. This post d
 how Peco evaluated SSE connect to apply one Zero Trust policy across users, branch
 sites, and AWS workloads.
 
-### 151. Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region
+### 187. Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/
@@ -2233,7 +2749,7 @@ purchase G7 instances as On-Demand Instances, Spot Instances, or as part of Savi
 Plans. To get started, visit the AWS Management Console , AWS Command Line Interface
 (CLI), and AWS SDKs. To learn more, visit the G7 instance page .
 
-### 152. Amazon EC2 G7 instances now available in additional Regions
+### 188. Amazon EC2 G7 instances now available in additional Regions
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/
@@ -2259,7 +2775,7 @@ purchase G7 instances as On-Demand Instances, Spot Instances, or as part of Savi
 Plans. To get started, visit the AWS Management Console , AWS Command Line Interface
 (CLI), and AWS SDKs. To learn more, visit the G7 instance page .
 
-### 153. Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture
+### 189. Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture
 
 - **Publisher:** NVIDIA (`nvidia-developer-blog`)
 - **URL:** https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/
@@ -2268,7 +2784,7 @@ Plans. To get started, visit the AWS Management Console , AWS Command Line Inter
 To do useful work, AI agents need access to company knowledge and the tools to act on
 it. Proprietary data distributed across enterprise applications,...
 
-### 154. AWS Lambda durable functions now supports stopping executions in bulk
+### 190. AWS Lambda durable functions now supports stopping executions in bulk
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/
@@ -2294,7 +2810,7 @@ Lambda durable functions is available. There is no added cost to use the new API
 learn more, see Durable execution jobs and Stopping executions in bulk in the AWS Lambda
 Developer Guide .
 
-### 155. AWS Clean Rooms supports larger worker types up to 32 vCPU for PySpark
+### 191. AWS Clean Rooms supports larger worker types up to 32 vCPU for PySpark
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-clean-rooms-32-vcpu-worker-types-pyspark/
@@ -2313,61 +2829,18 @@ For more information about the AWS Regions where AWS Clean Rooms is available, s
 AWS Regions table. To learn more about collaborating with AWS Clean Rooms, visit AWS
 Clean Rooms .
 
-### 156. What’s new with Google Cloud
+### 192. Strengthening security through modernization
 
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud/
+- **Publisher:** Microsoft Azure (`azure-blog`)
+- **URL:** https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/
 - **Published:** 2026-12-18
 
-Want to know the latest from Google Cloud? Find it here in one handy location. Check
-back regularly for our newest updates, announcements, resources, events, learning
-opportunities, and more. Tip : Not sure where to find what you’re looking for on the
-Google Cloud blog? Start here: Google Cloud blog 101: Full list of topics, links, and
-resources . aside_block &lt;ListValue: []&gt; Dec 14 - Dec 18 Developers and architects
-can now connect a single Gemini orchestrator to mixed Oracle estates across Oracle AI
-Database@Google Cloud and Oracle Database 19c on Compute Engine without ETL replication.
-Built with Agent Development Kit (ADK), A2A, five configurable MCP backends, A2UI, and
-MCP Apps, this reference architecture queries live databases in place while keeping
-human approval hooks on every write. Learn more . Upgrade from Apigee Edge to Apigee X
-for unified AI gateway management. Managing production large language models (LLMs) and
-AI agents requires more than traditional request-counting API patterns. Instead of
-maintaining a separate gateway alongside Apigee Edge, updating to Apigee X provides
-native token-aware quotas, semantic caching, Model Armor safety checks, and managed
-Model Context Protocol (MCP) endpoints on one enterprise platform. Read the technical
-guide to explore how Apigee X governs, secures, and scales AI traffic . Bring your live
-voice and avatar agents to production Learn why live multimodal agents require a
-completely new design from text chatbots and how to successfully bring them into
-production. This paper covers a reference architecture, context window economics,
-orchestration, security, privacy, guardrails, evaluation, observability, evaluation,
-operational resilience, and continuous improvements. Read the full paper Dec 7 - Dec 11
-Handle AI agent tool errors cleanly in Apigee When an AI agent uses a tool through
-Apigee and hits a snag, raw system errors can stall its next move. This guide shows how
-to separate connection and protocol errors from backend tool failures across REST-to-MCP
-and native MCP setups, and share clear messages that help agents recover. Read the best
-practices guide . How to choose the right architecture for your AI agents on GKE A key
-question when moving AI agents into production is deciding where the reasoning loop
-("brain") runs relative to its tool execution ("hands"). Learn when to pick co-located,
-decoupled, or multi-agent handoff topologies—and how to run all three on one Kubernetes-
-based stack using Agent Substrate and Agent Executor (AX). Read the blog post to compare
-topologies and get started. Nov 30 - Dec 4 Dynamic LLM Routing on Gemini platform: Cut
-Inference Costs Without Retraining Route prompts dynamically across models on Gemini
-platform to lower inference costs—without training a classifier or redeploying
-containers. Sending simpler requests to lighter models and harder tasks to larger models
-helps reduce spend while preserving output quality. Read the blog post on Google Cloud
-Community Hardening your external developer portal: Best practices and a deep dive on
-Drupal security As AI accelerates vulnerability discovery and remediation, external
-Drupal developer portals face heightened security demands alongside classic CMS risks.
-Join Dezső Biczó, Ákos Horváth, and Kristof Van Tomme from Pronovix on Wednesday,
-December 16, 2026, at 5:00 PM CET (11:00 AM EST) for a Community TechTalk covering
-architectural failure points across Drupal, identity providers, and Apigee, practical
-hardening steps, and considerations for evolving AI and agentic ecosystems. Register for
-the December 16 Community TechTalk Deploy Dataflow streaming job updates without manual
-orchestration Updating a Dataflow streaming job with incompatible changes used to mean
-stopping and replacing the pipeline by hand, or running two pipelines and managing the
-cutover yourself. This guide shows how to do both declaratively with Automated Stop and
-Replace and Automated Parallel Pipeline Updates, with
+Microsoft is accelerating transition to post-quantum cryptography (PQC) across our
+products and services and working with the industry on standards that protect us all.
+The post Strengthening security through modernization appeared first on Microsoft Azure
+Blog .
 
-### 157. 88+ top gen AI how-to guides for enterprise
+### 193. 88+ top gen AI how-to guides for enterprise
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/ai-machine-learning/top-gen-ai-how-to-guides-for-enterprise/
@@ -2421,7 +2894,61 @@ time voice agent with Gemini and Google ADK. Step-by-step instructions to wire G
 real-time voice capabilities into an ADK agent. Blog. 16. Build a deep research agent
 for lead generation using ADK. Walk through how to d
 
-### 158. The year in Google Cloud - 2026
+### 194. What’s new with Google Cloud
+
+- **Publisher:** Google Cloud (`google-cloud-blog`)
+- **URL:** https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud/
+- **Published:** 2026-12-18
+
+Want to know the latest from Google Cloud? Find it here in one handy location. Check
+back regularly for our newest updates, announcements, resources, events, learning
+opportunities, and more. Tip : Not sure where to find what you’re looking for on the
+Google Cloud blog? Start here: Google Cloud blog 101: Full list of topics, links, and
+resources . aside_block &lt;ListValue: []&gt; Dec 14 - Dec 18 Developers and architects
+can now connect a single Gemini orchestrator to mixed Oracle estates across Oracle AI
+Database@Google Cloud and Oracle Database 19c on Compute Engine without ETL replication.
+Built with Agent Development Kit (ADK), A2A, five configurable MCP backends, A2UI, and
+MCP Apps, this reference architecture queries live databases in place while keeping
+human approval hooks on every write. Learn more . Upgrade from Apigee Edge to Apigee X
+for unified AI gateway management. Managing production large language models (LLMs) and
+AI agents requires more than traditional request-counting API patterns. Instead of
+maintaining a separate gateway alongside Apigee Edge, updating to Apigee X provides
+native token-aware quotas, semantic caching, Model Armor safety checks, and managed
+Model Context Protocol (MCP) endpoints on one enterprise platform. Read the technical
+guide to explore how Apigee X governs, secures, and scales AI traffic . Bring your live
+voice and avatar agents to production Learn why live multimodal agents require a
+completely new design from text chatbots and how to successfully bring them into
+production. This paper covers a reference architecture, context window economics,
+orchestration, security, privacy, guardrails, evaluation, observability, evaluation,
+operational resilience, and continuous improvements. Read the full paper Dec 7 - Dec 11
+Handle AI agent tool errors cleanly in Apigee When an AI agent uses a tool through
+Apigee and hits a snag, raw system errors can stall its next move. This guide shows how
+to separate connection and protocol errors from backend tool failures across REST-to-MCP
+and native MCP setups, and share clear messages that help agents recover. Read the best
+practices guide . How to choose the right architecture for your AI agents on GKE A key
+question when moving AI agents into production is deciding where the reasoning loop
+("brain") runs relative to its tool execution ("hands"). Learn when to pick co-located,
+decoupled, or multi-agent handoff topologies—and how to run all three on one Kubernetes-
+based stack using Agent Substrate and Agent Executor (AX). Read the blog post to compare
+topologies and get started. Nov 30 - Dec 4 Dynamic LLM Routing on Gemini platform: Cut
+Inference Costs Without Retraining Route prompts dynamically across models on Gemini
+platform to lower inference costs—without training a classifier or redeploying
+containers. Sending simpler requests to lighter models and harder tasks to larger models
+helps reduce spend while preserving output quality. Read the blog post on Google Cloud
+Community Hardening your external developer portal: Best practices and a deep dive on
+Drupal security As AI accelerates vulnerability discovery and remediation, external
+Drupal developer portals face heightened security demands alongside classic CMS risks.
+Join Dezső Biczó, Ákos Horváth, and Kristof Van Tomme from Pronovix on Wednesday,
+December 16, 2026, at 5:00 PM CET (11:00 AM EST) for a Community TechTalk covering
+architectural failure points across Drupal, identity providers, and Apigee, practical
+hardening steps, and considerations for evolving AI and agentic ecosystems. Register for
+the December 16 Community TechTalk Deploy Dataflow streaming job updates without manual
+orchestration Updating a Dataflow streaming job with incompatible changes used to mean
+stopping and replacing the pipeline by hand, or running two pipelines and managing the
+cutover yourself. This guide shows how to do both declaratively with Automated Stop and
+Replace and Automated Parallel Pipeline Updates, with
+
+### 195. The year in Google Cloud - 2026
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/gcp/the-year-in-google-cloud-2026/
@@ -2475,7 +3002,7 @@ Inside the Golden State Warriors’ AI-powered back office Google officially com
 acquisition of Wiz in March to strengthen cloud security for the AI era. March: Securing
 the AI frontier Cloud security took center stage in March as we officia
 
-### 159. Interoperability and choice in the agentic era
+### 196. Interoperability and choice in the agentic era
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/public-sector/interoperability-and-choice-in-the-agentic-era/
@@ -2529,7 +3056,7 @@ the enterprise, supporting your organization's compliance obligations, including
 FedRAMP High , and IL4 , while transforming information governance from a reactive
 scramble into an automated, proactive safeguard. Mitigating disrupt
 
-### 160. Looker brings governed business metrics to the Data agent in ChatGPT Work
+### 197. Looker brings governed business metrics to the Data agent in ChatGPT Work
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work/
@@ -2570,7 +3097,7 @@ Business and Enterprise, configured by Looker and ChatGPT Workspace admins. Revi
 technical user guide documentation to learn more about installing and enabling Looker in
 ChatGPT.
 
-### 161. Beyond the bottleneck: Rapid AI prototyping with Model Specializer
+### 198. Beyond the bottleneck: Rapid AI prototyping with Model Specializer
 
 - **Publisher:** Google Research (`google-research-blog`)
 - **URL:** https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/
@@ -2578,7 +3105,7 @@ ChatGPT.
 
 Health & Bioscience
 
-### 162. Co-designing fully open frontier AI on Cloud TPUs with Ai2 (Allen Institute for AI)
+### 199. Co-designing fully open frontier AI on Cloud TPUs with Ai2 (Allen Institute for AI)
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/
@@ -2632,7 +3159,7 @@ trained on a single slice of 3,072 Cloud TPU v4 chips with Cloud Pathways (singl
 controller across 768 hosts), finishing 14 trillion pretraining tokens in 17.8 days (422
 active hours through Nov. 18, 2026), p
 
-### 163. Amazon Connect Customer Global Resiliency now moves customer first callbacks to linked AWS Region during a region switch
+### 200. Amazon Connect Customer Global Resiliency now moves customer first callbacks to linked AWS Region during a region switch
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-global-resiliency-customer-first-callback
@@ -2648,7 +3175,7 @@ global routing. This feature is available in all AWS Regions where Amazon Connec
 Customer Global Resiliency is supported. To learn more, visit the Amazon Connect
 Customer Admin Guide .
 
-### 164. Using Lakebase to make Lakebase more reliable
+### 201. Using Lakebase to make Lakebase more reliable
 
 - **Publisher:** Databricks (`databricks-blog`)
 - **URL:** https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable
@@ -2656,7 +3183,7 @@ Customer Admin Guide .
 
 Increasingly, code is written by factories of autonomous agents. When shipping speeds...
 
-### 165. Agentic patch management with Amazon Bedrock AgentCore and Systems Manager
+### 202. Agentic patch management with Amazon Bedrock AgentCore and Systems Manager
 
 - **Publisher:** AWS (`aws-management-blog`)
 - **URL:** https://aws.amazon.com/blogs/mt/agentic-patch-management-with-amazon-bedrock-agentcore-and-systems-manager/
@@ -2667,7 +3194,7 @@ AI agent plan patching changes for an operator to approve. Picture a Tuesday aft
 A new CVE lands in the morning advisories, and by lunch security asks whether you’re
 exposed and when it will be fixed. You open Amazon Inspector in one […]
 
-### 166. Single sign-on to the AWS console in Amazon WorkSpaces Applications
+### 203. Single sign-on to the AWS console in Amazon WorkSpaces Applications
 
 - **Publisher:** AWS (`aws-desktop-app-streaming-blog`)
 - **URL:** https://aws.amazon.com/blogs/desktop-and-application-streaming/single-sign-on-to-the-aws-console-in-amazon-workspaces-applications/
@@ -2678,7 +3205,7 @@ profile, so your users sign in a second time to reach the AWS Management Console
 this post, I demonstrate how to carry an existing Keycloak sign-in into that browser
 with a short-lived, single-use ticket. Your users sign in once at a […]
 
-### 167. Staying in the loop: Measuring human oversight of agent-mediated AI research
+### 204. Staying in the loop: Measuring human oversight of agent-mediated AI research
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/human-oversight-of-ai-research
@@ -2687,7 +3214,7 @@ with a short-lived, single-use ticket. Your users sign in once at a […]
 OpenAI measures human oversight in AI research, tracking the decisions Codex makes when
 designing experiments and how often researchers can identify them.
 
-### 168. Amazon RDS for Db2 now supports major version upgrades to Db2 12.1
+### 205. Amazon RDS for Db2 now supports major version upgrades to Db2 12.1
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-db2-major-version-upgrade
@@ -2702,7 +3229,26 @@ to your production DB instances. ​ ​Major version upgrades to Db2 12.1 are s
 all AWS Regions where Amazon RDS for Db2 is offered. To learn more, see the Amazon RDS
 User Guide .
 
-### 169. Amazon VPC IPAM policies now support Network Load Balancers
+### 206. Amazon SES now supports automatic domain verification with Domain Connect
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-domain-connect/
+- **Published:** 2026-12-18
+
+Amazon Simple Email Service (SES) now supports domain verification using Domain Connect,
+an open protocol being adopted by the top DNS providers that enables providers to apply
+DNS records on a customer’s behalf. Previously, verifying a sending domain required
+customers to manually create DKIM, custom MAIL FROM, DMARC, and other DNS records at
+their DNS provider and wait for them to propagate. With Domain Connect, you choose to
+verify your domain in the SES console, sign in to your DNS provider, and approve the
+records SES needs. The records are then added to your domain automatically. This can
+help reduce the manual steps and the chance of typos or misplaced records that may cause
+a domain verification to fail. To get started, open the Amazon SES console, create a new
+domain identity, and select the option to verify with your DNS provider. This capability
+is available in all AWS commercial and AWS GovCloud Regions where Amazon SES is
+available. To learn more, refer to the documentation in the Amazon SES Developer Guide .
+
+### 207. Amazon VPC IPAM policies now support Network Load Balancers
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/
@@ -2727,7 +3273,7 @@ the Free Tier and the Advanced Tier. To get started, see the IPAM policies docum
 page . To learn more about IPAM, see the IPAM documentation . For pricing details, see
 the IPAM tab on the Amazon VPC Pricing page .
 
-### 170. AWS Interconnect - last mile launches partner discovery service
+### 208. AWS Interconnect - last mile launches partner discovery service
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-discovery/
@@ -2749,26 +3295,7 @@ with that partner directly. To start, open Direct Connect in the AWS Management 
 choose AWS Interconnect - last mile in the navigation pane, and then choose "Find a last
 mile provider". To learn more, see the AWS Interconnect - last mile documentation .
 
-### 171. Amazon SES now supports automatic domain verification with Domain Connect
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-domain-connect/
-- **Published:** 2026-12-18
-
-Amazon Simple Email Service (SES) now supports domain verification using Domain Connect,
-an open protocol being adopted by the top DNS providers that enables providers to apply
-DNS records on a customer’s behalf. Previously, verifying a sending domain required
-customers to manually create DKIM, custom MAIL FROM, DMARC, and other DNS records at
-their DNS provider and wait for them to propagate. With Domain Connect, you choose to
-verify your domain in the SES console, sign in to your DNS provider, and approve the
-records SES needs. The records are then added to your domain automatically. This can
-help reduce the manual steps and the chance of typos or misplaced records that may cause
-a domain verification to fail. To get started, open the Amazon SES console, create a new
-domain identity, and select the option to verify with your DNS provider. This capability
-is available in all AWS commercial and AWS GovCloud Regions where Amazon SES is
-available. To learn more, refer to the documentation in the Amazon SES Developer Guide .
-
-### 172. Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)
+### 209. Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/
@@ -2782,7 +3309,7 @@ knowledge work, and long-running tasks, and is more cost efficient than earlier 
 models. To learn more, see the Opus 5.5 model card and Regional availability by models .
 To get started with Claude models on Amazon Bedrock, visit the Amazon Bedrock console .
 
-### 173. Amazon WorkSpaces Personal now supports restore and rebuild from multiple snapshots
+### 210. Amazon WorkSpaces Personal now supports restore and rebuild from multiple snapshots
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-restore-rebuild-snapshots/
@@ -2801,27 +3328,7 @@ in all AWS Regions where Amazon WorkSpaces Personal is available. To learn more,
 Rebuild a WorkSpace and Restore a WorkSpace in the Amazon WorkSpaces Administration
 Guide, or visit the Amazon WorkSpaces product page .
 
-### 174. AWS WAF introduces granular IP category labels for anonymization sources
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-ip-category-labels/
-- **Published:** 2026-12-18
-
-AWS WAF now automatically labels requests from anonymizing sources with granular IP
-categories, such as residential proxies, open proxies, VPNs, and Tor network nodes. When
-the provider of the anonymizing source can be identified, AWS WAF also labels the
-request with the provider name. Compared with the Anonymous IP list managed rule group,
-IP category labels are more granular and cover a broader set of IP addresses. You don't
-need to use the managed rule group to get them. You can use these labels in custom rules
-to tailor protections to your application. For example, you can rate limit residential
-proxy traffic on sign-in or checkout paths, challenge VPN traffic, or block
-anonymization network traffic from sensitive endpoints. The labels are available
-independently of the Anonymous IP managed rule group, and they don't change how requests
-are handled. IP category labels are available in all AWS Regions where AWS WAF is
-available, except the Middle East (Bahrain) Region. There is no additional charge for
-label generation. To get started, see IP category labels in AWS WAF .
-
-### 175. SageMaker AI Inference Recommendations adds numeric performance targets
+### 211. SageMaker AI Inference Recommendations adds numeric performance targets
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/
@@ -2850,7 +3357,27 @@ Europe (Ireland), Europe (Frankfurt), Asia Pacific (Singapore), and Asia Pacific
 (Tokyo). There is no additional charge for numeric targets. Standard compute costs apply
 for benchmark instances.&nbsp;To learn more, visit the blog post or the documentation .
 
-### 176. AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API
+### 212. AWS WAF introduces granular IP category labels for anonymization sources
+
+- **Publisher:** AWS (`aws-whats-new`)
+- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-ip-category-labels/
+- **Published:** 2026-12-18
+
+AWS WAF now automatically labels requests from anonymizing sources with granular IP
+categories, such as residential proxies, open proxies, VPNs, and Tor network nodes. When
+the provider of the anonymizing source can be identified, AWS WAF also labels the
+request with the provider name. Compared with the Anonymous IP list managed rule group,
+IP category labels are more granular and cover a broader set of IP addresses. You don't
+need to use the managed rule group to get them. You can use these labels in custom rules
+to tailor protections to your application. For example, you can rate limit residential
+proxy traffic on sign-in or checkout paths, challenge VPN traffic, or block
+anonymization network traffic from sensitive endpoints. The labels are available
+independently of the Anonymous IP managed rule group, and they don't change how requests
+are handled. IP category labels are available in all AWS Regions where AWS WAF is
+available, except the Middle East (Bahrain) Region. There is no additional charge for
+label generation. To get started, see IP category labels in AWS WAF .
+
+### 213. AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API
 
 - **Publisher:** AWS (`aws-whats-new`)
 - **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/
@@ -2870,7 +3397,7 @@ available, at no additional cost. For further details on IAM Identity Center, ch
 the product detail page . To get started, see UpdateUser in the Identity Store API
 Reference and Disable user access in the AWS IAM Identity Center User Guide .
 
-### 177. How we built Intelligent UI in ChatGPT
+### 214. How we built Intelligent UI in ChatGPT
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/how-we-built-intelligent-ui
@@ -2879,7 +3406,7 @@ Reference and Disable user access in the AWS IAM Identity Center User Guide .
 Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-
 side compiler, client runtime, and platform-native renderers.
 
-### 178. Introducing GPT-Live-1.2 with full-duplex video
+### 215. Introducing GPT-Live-1.2 with full-duplex video
 
 - **Publisher:** OpenAI (`openai-blog`)
 - **URL:** https://openai.com/index/introducing-gpt-live-1-2
@@ -2888,2522 +3415,7 @@ side compiler, client runtime, and platform-native renderers.
 GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you
 share while listening and responding to you in real time.
 
-### 179. Accelerating Full-Text Search in the Lakehouse with Search Optimization
-
-- **Publisher:** Databricks (`databricks-blog`)
-- **URL:** https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization
-- **Published:** 2026-12-18
-
-We're excited to announce the general availability of Search Optimization. It speeds...
-
-### 180. Amazon RDS for Oracle now supports the December 2026 Monthly Recommended Patch
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-december-2026-mrp/
-- **Published:** 2026-12-18
-
-Amazon Relational Database Service (Amazon RDS) for Oracle now supports the December
-2026 Monthly Recommended Patch (MRP) for Oracle Database version 19c and 26ai. The
-December 2026 MRP is applied on top of the October 2026 Release Update (RU) and includes
-the Oracle December Critical Security Patch Update (CSPU) . The December 2026 MRP
-addresses CVE-2026-127506, CVE-2026-127507, and CVE-2026-127508, and is available as
-engine versions 19.0.0.0.ru-2026-10.mrp-2026-12.r1 for 19c and
-26.0.0.0.ru-2026-10.mrp-2026-12.r1 for 26ai. For Oracle Database 21c, the fixes for
-CVE-2026-127506 and CVE-2026-127507 are available in engine version
-21.0.0.0.ru-2026-10.rur-2026-10.r2. For details on these CVEs, see AWS security bulletin
-2026-225-AWS . Automatic minor version upgrade does not apply MRP engine versions. We
-recommend upgrading to the new engine versions, as they include the latest security
-updates for Oracle Database. You can apply these updates for new database instances, or
-upgrade existing instances from the Amazon RDS Management Console, or by using the AWS
-SDK or CLI. To learn more about Oracle MRPs supported on Amazon RDS for each engine
-version, see the Amazon RDS for Oracle Release notes .
-
-### 181. The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs
-
-- **Publisher:** Databricks (`databricks-blog`)
-- **URL:** https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms
-- **Published:** 2026-12-18
-
-Intelligence is eating software. Every day, we see developers migrate hard-coded...
-
-### 182. Bringing frontier AI to the earliest-stage startups: Google for Startups partners with Antler
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/topics/startups/google-for-startups-partners-with-antler/
-- **Published:** 2026-12-18
-
-Antler , a leading early-stage venture capital firm, has been recognized by
-organizations like Pitchbook and Dealroom as among the most active investors globally,
-making hundreds of bets on startups a year. Their commitment to founders is renowned,
-and aligns closely with our own ethos here at Google for Startups . We both recognize
-how important the technical choices founders make in their earliest weeks are to shaping
-how far and how fast they can scale. It’s why we’re so excited to announce a new multi-
-year partnership with Antler that will streamline access to the models , agents ,
-infrastructure , and developer tools that lean startup teams need. For early-stage
-startups, being able to build on Google Cloud’s AI stack — with access to frontier AI
-from Google DeepMind and other leading labs and open models — can remove the heavy
-lifting of assembling infrastructure from scratch. This means founders can stay lean,
-scale quickly, and remain focused on shipping category-defining, AI-native products. By
-combining the reach and experience of Antler and its more than 1,800 portfolio companies
-with Google’s expertise across AI, we have a unique opportunity to support startups with
-one of the industry’s most open and complete AI stacks, a diversity of engineering
-resources, and robust go-to-market channels to help founders scale. Through Google for
-Startups and the Google AI Futures Fund , thousands of Antler portfolio startups around
-the world will receive benefits including: Streamlined access to the latest frontier
-models from Google DeepMind, including Neon, Nano Banana, and more that excel across
-tasks like coding, media generation, and enterprise workflows, plus a choice of models
-available in the Gemini platform’s Model Garden , including Claude, GPT, and open
-models. Google Cloud’s AI hypercomputer , highly optimized and cost-effective
-infrastructure for model training and inference , leading cybersecurity capabilities ,
-and more. The Gemini agent , including capabilities like no-code “minis” that handle
-repeatable coordination tasks, multi-modal flexibility, zero-migration stack
-integrations, and built-in enterprise security. Onboarding to Google for Startups,
-including targeted mentoring, growth resources, and Cloud credits. Direct access to
-Google teams through quarterly AMAs, technical office hours, and live masterclasses,
-plus hands-on product co-building and ecosystem events with Google DeepMind across New
-York, San Francisco, London, Singapore, Bangalore, and Sydney. Co-marketing and go-to-
-market resources, including onboarding to the Google Cloud Marketplace and co-sell
-programs to commercialize their products and reach enterprise customers. Importantly, as
-founders and their teams utilize Gemini models in real-world environments, they will
-share feedback and evaluation data directly with Google DeepMind researchers; this
-fosters a continuous feedback loop that helps improve Google’s frontier models for all
-customers, including Antler’s. “Since 2018, Antler has made more than 2,000 investments,
-as we set out to build the platform where AI companies get started in most key
-innovation ecosystems,” Magnus Grimeland, founder and CEO of Antler, said. “Antler
-invests from inception through to growth, working with 1,600 companies a year and
-backing more than 400 of them. This new partnership connects our network to Google’s
-extensive resources for startups, including its unique AI stack via Google Cloud and
-leading frontier models from Google DeepMind. It also gives our founders expertise from
-the start that we could not have offered alone as Antler still remains an open-
-architecture firm.” As Google’s partnerships with leading VC firms continue to grow,
-it’s a further demonstration of why nine of the top ten AI labs use Google Cloud, as
-does nearly every AI unicorn and more than 60% of the world’s gen AI startups overall.
-We look forward to empowering even more founders directly through our Antler partnership
-and cannot
-
-### 183. Qodo reviews code 1.5x as fast with 50% fewer tokens
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/qodo
-- **Published:** 2026-12-18
-
-GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises
-the share of bug findings users act on by 20%.
-
-### 184. Market beyond your means
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/market-beyond-your-means
-- **Published:** 2026-12-18
-
-Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand
-emails, ads, and videos with the new Marketing plugin.
-
-### 185. How a small wealth firm puts ChatGPT, Codex, and dots to work
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/abundance-wealth-counselors
-- **Published:** 2026-12-18
-
-Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and
-catch issues before they become problems.
-
-### 186. From better models to faster inference with Etched
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/faster-inference-with-etched
-- **Published:** 2026-12-18
-
-OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a
-Kimi-K3 kernel to reach 97% of its estimated performance ceiling.
-
-### 187. The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/qwen4-harness-adapters
-- **Published:** 2026-12-18
-
-(no summary in feed)
-
-### 188. Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/
-- **Published:** 2026-12-17
-
-AWS announces the ability to build an entire data lake pipeline in SQL with Apache
-Iceberg materialized views. A materialized view precomputes a query and stores the
-result as an Apache Iceberg table in the AWS Glue Data Catalog, so repeated, complex
-queries run faster. In AWS testing, a Glue Iceberg materialized view ran a
-representative analytics suite more than 9x faster than querying the underlying tables
-directly. Data teams that once stitched pipeline stages together with orchestration code
-and full table rebuilds can now define each stage, from raw to cleaned to served, as a
-governed materialized view that stays incrementally current. With Iceberg materialized
-views, you declare what each table in your pipeline should contain, and the service
-handles the dependencies, refresh and compute. Incremental refresh now covers
-projections, filters and inner joins, not only aggregations. Each stage refreshes by
-merging only the rows that changed, so the cost of keeping your pipeline current tracks
-the size of the change, not the size of your data. You can also build materialized views
-on tables governed by AWS Lake Formation. The materialized view contains only the rows
-and columns its creator is allowed to read, and you can add access policies on the
-materialized view itself to control who reads it. To change a materialized view, restate
-its definition in place with CREATE OR REPLACE MATERIALIZED VIEW, without dropping it or
-interrupting readers. If you use Spark Declarative Pipelines, you can route its
-materialized views to Iceberg materialized views so they refresh incrementally with the
-same pipeline code. Iceberg materialized views are available in AWS Glue 6.1 and Amazon
-EMR 8.2 in all regions where these versions are supported. To get started, see Using
-materialized views with AWS Glue &nbsp;and Using materialized views with Amazon EMR .
-&nbsp;
-
-### 189. How we swap the Paxos quorum behind every Lakebase Postgres commit
-
-- **Publisher:** Databricks (`databricks-blog`)
-- **URL:** https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit
-- **Published:** 2026-12-17
-
-In Lakebase Postgres,&nbsp;high availability starts in storage. Every commit is
-written...
-
-### 190. AWS CloudFormation introduces stack alias to simplify stack renaming
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/
-- **Published:** 2026-12-17
-
-AWS CloudFormation now supports stack alias, a simple way to rename your stacks without
-touching the resources they manage. You can give any existing stack a new name in a
-single step and update that name as many times as you need. This gives you the
-flexibility to align your stacks with new naming conventions, team structures, and
-business priorities as your organization evolves. A stack alias adds a new name to an
-existing stack, and you can use it in place of the stack name in any CloudFormation
-operation except stack creation. Previously, renaming a stack meant recreating it, which
-can trigger replacement of stateful resources such as databases. With stack alias, your
-resources, templates, and deployment history stay unchanged, because an alias only
-changes how you refer to a stack. Both names keep working, so you can move your scripts,
-pipelines, and tools over gradually and seamlessly. Common use cases include adopting
-new naming conventions and aligning stack names after company mergers and
-reorganizations. Stack alias is available today at no additional cost in all AWS Regions
-where CloudFormation is available. To learn more, see Stack alias in the AWS
-CloudFormation User Guide and read AWS CloudFormation now supports stack aliases to
-rename stacks without recreating them on the AWS DevOps Blog for a detailed walkthrough.
-
-### 191. Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/
-- **Published:** 2026-12-17
-
-Physical AI and simulation agents can run for hours or days. Consider an agent building
-a simulated warehouse packing cell. It writes code to arrange equipment,...
-
-### 192. Amazon Connect expands Answering Machine Detection to all outbound calls
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/
-- **Published:** 2026-12-17
-
-Amazon Connect now offers Answering Machine Detection (AMD) for agent-initiated outbound
-calls and agent-first callbacks. Previously available only for Outbound Campaigns and
-Customer First Callbacks, AMD is now supported for agent-initiated outbound calling
-workflows in Amazon Connect. This expansion addresses two key challenges faced by
-contact centers: agents having to recognize and handle voicemail manually, and agents
-missing or only partially hearing customer voicemail greetings when legal whisper flows
-are configured. With AMD enabled, contact centers can configure outbound whisper flows
-to handle voicemail detection in multiple ways tailored to their needs. When a call
-reaches voicemail, administrators can choose to hang up automatically, leave a pre-
-recorded message that begins after the customer’s greeting finishes, or schedule a
-follow-up callback, ensuring agents remain focused on live customer interactions.
-Additionally, agents can receive a short whisper notification such as “Voicemail
-detected,” so they know why the flow ended the call. To learn more about configuring
-Answering Machine Detection for your outbound calling workflows, see the Answering
-Machine Detection documentation
-(https://docs.aws.amazon.com/connect/latest/adminguide/outbound-call-amd.html) or visit
-the Amazon Connect customer page (https://aws.amazon.com/products/connect/customer).
-
-### 193. Database cluster groups for Amazon Aurora is now available in preview
-
-- **Publisher:** AWS (`aws-database-blog`)
-- **URL:** https://aws.amazon.com/blogs/database/database-cluster-groups-for-amazon-aurora-is-now-available-in-preview/
-- **Published:** 2026-12-17
-
-Database cluster groups for Amazon Aurora is now in public preview. You can manage
-multiple Aurora database clusters together: coordinate operations, restore related
-clusters to a consistent point in time, route each request to the right cluster, and
-move data between clusters, while each stays independent and directly accessible.
-
-### 194. Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/
-- **Published:** 2026-12-17
-
-This post shows you how to build a natural language assistant that answers questions
-from a database while the services that process prompts, model output, and query results
-run in one AWS Region. Consider a national rooftop-solar subsidy program in India.
-Program analysts want to ask questions about enrollment, subsidy disbursement, and
-installation data on […]
-
-### 195. Beyond retrieval: Improving document reasoning with Databricks and NVIDIA
-
-- **Publisher:** Databricks (`databricks-blog`)
-- **URL:** https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia
-- **Published:** 2026-12-17
-
-Much of an enterprise’s knowledge lives in unstructured documents, from financial...
-
-### 196. Connecting Energy Use to Scientific Output with Science per Joule
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/connecting-energy-use-to-scientific-output-with-science-per-joule/
-- **Published:** 2026-12-17
-
-For high-performance computing (HPC) centers operating under a fixed power budget, every
-joule spent computing needs to translate into useful scientific work....
-
-### 197. Custom Test Templates: Validate resilience your way with the next generation of AWS Resilience Hub
-
-- **Publisher:** AWS (`aws-management-blog`)
-- **URL:** https://aws.amazon.com/blogs/mt/custom-test-templates-validate-resilience-your-way-with-the-next-generation-of-aws-resilience-hub/
-- **Published:** 2026-12-17
-
-What is the next generation of AWS Resilience Hub? &nbsp;In May 2026, AWS launched the
-next generation of AWS Resilience Hub. It gives Site Reliability Engineers (SREs) and
-development teams one place to set resilience goals, help applications meet them, and
-prove compliance through testing. It brings together modular resilience policies, an
-application model built […]
-
-### 198. Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/
-- **Published:** 2026-12-17
-
-Today, we’re announcing AWS IAM Cross Organization Delegation and Access (CODA), a new
-capability in AWS Identity and Access Management (IAM). CODA lets service providers
-manage time-bound access to AWS accounts outside their organization, without
-provisioning and tracking IAM roles by hand. CODA is an opt-in service today and is
-available at no additional charge […]
-
-### 199. Adding segmentation and text-free pointing to vLLM for Molmo 3
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/allenai/molmo3-vllm
-- **Published:** 2026-12-17
-
-(no summary in feed)
-
-### 200. The Human Side of Building AI Teams: When Experts Become Beginners
-
-- **Publisher:** AWS (`aws-enterprise-strategy-blog`)
-- **URL:** https://aws.amazon.com/blogs/enterprise-strategy/the-human-side-of-building-ai-teams-when-experts-become-beginners/
-- **Published:** 2026-12-17
-
-The most common cause of failure in leadership is produced by treating adaptive
-challenges as if they were technical problems. —Ronald Heifetz et al., The Practice of
-Adaptive Leadership Nearly every leader we speak with about AI asks the same question:
-Where will we find the talent? We faced the same problem ourselves. Our team […]
-
-### 201. Run Any Inference Engine in Its Own Container with a More Modular Dynamo
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/
-- **Published:** 2026-12-17
-
-An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate
-more tokens per second. How much of that gain reaches users depends on...
-
-### 202. How we built a composable clinical data layer at Merck & Co., Inc.
-
-- **Publisher:** AWS (`aws-architecture-blog`)
-- **URL:** https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/
-- **Published:** 2026-12-17
-
-Merck and AWS Professional Services built the Clinical Data Layer, a serverless platform
-that separates reusable clinical data-processing capabilities from the workflows that
-use them. This post walks through the architecture and shows how specification-driven
-composition generates standardized submission datasets inside database lock.
-
-### 203. AWS CloudFormation now supports stack aliases to rename stacks without recreating them
-
-- **Publisher:** AWS (`aws-devops-blog`)
-- **URL:** https://aws.amazon.com/blogs/devops/aws-cloudformation-now-supports-stack-aliases-to-rename-stacks-without-recreating-them/
-- **Published:** 2026-12-17
-
-Stack aliases let you give an existing AWS CloudFormation stack a new name without
-deleting it or recreating its resources. The original stack name keeps working while the
-alias is set, so you can move scripts, pipelines, and tools over gradually. Stack
-aliases are available today in all commercial AWS Regions at no additional cost.
-
-### 204. Amazon Connect Customer now provides visibility into AI agent traces and flow logs for self-service chat
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/
-- **Published:** 2026-12-17
-
-Amazon Connect Customer now provides AI agent traces and flow logs for self-service chat
-interactions, so managers can review AI agent behaviors, diagnose issues, and improve
-customer experiences. Managers can view traces and flow logs alongside transcripts,
-evaluations, and conversational insights in the Connect UI, extending the existing voice
-experience to chat contacts. Each trace shows which AI agents handled a conversation,
-their reasoning, the tools they invoked, and any errors. For example, if an AI agent
-fails to resolve a customer request, a manager can review the step-by-step trace to see
-whether the issue started before the conversation reached the AI agent, or whether the
-agent reasoned incorrectly, called a tool with bad parameters, or timed out. This
-feature is available in all AWS Regions where Amazon Connect Customer AI Agents are
-supported. To learn more, visit our documentation and our webpage . For Amazon Connect
-Customer pricing, visit our pricing page.
-
-### 205. Amazon EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS Sizer
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-evs-i7ie-metal-24xl-sizer/
-- **Published:** 2026-12-17
-
-Today, we're announcing that Amazon Elastic VMware Service (Amazon EVS) now supports the
-i7ie.metal-24xl Amazon Elastic Compute Cloud (Amazon EC2) bare metal instance type.
-We're also launching the Amazon EVS Sizer, a new tool that helps you plan your Amazon
-EVS host and storage needs based on your existing VMware footprint. Amazon EC2 i7ie
-instances are powered by 5th generation Intel Xeon Scalable processors. Each
-i7ie.metal-24xl host offers 96 vCPUs, 768 GiB of memory and 60 TB of local NVMe storage
-for vSAN, giving you a new VMware Cloud Foundation (VCF) 9.x cluster option for storage-
-heavy environments that need more capacity per host.&nbsp;Compared with i7i instances,
-i7ie can lower your cost per GB of instance storage by up to 45%. You can deploy
-i7ie.metal-24xl hosts with VCF 9.0.x or 9.1.x through the Amazon EVS console or the
-Amazon EVS Deployment Orchestrator (EDO). The Amazon EVS Sizer analyzes an RVTools
-export of your current VMware estate and calculates host and storage options on Amazon
-EVS. You can run it as a standalone tool, or you can ask your AI agent for solution
-options using the Amazon EVS Agent Skill. We're also inviting partners to use the Amazon
-EVS Sizer as the calculation engine for their own sizing and migration planning tools.
-To get started, download the latest release from the Solutions for Amazon EVS GitHub
-repository . You can also point your AI agent to the repository to work with the Amazon
-EVS Sizer and other published tools such as EDO. Support for i7ie.metal-24xl is
-available in all AWS Regions where both Amazon EVS and Amazon EC2 i7ie instances are
-offered. To learn more, visit the Amazon EVS product detail page and user guide .
-
-### 206. Amazon MWAA Provisioned environments now available in AWS GovCloud (US)
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/
-- **Published:** 2026-12-17
-
-Amazon Managed Workflows for Apache Airflow (Amazon MWAA) Provisioned environments are
-now available in AWS GovCloud (US-East) and AWS GovCloud (US-West), joining Amazon MWAA
-Serverless, which is already available in both Regions. This expansion helps government
-agencies and regulated industries orchestrate workflows at scale in AWS GovCloud (US)
-using Apache Airflow. You can create Amazon MWAA Provisioned environments in AWS
-GovCloud (US) using the AWS Management Console, AWS CLI, AWS SDKs, and AWS
-CloudFormation. To learn more, see the Regions FAQ , the Amazon MWAA in AWS GovCloud
-(US) , and the Amazon MWAA documentation .
-
-### 207. Amazon CloudWatch now supports AWS Config configuration items
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/
-- **Published:** 2026-12-17
-
-Amazon CloudWatch now supports ingestion of AWS Config configuration items (CIs), so you
-can analyze changes to AWS resource configurations alongside operational telemetry in
-CloudWatch and Amazon CloudWatch Omni . AWS Config records a CI each time a resource
-changes, giving security, compliance, and operations teams a complete history of how
-resources are configured. AWS Config delivers CIs to a CloudWatch Logs log group after
-it records the change, so you can query changes with CloudWatch Omni, Logs Insights, or
-set up alarms on specific changes, such as an opened security group rule. In CloudWatch
-Omni, CIs sit alongside your logs, metrics, and traces, so you can ask the Omni agent
-what changed before an incident started. Central security teams can use CloudWatch
-telemetry enablement rules to consistently collect CIs and centralization rules to
-aggregate data across their AWS Organization into a single account and region. Delivery
-of AWS Config CIs to CloudWatch Logs is available in all AWS commercial Regions except
-Middle East (Bahrain). Delivery works with customer managed configuration recorders, and
-CIs are charged at standard CloudWatch Logs vended log rates. To learn more, see
-Delivering configuration items to Amazon CloudWatch Logs in the AWS Config Developer
-Guide and Telemetry enablement rules in the Amazon CloudWatch User Guide. For pricing,
-see the Amazon CloudWatch pricing page .
-
-### 208. Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2
-- **Published:** 2026-12-17
-
-(no summary in feed)
-
-### 209. Flexible Floating Point Precision and Analysis in CCCL
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/
-- **Published:** 2026-12-17
-
-Choosing floating-point precision means balancing numerical accuracy and performance.
-But what if float isn’t precise enough, native double limits...
-
-### 210. Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/
-- **Published:** 2026-12-17
-
-Domain-specific workflows need decisions that reflect their own categories and criteria.
-Financial news, for example, can describe an earnings surprise, a...
-
-### 211. How AWS and OpenAI created a more secure training environment for frontier models
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/
-- **Published:** 2026-12-17
-
-As AI models grow more capable, they get better at finding gaps in the environments
-built to contain them. OpenAI has described how a model can exploit a software flaw or
-misconfiguration to bypass security controls, and in one case gained limited access to
-the live internet through DNS during a training run. That makes […]
-
-### 212. Amazon S3 server access logs now support field selection through Amazon CloudWatch
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch
-- **Published:** 2026-12-17
-
-Amazon S3 server access logs delivered through Amazon CloudWatch Logs let you choose
-which logging fields to include. Leave out the fields you don't need to reduce the size
-of your logs and the cost of storing and ingesting them. Keep only the details that
-matter for security, auditing, or cost analysis. Field selection for S3 server access
-logs through Amazon CloudWatch is rolling out to all AWS Regions over the next few
-weeks. To learn more, visit the server access logging section of the Amazon S3 User
-Guide .
-
-### 213. AWS announces Payment Threshold to help customers anticipate unexpected charges
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/11/aws-payment-threshold/
-- **Published:** 2026-12-17
-
-Starting today, eligible customers paying by credit or debit card can view their Payment
-Threshold on the Payments page of the AWS Billing and Cost Management console. Your
-Payment Threshold is the amount of usage AWS lets you accrue in a billing month before
-it verifies your card. AWS sets it based on your account history, payment history, and
-seller of record (the AWS entity that bills you). You can track your usage against it at
-any time. With Payment Threshold, you can spot unusual spending spikes early, whether
-from legitimate workload growth, a large migration, or potential unauthorized activity,
-and take action before they become a billing surprise. When your usage reaches your
-Payment Threshold, AWS notifies you by email, and your threshold status appears on the
-AWS Payments page. After a few days, AWS confirms the availability of funds by placing a
-temporary authorization hold on your card for the Payment Threshold amount. For example,
-if your Payment Threshold is $100, AWS places a $100 hold. This hold is not a charge,
-and AWS releases it as soon as verification is complete, typically within a few minutes.
-The hold temporarily reduces the amount of money available for purchases on your card.
-After AWS releases it, your bank may take a few days to make the funds available again.
-If verification fails repeatedly, AWS restricts launching new resources, increasing
-usage, and linking new accounts until you update your payment method. To check your
-account's eligibility and learn more, see&nbsp; Payment Threshold .
-
-### 214. Announcing database cluster groups for Amazon Aurora PostgreSQL (Preview)
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview
-- **Published:** 2026-12-17
-
-Today, AWS announces the preview of database cluster groups for Amazon Aurora
-PostgreSQL, a new capability to manage multiple database clusters as a group,
-simplifying operations and scaling while preserving the flexibility and control of
-independent database clusters. With database cluster group, you can coordinate
-operations across related database clusters, including rolling minor version upgrades,
-maintenance, monitoring, and backups that restore them to a consistent point in time,
-making it easier to keep your database clusters up to date. As demand changes, you can
-add database clusters to increase capacity or consolidate database clusters to reduce
-costs. For applications that partition data across database clusters, database cluster
-groups provide a serverless routing layer with a single routing endpoint that directs
-each query to the database holding the data, reducing custom routing logic. The routing
-layer supports schema-based, hash, modulo, prefix and column function-based routing to
-support your existing partitioning strategy. With managed data movement, you can move
-tables or databases between clusters to balance demand while the source cluster
-continues serving traffic, and applications using the routing endpoint access the data
-in its new location without changing how existing applications work. You continue to
-access, configure, and tune each database using familiar open source tools and existing
-application connections.&nbsp;To learn more about database cluster groups capabilities
-and architecture, you can refer to our blog here . Database cluster groups are available
-in preview for Aurora PostgreSQL version 19.0 in the Amazon RDS Database Preview
-Environment in the US East (Ohio) Region. Database cluster groups are also available in
-preview for Aurora MySQL . There is no additional charge for database cluster groups
-during preview, and enrolled database clusters continue to be billed at standard Aurora
-rates. To learn more, see database cluster groups for Aurora . Get started with database
-cluster groups using the Amazon RDS console , AWS CLI, or AWS SDK.
-
-### 215. AWS User Experience Customization is now available in the AWS GovCloud (US) Regions
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-uxc-aws-regions-aws-govcloud-us
-- **Published:** 2026-12-17
-
-AWS User Experience Customization (UXC) is now available in the AWS GovCloud (US-East)
-and AWS GovCloud (US-West) Regions. With UXC, account administrators can set a custom
-account color and control which services and Regions appear in the AWS Management
-Console for authorized users in their account. This makes it easier for users to
-identify the account they are working in and find the resources available to them. You
-can configure the account color, Visible services, and Visible Regions settings in the
-AWS Management Console under Unified Settings, on the Account settings tab. You can also
-manage them programmatically with the AWS Command Line Interface (AWS CLI), the AWS
-SDKs, or AWS CloudFormation. UXC is available at no additional charge. To learn more,
-see the AWS User Experience Customization documentation , the API Reference , and the
-AWS Management Console section of the AWS GovCloud (US) User Guide .
-
-### 216. Global post-election report
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/global-post-election-report
-- **Published:** 2026-12-17
-
-OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report
-covers efforts to curb AI misuse and protect election systems.
-
-### 217. What’s new in PostgreSQL 19, now available in Cloud SQL
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/
-- **Published:** 2026-12-17
-
-Following the open-source community's general availability release of PostgreSQL 19, we
-are excited to announce the preview of PostgreSQL 19 in Cloud SQL. This preview allows
-you to immediately test and explore the latest features across five key areas:
-Performance Observability Developer experience Tooling Security In this blog post, we
-explore these areas in depth, providing valuable insights and examples to guide you in
-leveraging PostgreSQL 19 on Cloud SQL. Performance improvements Autoscaling Asynchronous
-I/O (AIO) Building on the asynchronous I/O (AIO) foundation introduced in PostgreSQL 18,
-PostgreSQL 19 replaces the fixed io_workers pool with dynamic worker scaling. The
-database now automatically adjusts worker processes between io_min_worker s and
-io_max_workers to match workload demands. This dynamic scaling helps ensure optimal
-throughput on I/O-heavy workloads (like Enterprise Plus instances) without wasting CPU
-resources during idle periods. To monitor AIO activity, execute the following query:
-code_block &lt;ListValue: [StructValue([(&#x27;code&#x27;, &#x27;select * from
-pg_aios;&#x27;), (&#x27;language&#x27;, &#x27;&#x27;), (&#x27;caption&#x27;,
-&lt;wagtail.rich_text.RichText object at 0x7ff54a869010&gt;)])]&gt; Here is a sequential
-scan on a 500-million-row table with io_max_workers = 8: code_block &lt;ListValue:
-[StructValue([(&#x27;code&#x27;, &#x27;Seq Scan on pgbench_accounts (actual
-time=0.193..21906.678 rows=500000000.00 loops=1)\r\n Prefetch: avg=259.29 max=271
-capacity=272\r\n I/O: count=512300 waits=17 size=16.00 in-progress=15.76\r\n Buffers:
-shared read=8196722\r\n I/O Timings: shared read=285.004\r\n ..&#x27;),
-(&#x27;language&#x27;, &#x27;&#x27;), (&#x27;caption&#x27;,
-&lt;wagtail.rich_text.RichText object at 0x7ff54a763810&gt;)])]&gt; Out of 512,300 I/O
-operations , the backend process only suspended and waited synchronously for disk 17
-times . The rest was asynchronously prefetched while the CPU was busy processing rows.
-To see these workers in action, you can dial down io_max_workers from 8 to 4 .
-Synchronous waits increased from 17 to 2,275 , and total read wait time nearly tripled
-(from 285ms to 831ms). code_block &lt;ListValue: [StructValue([(&#x27;code&#x27;,
-&#x27;Seq Scan on pgbench_accounts (actual time=0.228..22344.781 rows=500000000.00
-loops=1)\r\n Prefetch: avg=262.95 max=271 capacity=272\r\n I/O: count=512300 waits=2275
-size=16.00 in-progress=15.97\r\n Buffers: shared read=8196722\r\n I/O Timings: shared
-read=831.438\r\n ..&#x27;), (&#x27;language&#x27;, &#x27;&#x27;), (&#x27;caption&#x27;,
-&lt;wagtail.rich_text.RichText object at 0x7ff54a762b50&gt;)])]&gt; Reducing the worker
-pool starves the prefetch queue, forcing the backend to stop and wait thousands of times
-more often. Tuning io_max_workers to match your CPU cores and storage bandwidth is
-critical for reducing latency in high-concurrency environments. Parallel autovacuum and
-prioritization In PostgreSQL 19, maintenance of large tables is drastically improved. A
-single autovacuum worker can now use parallel workers (controlled by
-autovacuum_max_parallel_workers ) to vacuum and clean indexes. Furthermore, autovacuum
-now uses a scoring system to prioritize tables that need vacuuming or analyzing more
-urgently, preventing transaction ID wraparound risks on massive, multi-table databases.
-Example: code_block &lt;ListValue: [StructValue([(&#x27;code&#x27;, &quot;postgres=#
-SELECT\r\n relid::regclass AS table_name,\r\n score,\r\n vacuum_score,\r\n
-analyze_score,\r\n do_vacuum,\r\n do_analyze\r\nFROM pg_stat_autovacuum_scores\r\nWHERE
-schemaname = &#x27;test&#x27;\r\nORDER BY score DESC;\r\n table_name | score |
-vacuum_score | analyze_score | do_vacuum | do_analyze\r\n------------+------------------
---+--------------------+--------------------+-----------+------------\r\n t2 |
-14.996250937265682 | 14.996250937265682 | 2.998500749625187 | t | t\r\n t3 |
-9.99750062484379 | 9.99750062484379 | 1.999000499750125 | f | t\r\n t1 | 4.9987503124
-
-### 218. Put chaos on a schedule: Automating fault experiments with Cloud Workflows
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/products/devops-sre/automate-fault-experiments-with-cloud-workflows/
-- **Published:** 2026-12-17
-
-When was the last time you ran a chaos experiment, and how much has your production
-environment changed since then? In a previous post , we explored why hope is not a
-strategy for disaster recovery (DR), and how controlled chaos engineering experiments
-can turn unproven reliability assumptions into hard data. Running your first live-fire
-drill, whether simulating a database failover or a regional outage, is a major
-milestone. It gives you empirical proof that your system can survive an infrastructure
-failure and still meet its Service Level Objectives (SLOs). But there is an
-uncomfortable truth in modern operations: Resilience has a short shelf life. When teams
-deploy new code dozens of times a day, tweak connection pool limits, update load
-balancer routing rules, and add new microservice dependencies, a chaos experiment you
-passed in Q1 only proves your system was resilient in Q1 . Over time, changes accumulate
-and can silently erode your fault tolerance, a phenomenon known as resilience drift . To
-stay confident that your system can still meet customer SLOs during an outage today,
-chaos engineering cannot be a once-a-quarter event. You need to move from point-in-time
-validation to continuous verification by running your fault experiments on a regular
-schedule. Why scheduled chaos needs a circuit breaker If continuous testing is the goal,
-why doesn't every engineering team simply put their chaos experiments on a recurring
-schedule? Because running unattended fault injection without a safety net feels like
-gambling with your error budget . When you manually run an experiment during Game Day,
-engineers are present, watching dashboards in real time, ready to abort the test if
-user-facing latency or error rates spike unexpectedly. When an experiment triggers
-automatically on a schedule, your infrastructure needs an automated circuit breaker that
-aborts the test if it sees those metrics, even if there are no humans there.. Recall the
-four building blocks of any chaos experiment: Steady state: your system's normal,
-measurable, healthy output (defined by your SLIs and SLOs) Hypothesis: the prediction
-that your steady state will hold when a specific failure is introduced Action: the
-targeted fault injected into your system Probes: the telemetry instruments that
-continuously measure system health against your SLOs On Google Cloud, you can automate
-this entire loop (combining recurring scheduling, controlled fault injection, and real-
-time SLO protection) using four native services that work together without requiring you
-to manage dedicated chaos runners: Cloud Scheduler : Triggers your resilience
-experiments on a predictable cron cadence (for example, weekly during low-traffic
-windows or following major release cycles). Cloud Fault Injection Testing (FIT) :
-Executes the controlled action from a reusable ExperimentTemplate , such as isolating
-Compute Engine VM instances and Managed Instance Groups across a zone ( gceFailCompute
-), injecting HTTP latency delays and 503 aborts into a Layer 7 Application Load Balancer
-( l7LbHttpFault ), or triggering a regional Cloud SQL High Availability failover (
-cloudSqlFailover ). Cloud Monitoring : Evaluates live SLIs as your automated probes
-directly through the Cloud Monitoring Prometheus HTTP API ( PromQL ) without needing to
-provision or tear down ephemeral alerting policies and notification channels. Cloud
-Workflows : Acts as the serverless orchestrator and automated circuit breaker ,
-verifying steady state before and after the test, probing live metrics during the fault
-window, and immediately stopping the experiment if an SLO guardrail is breached. A five-
-stage lifecycle with Cloud Workflows A rigorous scheduled experiment does more than just
-start a fault and wait for an alarm. Modeled on the Chaos Toolkit steady-state
-hypothesis lifecycle, our Cloud Workflow executes five distinct stages on every
-scheduled run: Pre-flight steady-state gate ( steady_state_before ): Never inject chaos
-into an
-
-### 219. 1M sandboxes in under 28 seconds: Scaling Agent Substrate on GKE for RL
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/
-- **Published:** 2026-12-17
-
-In agentic reinforcement learning (RL), a model doesn’t just predict the next token, it
-learns by doing. At every training step, the model runs thousands of parallel trial-and-
-error attempts (rollouts), and each rollout needs its own isolated sandbox to write
-code, call tools, and run unit tests that produce the pass/fail reward signal. In
-synchronous RL post-training, the trainer waits on those rollouts before updating
-weights; in asynchronous pipelines, slow sandboxes leave rollouts stale or force them to
-be dropped. Either way, launching sandboxes fast and minimizing tail overhead is
-essential to keeping expensive fleets of GPU and TPU accelerators busy. To help, today
-we are expanding Agent Substrate on Google Kubernetes Engine (GKE) for large-scale
-agentic RL and evaluations. Built on the isolated, open-source Cloud Native Computing
-Foundation (CNCF) Sandbox agent runtime , we are introducing env-rl , an RL rollout
-stack built on Substrate. Together, they bring million-sandbox scale, multi-terabyte
-image streaming, and durable isolation to a single standard GKE cluster so teams can
-keep accelerators busy. Frontier performance: 1 million sandboxes in under 28 seconds In
-our latest burst benchmark, Agent Substrate on a single GKE cluster launched 1M
-concurrent sandboxes in under 28 seconds with zero failures — 1.9x faster than the
-nearest public benchmark. Figure 1. Burst benchmark comparing time to launch 1 million
-concurrent sandboxes on a single GKE cluster (under 28 seconds, 0 failures) against the
-nearest published baseline, which stands at 54 seconds. Reaching 1 million concurrent
-sandboxes in under 28 seconds on a single GKE cluster shows that Agent Substrate
-delivers frontier scale out of the box. However, as teams move into more complex
-production RL scenarios, rapid scale-out is only one part of the equation. Real
-workloads need to balance several competing demands: streaming tens of thousands of
-unique multi-gigabyte images, sustaining continuous multi-hour churn, packing tightly
-onto CPUs, and preserving durable state and strong isolation. The best of both worlds:
-new agent abstractions on Kubernetes Standard Kubernetes Pods were designed for long-
-lived services and batch containers, not a million ephemeral, stateful agent sandboxes
-that churn every few seconds. Mapping one sandbox to one Pod routes every create, pause,
-and teardown through the Kubernetes control plane, introducing per-Pod scheduling and
-state-management overhead that slows down high-churn RL rollouts. Agent Substrate pairs
-standard Kubernetes with a new abstraction above the Pod layer: stateful agent actors.
-Kubernetes and GKE manage the underlying fleet of standard VMs, networking, IAM, and
-security posture, while Agent Substrate multiplexes dozens of kernel-isolated gVisor or
-microVM sandboxes onto each host node, snapshots idle sessions out of memory, and
-streams images on demand. With its own dedicated, high-throughput control plane that’s
-purpose-built for ephemeral actor lifecycles, a single standard GKE cluster of 628 VMs
-sustained over 1 million active sandboxes across 55 TB of unique images, with durable
-state commits and zero failures. Balancing frontier performance with production
-tradeoffs Beyond the need for rapid scale-out, five characteristics of RL and Eval runs
-determine whether a run succeeds: 1. Every task brings its own gigabyte image In our
-benchmark, we curated software-engineering RL tasks including SWE-bench and R2E-Gym into
-a 36,000+ task catalog with each task needing its own multi-hundred-megabyte to multi-
-gigabyte container image pinned to an exact commit and test harness (frontier RL runs
-often scale much further). Because traditional warm pools cannot pre-pull terabytes onto
-every node, our Image Streaming plugin, which supports both GKE Image Streaming and
-Nydus, streams only the blocks a task actually reads rather than pulling full tarballs.
-This allows environments to start without waiting on multi-gigabyte pull
-
-### 220. From 24 hours to 6 seconds: Support agents with ADK and Cloud SQL
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/
-- **Published:** 2026-12-17
-
-You can eliminate knowledge latency during critical incident response by using event-
-driven Markdown ingestion, transactional PostgreSQL vector indexing, and the Agent
-Development Kit (ADK) for Python. Try out the step-by-step guide and explore the GitHub
-sample . During major service disruptions or critical product launches, information
-velocity is everything. Yet, traditional enterprise retrieval-augmented generation (RAG)
-architectures suffer from a fundamental limitation: knowledge latency. Traditional
-enterprise support bots often crawl rich-text wikis full of nested pages and rendering
-macros, then re-chunk and rebuild search indexes on an hourly or nightly batch schedule.
-This approach introduces considerable delay—frequently up to 24 hours before newly
-published incident runbooks become queryable. Even worse, a single broken link or
-unsupported macro can cause a crawler to silently skip an entire updated page. During a
-live outage or product launch, engineers publish a hotfix or updated standard operating
-procedure (SOP), only for the support bot to keep serving yesterday's stale steps — or
-miss the new article altogether. Users abandon chat in frustration, and IT helpdesk
-queues flood with duplicate tickets. To eliminate this bottleneck, migrate from
-monolithic batch chatbots to an event-driven reference architecture that's powered by
-ADK, agent runtime, and Cloud SQL for PostgreSQL with pgvector . By decoupling ingestion
-into deterministic microservices and offloading vector embeddings directly to the
-database, this architecture compresses end-to-end knowledge update latency from 24 hours
-down to under 6 seconds. Deconstructing the bottleneck: The 5-subtask pipeline The core
-architectural evolution transitions the system from a monolithic, batch-crawled chatbot
-into five modular subtasks across Google Cloud managed infrastructure. Subtasks 1–3
-establish the write and ingestion path, executing synchronously over HTTPS and SQL so
-new runbooks become searchable in under a second. Subtask 4 represents the read and
-inference path, handling real-time agent orchestration and deterministic tool
-invocation. Subtask 5 manages asynchronous telemetry, evaluation, and closed-loop
-drafting by using Pub/Sub. Figure 1: End-to-end 5-subtask pipeline architecture,
-illustrating the synchronous write path (&lt;1s), real-time read and inference path
-(~1.5–3.0s), and asynchronous closed-loop telemetry. The target latency budgets in the
-following table are single-request design estimates for typical 1–2 KB Markdown runbooks
-on warm serverless instances—demonstrating how in-database hierarchical navigable small
-world (HNSW) indexing and single-turn Gemini Flash tool execution keep publish-to-query
-latency to a few seconds. Subtask Engine / Service Responsibilities Target Latency 1.
-Event-driven ingestion &amp; governance Cloud Run Validates mandatory YAML frontmatter
-metadata fields ( Target_Audience , Last_Verified_Date , and Content_Owner ) and rejects
-unindexed macros. ~50–150 ms 2. Structural Markdown AST chunking Cloud Run Structurally
-parses Markdown along header hierarchies ( # , ## , and ### markers) and prepends
-breadcrumbs before database staging. ~100–200 ms 3. Native Cloud SQL AI integration
-&amp; vector persistence Cloud SQL for PostgreSQL ( pgvector and google_ml_integration )
-Generates embeddings directly inside PostgreSQL by using the google_ml.embedding()
-function and writes transactionally to HNSW-indexed normalized tables. ~150–350 ms 4.
-ADK agent orchestration &amp; typed tools Agent runtime on Gemini platform and Model
-Armor Enforces prompt sanitization, session-scoped caller context ( ToolContext ), and
-deterministic tool execution. ~1.5–3.0 s 5. Asynchronous telemetry &amp; eval Pub/Sub ,
-BigQuery , Gemini Clusters unresolved queries ( no_coverage ) and prompts Gemini to
-draft Markdown runbooks with frontmatter for Content_Owner review. Asynchronous Subtask
-1: Event-driven ingestion and governance validation Instead o
-
-### 221. Inside the Amazon OpenSearch Service optimized engine
-
-- **Publisher:** AWS (`aws-big-data-blog`)
-- **URL:** https://aws.amazon.com/blogs/big-data/inside-the-amazon-opensearch-service-optimized-engine/
-- **Published:** 2026-12-17
-
-In July 2026, Amazon OpenSearch Service introduced the optimized engine, a columnar way
-to store and query logs. This post follows one log line through it: how the engine keeps
-data in Parquet and Lucene, how indexing and querying work, and how the same Parquet
-data serves hot nodes, warm nodes, and an Apache Iceberg table in Amazon S3 Tables.
-
-### 222. Sizing Lore on AWS: What it costs and how it scales
-
-- **Publisher:** AWS (`aws-gametech-blog`)
-- **URL:** https://aws.amazon.com/blogs/gametech/sizing-lore-on-aws-what-it-costs-and-how-it-scales/
-- **Published:** 2026-12-17
-
-This post breaks down what it costs to run Epic Games' Lore on AWS and how it scales,
-with a benchmarked sizing guide and monthly cost estimates for small, medium, and large
-studios.
-
-### 223. Amazon EC2 C9g, C9gd, M9g, and M9gd instances are now available in AWS Asia Pacific (Mumbai) region
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c9g-m9g-instances-aws-asia-pacific-mumbai/
-- **Published:** 2026-12-17
-
-Starting today, Amazon Elastic Compute Cloud (Amazon EC2) C9g, C9gd, M9g, and M9gd
-instances are available in the AWS Asia Pacific (Mumbai) region. These instances are
-powered by AWS Graviton5 processors, the fifth generation of custom-designed CPUs, which
-deliver the best price performance for a broad range of workloads running on Amazon EC2.
-C9g and C9gd instances and M9g and M9gd instances deliver up to 25% better compute
-performance than AWS Graviton4-based C8g, C8gd, M8g, and M8gd instances. They are up to
-30% faster for databases, up to 35% faster for web applications, and up to 35% faster
-for machine learning. These instances are built on the sixth-generation AWS Nitro System
-and are the first to feature the Nitro Isolation Engine . The Isolation Engine uses
-formal verification to provide mathematical assurance that customer workloads are
-isolated from each other and from AWS operators, pioneering a new standard for
-mathematically proven cloud security. C9g instances are ideal for compute-intensive
-workloads such as high-performance computing (HPC), batch processing, gaming, video
-encoding, scientific modeling, distributed analytics, CPU-based machine learning (ML)
-inference, real-time analytics, and ad serving. M9g instances serve a broad range of
-general-purpose workloads, including application servers, microservices, gaming,
-caching, and containers. They also deliver the performance needed for agentic AI use
-cases like real-time reasoning, code generation, and multi-step orchestration. C9gd and
-M9gd instances add local NVMe-based SSD block-level storage for workloads that need
-high-speed, low-latency local storage for scratch space, temporary files, and caches.
-C9g, C9gd, M9g, and M9gd instances are available for purchase in these regions via
-Savings Plans, On-Demand, Spot Instances, Dedicated Instances, or Dedicated Hosts. Level
-up your compute with AWS Graviton and get started today with C9g and M9g .
-
-### 224. Amazon WorkSpaces Applications adds storage connector re-authentication
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/appstream-2-0-storage-re-authentication/
-- **Published:** 2026-12-17
-
-Amazon WorkSpaces Applications now supports re-authentication for external storage
-connectors, allowing customers to require users to re-authenticate their Google Drive
-and Microsoft OneDrive credentials at the start of each streaming session. Previously,
-users who connected via the same streaming URL retained their storage authentication
-across multiple sessions, which could pose security risks in shared workstation
-scenarios or environments with strict compliance requirements. With the new
-StorageConnectorAuthentication setting, customers can now control authentication
-behavior through the WorkSpaces Applications APIs or Console. This feature helps
-organizations maintain tighter control over access to external cloud storage resources
-and reduces the risk of unauthorized access. Development teams that regularly access
-design files stored in Google Drive or documentation in OneDrive can ensure that each
-connection is explicitly authorized, resulting in reduced security exposure. Enterprises
-with strict compliance requirements or those handling sensitive data across multiple
-cloud platforms can now self-service this security control per stack. Re-authentication
-is turned off by default. Existing stacks keep their current behavior until you turn the
-setting on. This feature is available in all AWS Regions where WorkSpaces Applications
-is available.&nbsp; To learn more, see Enabling Re-authentication for Storage Connectors
-in the WorkSpaces Applications documentation.
-
-### 225. Deliver hyper-personalized streaming experiences with agentic AI
-
-- **Publisher:** AWS (`aws-media-blog`)
-- **URL:** https://aws.amazon.com/blogs/media/deliver-hyper-personalized-streaming-experiences-with-agentic-ai/
-- **Published:** 2026-12-17
-
-Recommendation engines predict what viewers watch but rarely adapt to the moment. This
-post shows how to add agentic experiences on Amazon Bedrock AgentCore that understand
-intent, ground live sports answers in real-time data, and personalize across films, live
-sports, and short-form micro dramas, alongside your existing recommender.
-
-### 226. Agents in Days, Not Months: The Reusable and scalable architecture behind Warner Bros. Discovery’s Agentic Framework on AWS
-
-- **Publisher:** AWS (`aws-sap-blog`)
-- **URL:** https://aws.amazon.com/blogs/awsforsap/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws/
-- **Published:** 2026-12-17
-
-Co-authored by Gouri Kar and Abhishek Gundala from Legacy Warner Bros. Discovery. The
-first two agents at Legacy Warner Bros. Discovery (WBD), now part of Skydance, took 100
-days to build. The ones that followed needed to take days, and a layered architecture
-made the difference. Getting there came down to architectural discipline that moved […]
-
-### 227. 100 Days to Value: How Warner Bros. Discovery Put AI Agents to Work on Procurement and Finance Errors on AWS
-
-- **Publisher:** AWS (`aws-sap-blog`)
-- **URL:** https://aws.amazon.com/blogs/awsforsap/100-days-to-value-how-warner-bros-discovery-put-ai-agents-to-work-on-procurement-and-finance-errors-on-aws/
-- **Published:** 2026-12-17
-
-Co-authored by Gouri Kar, Abhishek Gundala, and Subani Peta from Legacy Warner Bros.
-Discovery. At Warner Bros. Discovery (WBD), one in five invoices fail, stranding
-payments and the vendors waiting on them. Every month end, financial postings from four
-legacy ERP systems stall on their way into SAP S/4HANA Central Finance while Master
-Data, Finance […]
-
-### 228. Amazon RDS for Db2 now supports CloudWatch Database Insights
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-db2-cloudwatch-database-insights
-- **Published:** 2026-12-17
-
-Amazon Relational Database Service (Amazon RDS) for Db2 now supports Amazon CloudWatch
-Database Insights – Standard and Advanced modes. You can now monitor your RDS for Db2
-instances in one view, with curated dashboards for database load, wait events, top SQL,
-and operating system metrics. This helps you find and fix performance problems faster.
-Standard mode provides the core performance monitoring you need to see database load and
-its main causes. Advanced mode adds features such as slow SQL query monitoring, which
-finds queries that run longer than a threshold you set, along with fleet-wide monitoring
-across your instances.&nbsp; You turn Database Insights on or off, and choose its mode,
-at the DB instance level through the AWS Management Console, the AWS CLI, or the RDS
-API. When it's turned on, Database Insights monitors every database on the instance by
-default.&nbsp;To learn more, see RDS UserGuide Database Insights for RDS for Db2 is
-available in all Commercial and GovCloud regions. For pricing, see Amazon CloudWatch
-pricing .&nbsp;
-
-### 229. Amazon Polly adds 6 new languages and eleven new voices to the Generative engine
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/polly-adds-six-languages-voices/
-- **Published:** 2026-12-17
-
-Today, we are announcing the general availability of 6 new languages and eleven new
-voices on the Amazon Polly Generative engine. Each new language comes with one voice:
-Slovak (Lubomír), Galician (Tereixa), Hungarian (Gergely), Basque (Maitane), Turkish
-(Burcu), and Catalan (Arlet). While Turkish (Burcu) and Catalan (Arlet) exist in Neural
-engine, Slovak (Lubomír), Galician (Tereixa), Hungarian (Gergely), Basque (Maitane) are
-net new languages to Amazon Polly. The other five new voices are in British English:
-Spencer, Sadie, Arthur, Kieran, and Nick. Sadie, Arthur, Kieran, and Nick are the
-British English versions of Salli, Matthew, Kenneth, and Nate, so you can keep the same
-voice identity across US English and British English. Amazon Polly is a managed service
-that generates natural-sounding speech from text. With the low-latency streaming API,
-you can build LLM-powered voice agents, contact center and customer support experiences,
-and conversational AI assistants, and add speech to connected devices. You can also
-voice audiobooks, podcasts, videos, ads, games, e-learning, and accessibility tools. All
-new Generative engine voices are now available in the following AWS Regions: US East (N.
-Virginia), US West (Oregon), Europe (Frankfurt), Europe (Zurich), Europe (London), Asia
-Pacific (Sydney), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Tokyo),
-Canada (Central), and AWS GovCloud (US-West). To hear how Polly voices sound, go to
-Amazon Polly Features . For more details, see the Amazon Polly documentation and pricing
-page . To start building speech AI applications with Amazon Polly, check out the Amazon
-Polly GitHub repo .
-
-### 230. Amazon Connect Customer now supports persisted flow attributes
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-persist-flow-attributes/
-- **Published:** 2026-12-17
-
-Amazon Connect Customer now supports persisted flow attributes, enabling you to capture
-information such as a customer verification result once and reuse it across your
-customer experience flows and modules during the same interaction. To learn more about
-this feature, see the Connect Customer Administrator Guide . Persisted flow attributes
-are available in all AWS Regions where Amazon Connect Customer is available. To learn
-more about Amazon Connect Customer, an agentic AI solution that helps enterprises
-deliver exceptional customer experiences, visit the Amazon Connect Customer website .
-
-### 231. AWS Lambda now supports layers with tag-based access control for all layer versions
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-lambda-layers-resource-tags-abac/
-- **Published:** 2026-12-17
-
-AWS Lambda now supports layers as an AWS resource. A layer is the parent of its layer
-versions. Platform and security teams can create, view, update, and delete a layer, tag
-the layer, and use IAM policies, including attribute-based access control (ABAC), to
-manage permissions for the layer and its layer versions. Previously, layer versions
-existed as standalone resources in a shared namespace, and you had to manage each layer
-version individually. Layer versions also didn't support tags or tag-based policies. Now
-you can manage layer versions within a layer, and you can share or delete a layer and
-all of its layer versions in one operation. Layers support tags, so you can use tag-
-based policies to control access to a layer and its layer versions. Layers, layer
-tagging, and ABAC are available in all AWS Regions where AWS Lambda is available, at no
-additional charge. You can manage and tag layers using the AWS Lambda console, AWS CLI,
-AWS SDKs, and AWS CloudFormation. Your existing layer versions and publishing workflows
-keep working with no changes. To use tag-based policies, create the layer first. To get
-started, visit Creating and managing a layer in the AWS Lambda Developer Guide.
-
-### 232. AWS Deadline Cloud now supports ComfyUI
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui/
-- **Published:** 2026-12-17
-
-AWS Deadline Cloud now supports ComfyUI with a new submitter that lets you send ComfyUI
-workflows to Deadline Cloud as render jobs. Deadline Cloud is a fully managed service
-that helps teams run compute-intensive workloads for visual effects, animation, product
-design, simulation, and gaming, created in industry-standard tools such as ComfyUI. With
-the ComfyUI submitter, artists can submit generative AI image and video workflows
-directly from ComfyUI and run them at scale on Deadline Cloud. The submitter
-automatically collects the model files and input assets and uploads them as job
-attachments in Deadline Cloud. Studios can process large batches of generative jobs in
-parallel without tying up local workstations or managing their own render farm
-infrastructure. This allows creative teams to focus on driving creative output while
-Deadline Cloud handles the compute at scale. ComfyUI support is available in all AWS
-Regions where Deadline Cloud is available. For more information, visit the AWS Deadline
-Cloud documentation for ComfyUI and our Deadline Cloud for ComfyUI GitHub repository .
-
-### 233. Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/
-- **Published:** 2026-12-17
-
-Amazon SageMaker AI Flexible Training Plans now integrate with AWS Resource Access
-Manager (AWS RAM), so you can share a training plan you own with other AWS accounts in
-your organization. Teams in those accounts can run workloads on the plan's reserved GPU
-capacity without buying capacity of their own. Many organizations run machine learning
-across multiple AWS accounts, with separate accounts for each team, project, or
-environment. With cross-account sharing, a central team can buy training plans once and
-give them to the teams that need it. This raises utilization of reserved capacity while
-keeping each team's workloads in its own account. To share a training plan, add it to an
-AWS RAM resource share and choose who can use it: specific AWS accounts, organizational
-units (OUs), or your entire organization in AWS Organizations. You can share a plan from
-the AWS RAM console or the AWS CLI. Cross-account sharing is available in all AWS
-Regions where SageMaker Flexible Training Plans are available. Training plans are shared
-in the AWS Region where they were created. To get started, see Setting up cross-account
-sharing for SageMaker training plans in the Amazon SageMaker AI Developer Guide.
-
-### 234. Amazon SageMaker Flexible Training Plans now support training and inference on same capacity
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/
-- **Published:** 2026-12-17
-
-Amazon SageMaker AI Flexible Training Plans can now be associated with more than one
-SageMaker AI resource type. You can run SageMaker training jobs, SageMaker HyperPod
-clusters, SageMaker Inference endpoints and SageMaker Studio apps, on the same plan's
-reserved capacity. This means that one reservation can cover the full model development
-lifecycle. For example, you can train a model with training jobs, then evaluate and
-serve it on inference endpoints using the same capacity. You keep reserved capacity busy
-and avoid buying separate capacity for each stage. You still choose a target resource
-type when you create a training plan. After the plan is created, you can add or remove
-eligible resource types at any time from the SageMaker AI console or the AWS CLI. To do
-this, pass the full list of resource types you want the plan to support. This capability
-is available in all AWS Regions where SageMaker Flexible Training Plans are available.
-To learn more, see Using a training plan with more than one resource type in the Amazon
-SageMaker AI Developer Guide.
-
-### 235. Amazon SES introduces a health page in Virtual Deliverability Manager
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-adds-vdm-healthpage/
-- **Published:** 2026-12-17
-
-Amazon Simple Email Service (SES) now offers a health page in Virtual Deliverability
-Manager (VDM) that gives each account a health score from 0 to 100 and shows the
-recommendations that lower it. The health page updates the Advisor page and helps you
-move from identifying a deliverability issue to taking action on it. The health score is
-broken into categories, and each recommendation shows the evidence behind it and, where
-one is available, a proposed fix. Customers can choose to have SES apply fixes
-automatically or review each fix before it is applied. After a fix is applied, SES
-rechecks the account and marks the recommendation as fixed once the issue no longer
-appears.&nbsp; This feature is available in all AWS commercial and AWS GovCloud Regions
-where Amazon SES is available. To learn more, see the Virtual Deliverability Manager
-documentation .
-
-### 236. AWS Marketplace sellers can now set a custom disbursement frequency
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/marketplace-disbursement-frequency/
-- **Published:** 2026-12-17
-
-AWS Marketplace sellers can now choose how often they receive disbursements by setting a
-custom frequency of every 2 to 14 days. Until now, sellers could choose only a daily or
-monthly schedule. A custom frequency gives sellers more control over their cash flow
-without switching to daily payments. It also lets sellers time disbursements to match
-their own finance processes, such as when they reconcile their accounts. For example, a
-seller who chooses 5 receives a disbursement every 5 days. On each scheduled date, AWS
-Marketplace disburses any funds collected from buyers since the last disbursement.
-Sellers can change their schedule at any time, and existing daily and monthly schedules
-carry over unchanged. To get started, sign in to the AWS Partner Central console ,
-choose Disbursements under Settings, and choose a custom frequency under Disbursement
-schedule. To learn more, see Managing disbursements in the AWS Marketplace Seller Guide.
-
-### 237. Amazon SES now helps identify auto-replies in event notifications
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-adds-autoreply-event/
-- **Published:** 2026-12-17
-
-Amazon Simple Email Service (SES) now helps you identify auto-replies, such as out-of-
-office messages through a new bounce subtype. Previously, SES reported an auto-reply the
-same way as a temporary delivery problem, which made it hard to know whether an email
-actually reached the recipient. The new bounce subtype AutoReply reported under the
-Transient bounce type can now be used to inform if an email is an auto reply. You can
-use this field as a signal to help you better understand which emails reached the
-recipient, and focus on the emails that actually failed to deliver. The subtype is
-included automatically in Amazon SNS bounce notifications and event publishing
-destinations. This feature is available in all AWS commercial and AWS GovCloud Regions
-where Amazon SES is available. To learn more, refer to the documentation in the Amazon
-SES Developer Guide .
-
-### 238. AWS Partner Central now supports AWS Marketplace disbursement settings
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/partner-central-disbursement-settings/
-- **Published:** 2026-12-17
-
-AWS Marketplace sellers can now manage bank accounts and disbursement methods on the new
-Disbursements page in AWS Partner Central. Until now, sellers could manage these
-settings only in the AWS Marketplace Management Portal (AMMP). On the Disbursements
-page, sellers can add bank accounts, choose the currencies each account receives, move
-currencies between accounts, and set their disbursement schedule. Existing settings
-carry over unchanged. To get started, sign in to the AWS Partner Central console and
-choose Disbursements under Settings. To learn more, see Managing disbursements in the
-AWS Marketplace Seller Guide.
-
-### 239. AWS WAF now detects Agentic Offensive Framework infrastructure
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/
-- **Published:** 2026-12-17
-
-Today AWS WAF updated the IP reputation list managed rule group to help customers detect
-IP addresses associated with Agentic Offensive Frameworks (AOFs), including ARTEX,
-Cairn, CyberStrike, CyberStrike AI, HexStrike, PentAGI, RedAmon, RedCell, ScopeWeaver,
-Strix, and Xalgorix. This rule group is built from Amazon threat intelligence, including
-MadPot . AWS updates these IP addresses as threat activity changes and helps protect
-customers from AI powered attacks. Threat actors use AOFs to automate reconnaissance,
-find vulnerabilities in web applications and APIs, and run attacks faster and at larger
-scale. With this update, AWSManagedIPReputationList rule now blocks requests from
-infrastructure tied to these frameworks, with no customer action needed. Because these
-frameworks switch source addresses when blocked, we recommend using the rule group
-together with the Anonymous IP list managed rule group, rate-based rules, and AWS WAF
-Bot Control. This update complements AWS Network Firewall active threat defense, which
-added indicators for the same frameworks in December 2026, so you can block AOF
-infrastructure at both the network and application layers. The Amazon IP reputation list
-is available at no additional charge beyond standard AWS WAF pricing. To get started,
-add the rule group to your protection pack (web ACL) in the AWS WAF console, or refer to
-the documentation. This feature is available in all AWS Regions where AWS WAF is
-available.
-
-### 240. What’s new with Google Data Cloud
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/
-- **Published:** 2026-12-17
-
-December 14 - December 18 Unified Pipelines &amp; Connections in BigQuery Studio is now
-GA: The BigQuery pipelines &amp; connections page is now generally available, bringing
-scheduled queries, BigQuery Data Transfers, Dataform workflows, notebooks, data
-preparations, Managed Service for Apache Airflow DAGs, and external connections into a
-single BigQuery-native hub. Teams can discover, configure, trigger, and monitor their
-data integration pipelines and connections in one place—available across all BigQuery
-editions and on-demand with no additional SKU or API/SQL breaking changes. See the
-BigQuery release notes and documentation to get started. BigQuery fluid scaling brings
-per-second elasticity to bursty AI agent workloads : BigQuery fluid scaling bills
-compute per second with no 60-second minimum or cooldown charges, scaling reservations
-from zero to thousands of slots within seconds across Standard, Enterprise and
-Enterprise Plus editions. Built for dynamic agentic query bursts, it delivers up to 34%
-cost savings on autoscaling workloads, with Mercado Libre reporting roughly 44% lower
-daily compute spend and Citadel adopting it to absorb unpredictable analytical bursts.
-Read the deep dive blog . Cortex Framework 7.1 and Operational Data Engine preview
-accelerate enterprise Gemini agents : Google Cloud announced Cortex Framework 7.1 and
-opened preview applications for Operational Data Engine (ODE) to unify fragmented SAP
-ERP, Salesforce CRM and physical edge telemetry in BigQuery and Knowledge Catalog. The
-release adds native Cortex Framework data agents inside Gemini for business, single-
-command Knowledge Catalog registration, new SAP finance and inventory data products with
-zero-copy SAP Business Data Cloud (BDC) Connect patterns and an inbound supplier
-weather-risk sample using Google WeatherNext and Dun &amp; Bradstreet. Read the
-announcement blog . Dataflow in 2026 scales 70B+ model inference, resilient streaming
-and open lakehouse ingestion : A new 2026 recap highlights major Dataflow capabilities
-across AI, streaming, compute and open lakehouse workloads. Teams can run local
-inference on 70B+ parameter models on G4 VMs with NVIDIA RTX PRO 6000 Blackwell GPUs,
-route complex events to ADK agents, protect pipelines with cross-zone streaming failover
-and eager watermark advancement, proactively scale with autoscaling schedules and Auto
-VM Selection and ingest data from Delta Lake, Apache Iceberg and S3. Read the Dataflow
-2026 recap . Dataflow Streaming Engine rebuilds shuffle delivery and state commits under
-the hood : Dataflow Streaming Engine has rebuilt two core backend mechanisms, enabled by
-default with no code or configuration changes required. Consolidating per-bundle RPCs
-into long-lived streams and isolating slow keys during state commits reduce shuffle
-overhead, curb memory spikes under heavy keyed workloads, speed up backlog and watermark
-recovery and lower Streaming Engine resource usage. Read the engineering deep dive .
-Streaming row-level Apache Iceberg CDC in Apache Beam: Googler Ahmed Abualsaud
-contributed a native Apache Iceberg change data capture (CDC) source to Apache Beam,
-enabling streaming and batch Cloud Dataflow pipelines to read full row-level inserts,
-updates, and deletes directly from a table's snapshot history instead of only appends.
-Available starting in Apache Beam SDK 2.79.0 for format v2 and v3 tables across Java,
-Python, YAML, and Beam SQL, the connector handles copy-on-write deltas automatically so
-downstream search indexes, caches, and replicas stay in sync. Read Ahmed's post on the
-Apache Beam blog. Continuous change data synchronization connects Delta Lake to Google
-Cloud Lakehouse with Dataflow : A new technical guide details a two-phase pattern using
-Dataflow's managed I/O connectors to migrate and continuously synchronize Delta Lake
-tables into Apache Iceberg tables managed by Google Cloud's borderless Lakehouse. Built
-on Apache Beam with autoscaling and dynamic work rebalancing,
-
-### 241. From fragmented to fluid: Connecting data to build the agentic future
-
-- **Publisher:** Google Cloud (`google-cloud-blog`)
-- **URL:** https://cloud.google.com/blog/topics/public-sector/from-fragmented-to-fluid-connecting-data-to-build-the-agentic-future/
-- **Published:** 2026-12-17
-
-At our recent Google Public Sector Summit , leaders gathered to address one of the most
-pressing questions facing agencies today: How do we transform vast data trapped in silos
-into real-time insights that support mission? Building on the morning keynote, our
-breakout session titled, “From fragmented to fluid: Connecting data to build the agentic
-future” tackled the reality of legacy data fragmentation, and outlined how agencies can
-establish an integrated and secure data foundation to power agents that drive mission
-impact. A new era: Three fundamental shifts Agencies are navigating a major operational
-transition. Traditional analytics environments—often characterized by fragmented
-architectures and legacy silos—were built for historical reporting rather than
-autonomous decision support. To transition successfully, agencies must address a central
-question: Is your data and workforce ready to move from a passive system of record to a
-proactive system of action? The reality of data fragmentation Our recent research
-conducted with theCUBE and ECI-Research reveals that data and infrastructure readiness
-remains the decisive factor in agency initiatives. According to our findings, while
-nearly three-fourths of respondents prioritize connecting legacy data to agentic
-capabilities, only 3.8% have a unified enterprise data platform. Added to that,
-disconnected data silos are the top data challenge for 44.9% of respondents, and 42.7%
-report that they lack a coherent data integration strategy. We can help tackle these
-challenges and empower teams to securely access, analyze, and leverage vast enterprise
-data with our Agentic Data Cloud, designed around three principles: First, it’s built
-for this new era: We bring agentic capabilities directly where data lives, helping
-eliminate integration headaches and reducing token consumption. Second, it’s flexible:
-We unify multi-cloud data using open standards like Apache Iceberg, enabling
-portability. And third, it’s trusted: We replace passive security with active governance
-because agents need strict boundaries, paired with deep semantic context to understand
-unique organizational rules. Where mission meets moonshot A secure data foundation is
-what enables moonshot ambitions - whether it’s NOAA advancing weather forecasting, DLA
-orchestrating one of the world’s most complex supply chains, or SIO (formerly CDAO )
-spearheading the adoption of agentic capabilities across 3 million personnel across the
-department. Unlocking trapped data is the first step, and by establishing active
-governance, adopting open architectures, and integrating native reasoning models
-directly at the data layer, public sector leaders can build proactive systems of action
-in support of mission. Let’s build the foundation that makes moonshots possible,
-together. Explore our on-demand session library from our recent Google Public Sector
-Summit, schedule a 1:1 consultation with a Google team member, or reach us at
-geminiforgov@google.com.
-
-### 242. What to do when you suspect a security event in your AWS account
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/
-- **Published:** 2026-12-17
-
-If you think your Amazon Web Services (AWS) account has been involved in a security
-event, open an AWS Support Case with AWS now and preserve evidence until you decide,
-with your business and legal stakeholders, which resources to change or remove. This
-guide covers the first day, how to recover, and which preventive guardrails […]
-
-### 243. Accelerating PQC migration on AWS
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/
-- **Published:** 2026-12-17
-
-In early December, Amazon, along with other technology providers including Anthropic and
-OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption
-of post-quantum cryptography (PQC). Advances in AI-assisted cryptographic research
-suggest that organizations should transition to higher security levels of standardized
-mechanisms where feasible, while accelerating their adoption of PQC. Amazon […]
-
-### 244. Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/
-- **Published:** 2026-12-17
-
-Diffusion models power many generative visual AI applications, including text-to-image,
-image editing, and video restoration. When a diffusion workload runs on...
-
-### 245. PerfectTed is making AI everyone’s advantage
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/perfectted
-- **Published:** 2026-12-17
-
-Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity,
-automate workflows and empower its team to scale a global matcha brand.
-
-### 246. Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/mapping-evaluation-ecosystem
-- **Published:** 2026-12-17
-
-(no summary in feed)
-
-### 247. SmolSwarm: learning to collaborate through self-distillation
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/smolswarm
-- **Published:** 2026-12-17
-
-(no summary in feed)
-
-### 248. AWS Identity and Access Management launches Cross Organization Delegation and Access
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/
-- **Published:** 2026-12-16
-
-AWS Partners, Managed Service Providers (MSPs), and central IT teams can now use Cross
-Organization Delegation and Access (CODA), a new feature of AWS Identity and Access
-Management, to securely manage multiple customer AWS accounts at scale. Previously,
-providers had to manually set up IAM roles in each account. With CODA, they request
-access once, and customers approve what they share and for how long. CODA enables the
-day-to-day work after setup, like monitoring, security, patching and incident response,
-across every account a provider manages. A service provider requests access to an
-account, an organizational unit, or a whole organization, and the customer reviews every
-permission and the end date on one page. CODA then deploys the IAM roles. Each engineer
-and agent receives short-lived credentials tied to its own identity, through the CODA
-console or API. The service provider and the customer can each see who accessed what and
-when, and the customer's AWS CloudTrail records the provider, the delegation, and the
-person or agent for each session. Customers can revoke access from their own console at
-any time. CODA is an opt-in service and is available at no additional charge with
-Business Support+, Enterprise Support, Unified Operations, or Partner-Led Support. To
-use CODA, contact AWS Support. CODA is available in all commercial AWS Regions except
-opt-in Regions. Learn more about Cross Organization Delegation Access in the user guide
-.&nbsp;Get started here .
-
-### 249. Ground Agents in Business Context with NVIDIA Auto-Ontology
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/
-- **Published:** 2026-12-16
-
-An analytics agent can combine data from finance, sales, and operations and still
-misjudge whether your business is on track to meet its goals. It needs the...
-
-### 250. AWS Continuum for penetration testing now includes post-quantum TLS checks
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-pq-tls-checks/
-- **Published:** 2026-12-16
-
-AWS Continuum for penetration testing now checks whether the HTTPS endpoints in your web
-application accept post-quantum key exchange over TLS 1.3. Post-quantum algorithms used
-for key exchange help protect data in transit from decryption attempts using quantum
-computers. The check runs as part of your on-demand penetration tests, so security teams
-can see which endpoints still need updates. If an&nbsp;endpoint Continuum scans
-doesn’t&nbsp;accept post-quantum key exchange, the Continuum for penetration test run
-adds one informational finding that lists those endpoints. The finding names the
-security policy to switch to for an Application Load Balancer or Network Load Balancer
-listener, or a Regional custom domain in Amazon API Gateway. The check covers key
-exchange only, not certificates, and you can see the finding by turning on "Show lower-
-confidence" and "Informational findings". In AWS Continuum for penetration testing, you
-can use this check in the following AWS Regions: US East (N. Virginia) and US West
-(Oregon). Penetration tests in AWS Security Agent include the same check in all 15 AWS
-Regions where AWS Security Agent is available. To get started, see AWS Continuum and
-Viewing penetration test findings in the AWS Continuum User Guide .
-
-### 251. Amazon EC2 High Memory U7i instances now available in AWS Asia Pacific (Thailand) region
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-thailand/
-- **Published:** 2026-12-16
-
-Amazon EC2 High Memory U7i-8TB instances (u7i-8tb.112xlarge) are now available in the
-AWS Asia Pacific (Thailand) region. U7i instances are part of the AWS 7th generation and
-are powered by custom fourth generation Intel Xeon Scalable processors (Sapphire
-Rapids). U7i-8TB instances offer 8 TiB of DDR5 memory, enabling customers to scale
-transaction processing throughput in a fast growing data environment. U7i-8TB instances
-provide 448 vCPUs, up to 100 Gbps of Amazon EBS bandwidth for faster data loading and
-backups, and 100 Gbps of network bandwidth with support for ENA Express. U7i instances
-are well suited for customers running mission critical in-memory databases such as SAP
-HANA, Oracle, and SQL Server. To learn more about U7i instances, visit the Amazon EC2
-U7i instances page .
-
-### 252. Patch PowerShell functions with customer-managed runtimes on AWS Lambda
-
-- **Publisher:** AWS (`aws-developer-blog`)
-- **URL:** https://aws.amazon.com/blogs/developer/patch-powershell-functions-with-customer-managed-runtimes-on-aws-lambda/
-- **Published:** 2026-12-16
-
-If you run many PowerShell functions on AWS Lambda without a customer-managed runtime,
-one PowerShell security patch means redeploying each of them. Customer-managed runtimes
-are a new Lambda feature that lets your functions share one runtime that you publish.
-With AWS.ToolExtras.LambdaPSRuntime, you create a PowerShell runtime and patch it with
-one command. This new open […]
-
-### 253. Amazon Aurora DSQL now supports savepoints
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/
-- **Published:** 2026-12-16
-
-Amazon Aurora DSQL now supports savepoints with the PostgreSQL SAVEPOINT, RELEASE
-SAVEPOINT, and ROLLBACK TO SAVEPOINT commands. You can undo part of a transaction, or
-recover from an error, without restarting the whole transaction. A savepoint marks a
-point inside a transaction. If a later statement fails, for example with a unique key
-violation, ROLLBACK TO SAVEPOINT undoes the statements that ran after the savepoint, and
-the transaction continues from there. You can define multiple savepoints in one
-transaction, release a savepoint to keep its changes, and roll back to the same
-savepoint more than once. Savepoints are available in all AWS Regions where Aurora DSQL
-is available, at no additional cost. To learn more, see SAVEPOINT , RELEASE SAVEPOINT ,
-and ROLLBACK TO SAVEPOINT in the Aurora DSQL User Guide.
-
-### 254. Building planetary resilience against disease outbreaks
-
-- **Publisher:** Google Research (`google-research-blog`)
-- **URL:** https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/
-- **Published:** 2026-12-16
-
-Earth AI
-
-### 255. Announcing Valkey 9.2 for Amazon ElastiCache
-
-- **Publisher:** AWS (`aws-database-blog`)
-- **URL:** https://aws.amazon.com/blogs/database/announcing-valkey-9-2-for-amazon-elasticache/
-- **Published:** 2026-12-16
-
-Amazon ElastiCache now supports Valkey 9.2. Valkey 9.2 moves more of the work you build
-around your cache into the engine with Path Hash, server-side hot key detection, Valkey
-Search 1.3, and new conditional commands, and it uses less memory for sorted sets and
-search indexes.
-
-### 256. Sovereignty you can verify: How Microsoft and Intel® build trust into every layer
-
-- **Publisher:** Microsoft Azure (`azure-blog`)
-- **URL:** https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/
-- **Published:** 2026-12-16
-
-AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft
-Sovereign Cloud and Intel help organizations apply the right control to every workload
-and verify that control is working, from silicon to cloud. The post Sovereignty you can
-verify: How Microsoft and Intel® build trust into every layer appeared first on
-Microsoft Azure Blog .
-
-### 257. Amazon FSx for OpenZFS now supports up to 16x more volumes per file system and up to 20x more user and group quotas per volume
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-fsx-openzfs-higher-volumes-and-user-group-quotas/
-- **Published:** 2026-12-16
-
-Amazon FSx for OpenZFS is increasing the maximum number of volumes per file system by up
-to 16x, and user and group quotas per volume by up to 20x, allowing you to run even more
-workloads on your file systems to simplify administration and optimize costs. Amazon FSx
-for OpenZFS provides fully managed, cost-effective, shared file storage powered by the
-popular OpenZFS file system. Volumes let you isolate data on a file system with their
-own storage quotas, compression, and NFS export settings. User and group quotas limit
-how much storage each user or group can consume on a volume. Previously, each file
-system supported up to 100 volumes and each volume supported up to 100 user and group
-quotas. Starting today, you can create up to 1,600 volumes per file system, depending on
-its throughput capacity, and you can create up to 2,000 user and group quotas in a
-volume. The higher limits are available on new and existing FSx for OpenZFS file systems
-that use the SSD storage class, in all AWS Regions where FSx for OpenZFS is available.
-To learn more, see Service quotas in the Amazon FSx for OpenZFS User Guide .
-
-### 258. ABP drives FAST revenue with AWS Elemental MediaTailor Channel Assembly
-
-- **Publisher:** AWS (`aws-media-blog`)
-- **URL:** https://aws.amazon.com/blogs/media/abp-drives-fast-revenue-with-aws-elemental-mediatailor-channel-assembly/
-- **Published:** 2026-12-16
-
-ABP Network used AWS Elemental MediaTailor Channel Assembly to turn its existing video
-library into six Free Ad-Supported Streaming TV (FAST) channels, cutting channel launch
-time from about four weeks to a few hours and per-channel costs by roughly 90 percent
-without re-encoding.
-
-### 259. Amazon WorkSpaces Applications introduces WorkSpaces network optimization
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization/
-- **Published:** 2026-12-16
-
-Today, Amazon WorkSpaces Applications announced WorkSpaces network optimization, which
-will help in improving streaming responsiveness and stability for users who are far from
-the AWS Region where their fleets are hosted. When WorkSpaces network optimization is
-enabled, users' streaming traffic enters the AWS global network at a location close to
-them and travels across it to the fleet's Region, instead of crossing the public
-internet the whole way. This will help in reducing lag and stuttering for users
-connecting across long distances. Along the way, traffic may be routed through other AWS
-Regions closer to users, including commercial and opt-in Regions that the customer
-hasn't affirmatively selected. In those Regions, it is processed in memory and no
-session content is stored. The feature is off by default. Administrators can turn it on
-for each stack in the streaming experience settings. WorkSpaces network optimization is
-available in all commercial AWS Regions where WorkSpaces Applications is supported. To
-get started, open the WorkSpaces Applications console and enable WorkSpaces network
-optimization in your stack's streaming experience settings. To learn more, visit the
-Amazon WorkSpaces Applications documentation .
-
-### 260. Amazon EC2 M8a instances now available in the Europe (Stockholm) Region
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-stockholm/
-- **Published:** 2026-12-16
-
-Starting today, general-purpose Amazon EC2 M8a instances are available in the AWS Europe
-(Stockholm) Region.&nbsp;M8a instances are powered by 5th Gen AMD EPYC processors
-(formerly code named Turin) with a maximum frequency of 4.5 GHz, deliver up to 30%
-higher performance, and up to 19% better price-performance compared to M7a instances.
-M8a instances deliver 45% more memory bandwidth compared to M7a instances, making these
-instances ideal for even latency sensitive workloads. M8a instances deliver even higher
-performance gains for specific workloads. M8a instances are up to 60% faster for
-GroovyJVM benchmark, and up to 39% faster for Cassandra benchmark compared to Amazon EC2
-M7a instances. M8a instances are SAP-certified and offer 12 sizes including 2 bare metal
-sizes. This range of instance sizes allows customers to precisely match their workload
-requirements. M8a instances are built using the latest sixth generation AWS Nitro Cards
-and ideal for applications that benefit from high performance and high throughput such
-as financial applications, gaming, rendering, application servers, simulation modeling,
-mid-size data stores, application development environments, and caching fleets. To get
-started, sign in to the AWS Management Console. Customers can purchase these instances
-via Savings Plans, On-Demand instances, and Spot instances. For more information visit
-the Amazon EC2 M8a instance page .
-
-### 261. Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/
-- **Published:** 2026-12-16
-
-Amazon Connect Customer now makes it easier to use OAuth 2.0 with data requests in
-agentic CX designer, so you can securely connect your customer experiences to business
-systems. Data requests in agentic CX designer allow you to retrieve information such as
-order status, account details, or claim information from these systems. With this
-launch, you can associate an OAuth data request with an external or MCP data request,
-enabling Connect Customer to handle authentication and reuse cached tokens across data
-requests that use the same OAuth configuration. This feature is available in the
-following AWS Regions: US East (N. Virginia), US West (Oregon), Canada (Central), Asia
-Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney),
-Europe (Frankfurt), and Europe (London). To learn more, refer to Data requests and OAuth
-implementation in the Connect Customer documentation. To learn more about Amazon Connect
-Customer, an agentic AI solution that helps enterprises deliver exceptional customer
-experiences, visit the Amazon Connect Customer website .
-
-### 262. Amazon RDS for MariaDB supports MariaDB minor version 10.11.20, 11.4.14, 11.8.10, and 12.3.4
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions/
-- **Published:** 2026-12-16
-
-Starting today, Amazon Relational Database Service (Amazon RDS) for MariaDB supports
-MariaDB minor version 10.11.20, 11.4.14, 11.8.10, and 12.3.4, the latest minor released
-by community MariaDB. We recommend upgrading to the newer minor versions to accept fixes
-for Common Vulnerabilities and Exposures (CVEs) in prior versions of MariaDB and to
-benefit from bug fixes, and performance improvements added by the MariaDB community.
-Learn more about the enhancements in RDS for MariaDB 10.11.20, 11.4.14, 11.8.10, and
-12.3.4 in the Amazon RDS user guide and MariaDB 10.11.20, 11.4.14, 11.8.10, and 12.3.4
-release notes. You can upgrade your databases during scheduled maintenance windows using
-automatic minor version upgrades. To simplify operations at scale, enable automatic
-minor version upgrades and use the AWS Organizations Upgrade Rollout Policy to
-orchestrate upgrades across your instances in phases, validating on lower-priority
-environments before upgrading your most critical ones. You can perform minor version
-upgrades in-place or via snapshot restore. Learn more about performing version upgrades
-in the Amazon RDS User Guide . This release is supported in all AWS Regions where Amazon
-RDS for MariaDB is available. Amazon RDS for MariaDB makes it simple to set up, operate,
-and scale MariaDB deployments in the cloud. Create or update a fully managed Amazon RDS
-database in the Amazon RDS Management Console or by using the AWS Command Line Interface
-(AWS CLI).
-
-### 263. Amazon ElastiCache now supports Valkey 9.2
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-elasticache-valkey-9-2/
-- **Published:** 2026-12-16
-
-Amazon ElastiCache now supports Valkey 9.2, bringing the latest community-driven
-innovations from the Valkey open source project. Customers use ElastiCache to cache in
-front of databases and AI applications, and to run latency-sensitive, read-heavy
-workloads like gaming leaderboards, ad-tech bidding, and real-time session stores. As
-these applications scale, teams often build logic around the cache to fill gaps in it,
-such as client code to match prefixes or merge search results, keyspace scans to track
-down an overloaded node, and scripts to keep simple updates safe. Valkey 9.2 moves more
-of that work into the engine, and does it with less memory. Valkey 9.2 introduces Path
-Hash, a new data type for exact path lookups, longest-prefix matching, and prefix
-traversal, with new Amazon CloudWatch metrics for its usage and latency. Server-side hot
-key detection with the HOTKEYS command finds the most accessed keys on each node without
-keyspace scans or an LFU eviction policy. Valkey Search 1.3 brings smarter ranking for
-RAG and agent memory with FT.HYBRID, which fuses text and vector rankings into one
-result, along with BM25 relevance scoring, full-text search in 12 languages, and
-cursors. New conditional commands, including DELEX and conditional EXEC, let you check a
-condition and act in one step instead of writing a Lua script. Valkey 9.2 also improves
-price-performance. It reduces memory overhead for large sorted sets and lowers search
-index memory with shared vector storage and FLOAT16 and BFLOAT16 vectors that reduce
-vector memory, so you can fit more data on the nodes you already run or move to smaller
-ones. These and more than 250 additional enhancements help you do more in the engine and
-more with the memory you already have. Valkey 9.2 is available for ElastiCache node-
-based clusters at no additional cost in commercial AWS Regions where ElastiCache is
-available. Valkey is the most permissive open source and vendor-neutral alternative to
-Redis and the recommended engine on ElastiCache. Valkey 9.2 is a minor release with no
-breaking changes, and new features are opt-in, so upgrading requires no application
-changes. To get started, create a new Valkey 9.2 cluster or upgrade an existing Valkey
-or Redis OSS cluster in place, keeping the same endpoint, using the AWS Management
-Console, AWS SDK, or AWS CLI. To learn more, read the launch blog , and visit the Amazon
-ElastiCache documentation and the Valkey 9.2 community announcement .
-
-### 264. MOS metrics for AWS Elemental MediaLive: Quality as viewers perceive it
-
-- **Publisher:** AWS (`aws-media-blog`)
-- **URL:** https://aws.amazon.com/blogs/media/mos-metrics-for-aws-elemental-medialive-quality-as-viewers-perceive-it/
-- **Published:** 2026-12-16
-
-AWS Elemental MediaLive publishes dozens of Amazon CloudWatch metrics, but none tells
-you how good a live stream looks and sounds. Learn how to turn those metrics into two
-perceptual quality scores, MOS-Audio and MOS-Video, using Amazon CloudWatch Metric Math,
-and how a custom AWS Ops Agent skill investigates a score breach.
-
-### 265. Amazon RDS simplifies encryption changes and cross-account snapshot restores
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/
-- **Published:** 2026-12-16
-
-Amazon RDS now supports encrypting an unencrypted DB instance, or changing the AWS KMS
-key of an encrypted one, when you restore from a DB snapshot, restore to a point in
-time, or create a read replica. Separately, you can now restore a DB instance directly
-from an encrypted DB snapshot that another AWS account shared with you. Previously, you
-could turn on storage encryption only when you created a DB instance, so changing it
-meant taking a snapshot, copying the snapshot with a new key, and restoring the copy.
-Now you pass KmsKeyId to RestoreDBInstanceFromDBSnapshot,
-RestoreDBInstanceToPointInTime, or CreateDBInstanceReadReplica to encrypt an unencrypted
-source or move an encrypted instance to a different KMS key. For minimal downtime, set
-TargetKmsKeyId in a blue/green deployment to build the green environment with the new
-key, then switch over. For cross-account DB snapshot restores, you previously had to
-copy the shared encrypted snapshot into the target account and then restore the copy.
-You can now restore it directly in the target account, which removes the copy step, its
-storage cost, and the leftover snapshot, and shortens total restore time. The snapshot
-must be a manual snapshot encrypted with a customer managed key, and the source account
-must grant you access to that key. These capabilities are available for all Amazon RDS
-database engines in all commercial AWS Regions and the AWS GovCloud (US) Regions. To get
-started, use the Amazon RDS console, AWS Command Line Interface (CLI), or AWS SDKs. To
-learn more, see Encrypting Amazon RDS resources and Restoring from a DB snapshot in the
-Amazon RDS User Guide.
-
-### 266. Amazon MSK Replicator is now available in AWS European Sovereign Cloud (Germany) region
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-replicator-additional-aws-region-european-sovereign-cloud
-- **Published:** 2026-12-16
-
-You can now use Amazon MSK Replicator in the AWS European Sovereign Cloud (Germany)
-region to replicate streaming data across Amazon MSK clusters, and from external Apache
-Kafka clusters, including on-premises, self-managed on AWS, or other cloud providers, to
-Amazon MSK Standard and Express brokers. MSK Replicator is a feature of Amazon MSK that
-automates data replication between Kafka clusters, eliminating the need to write custom
-code, manage replication infrastructure, or configure open-source tools. You can use it
-to migrate workloads to Amazon MSK, maintain a standby cluster for disaster recovery,
-and distribute data across hybrid and multi-cloud environments. MSK Replicator
-automatically scales the underlying resources, so you can replicate data on demand
-without monitoring or scaling capacity. It also replicates the necessary Kafka metadata,
-including topic configurations, Access Control Lists (ACLs), and consumer group offsets,
-and lets you retain your original topic names while automatically avoiding infinite
-replication loops. If an unexpected event affects your primary cluster, you can fail
-over to the replica cluster and resume processing. You can get started with MSK
-Replicator from the Amazon MSK console or the AWS CLI. To learn more, visit the MSK
-Replicator documentation , product page , and pricing page .
-
-### 267. Amazon ECS Managed Instances now supports configuring Amazon EBS volume type, IOPS, and throughput
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-managed-instance-ebs-configuration/
-- **Published:** 2026-12-16
-
-Amazon Elastic Container Service (Amazon ECS) Managed Instances now lets you configure
-the volume type, IOPS, and throughput of the Amazon Elastic Block Store (Amazon EBS)
-data volume attached to each instance. You can give I/O-intensive workloads, such as
-those that pull large container images or write heavily to bind mounts, the storage
-performance they need, and avoid paying for performance your workloads don't use. With
-configurable data volumes, you can tune storage for each capacity provider without
-changing the instance types you run. You choose an SSD volume type of gp2, gp3, io1, or
-io2. For gp3, io1, and io2, you can set provisioned IOPS, and for gp3, you can also set
-throughput. Amazon ECS then provisions every Managed Instance launched by that capacity
-provider with the data volume you defined. The data volume stores your container images,
-container writable layers, and bind mounts, and is separate from the root volume that
-Amazon ECS manages for platform components. Amazon ECS validates your configuration when
-you create or update the capacity provider, before any instance launches. Capacity
-providers that don't specify these configurations continue to use a gp3 volume as the
-default. To get started, use the AWS Management Console, AWS CLI, AWS SDKs, AWS
-CloudFormation, or AWS CDK to create or update an Amazon ECS Managed Instances capacity
-provider and set the volume type, IOPS, and throughput in its storage configuration.
-Standard Amazon EBS pricing applies to the volumes you configure. This capability is
-available in all AWS commercial and AWS GovCloud (US) Regions . To learn more, visit the
-Amazon ECS Managed Instances documentation .
-
-### 268. AWS Security Hub now includes core capabilities at no additional charge
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/
-- **Published:** 2026-12-16
-
-AWS Security Hub now offers a core set of capabilities at no additional charge. You no
-longer need the Security Hub Essentials plan to use Security Hub. Enable Security Hub to
-view, triage and respond to findings from the AWS security services you use in one
-place. Add the Essentials plan when you need it. With the core capabilities, Security
-Hub collects findings from any enabled AWS Security Services such as Amazon GuardDuty,
-Amazon Inspector, AWS Security Hub CSPM and Amazon Macie in Open Cybersecurity Schema
-Framework (OCSF) format, and aggregates them across your accounts and Regions. You can
-track your security posture on the summary dashboard, update findings automatically with
-automation rules, and create tickets in Jira Cloud and ServiceNow. You can use these
-capabilities through the Security Hub console or APIs. You continue to pay for the AWS
-security services that generate the findings. The Essentials plan helps you prioritize
-and fix risk at scale. It correlates findings into exposure findings that show potential
-attack paths. It also adds remediation plans, resource inventory, AI inventory, a
-software bill of materials (SBOM), network scanning, unused access findings, and
-integrations with Microsoft Azure and Google Cloud. If you already use Essentials, your
-plan stays in place and nothing changes. Otherwise, you can turn on Essentials for any
-account and Region with a 30-day free trial. These capabilities are available in all AWS
-commercial Regions where Security Hub is available. To learn more, see Introduction to
-AWS Security Hub and Enabling Security Hub in the AWS Security Hub User Guide, and the
-AWS Security Hub pricing page . For Region availability, see the AWS Regional Services
-List .
-
-### 269. Hugging Face Memo Series
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/huggingface/hugging-face-memo-series-security
-- **Published:** 2026-12-16
-
-(no summary in feed)
-
-### 270. Protein binder design with Deep Agents and open-weight models
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models
-- **Published:** 2026-12-16
-
-Deep Agents running Kimi K3 and GLM-5.3 designed protein binders for five disease
-targets, often matching frontier closed models on the small targets.
-
-### 271. Build persistent agents with LangSmith Managed Agents
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/langsmith-managed-agents
-- **Published:** 2026-12-16
-
-LangSmith Managed Agents gives teams a simple path to build, deploy and improve
-persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.
-
-### 272. AWS IAM Identity Center now supports multiple external identity providers
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/
-- **Published:** 2026-12-16
-
-AWS IAM Identity Center now lets you connect up to three external identity providers
-(IdPs) to a single IAM Identity Center instance. You can connect SAML 2.0 IdPs, such as
-Okta, Microsoft Entra ID, or Ping Identity, and each IdP provisions its own users and
-groups. Your users sign in with their existing credentials to access their assigned AWS
-accounts and applications. Previously, IAM Identity Center supported one external IdP
-per instance. Organizations with users in more than one IdP had to consolidate them into
-a single IdP, use a third-party IdP broker, or create a separate IAM Identity Center
-instance for each IdP. Each of these options added cost and management overhead. Now,
-you can connect the IdPs of your subsidiaries, business units, or acquired companies to
-one IAM Identity Center instance. You can manage access to AWS accounts and applications
-for users from all connected IdPs in one IAM Identity Center instance. You can also give
-external partners access to your AWS accounts and applications through their own IdP.
-You control sign-in for each connected IdP, and adding an IdP doesn't affect how users
-from your existing IdP sign in. This feature is available at no additional cost for IAM
-Identity Center instances that use an external IdP with SCIM provisioning as their
-identity source, in the 17 enabled-by-default commercial AWS Regions . For Regional
-availability, visit the AWS Capabilities by Region . To learn more, see Connect multiple
-external identity providers in the IAM Identity Center User Guide .
-
-### 273. Amazon CloudWatch Logs subscription filters now support OpenTelemetry Protocol delivery
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/
-- **Published:** 2026-12-16
-
-Amazon CloudWatch Logs subscription filters can now deliver logs and traces directly to
-OpenTelemetry Protocol (OTLP) endpoints over HTTP. Subscription filters give you near
-real-time delivery of log and trace events from CloudWatch to destinations such as
-Amazon Kinesis Data Streams, Amazon Data Firehose, and AWS Lambda. Teams that
-standardize on OpenTelemetry send telemetry to their chosen backend over OTLP. Getting
-CloudWatch data into these tools meant building and operating custom solutions, or
-converting streamed data to OTLP using an OpenTelemetry Collector. Now you can point a
-subscription filter at an OTLP endpoint, and CloudWatch delivers logs and traces in
-native OTLP format within seconds. Logs that are not ingested in OpenTelemetry format
-are converted to OTLP log records and enriched with their source log group and stream,
-so you can follow a trace to its associated logs in any tool that supports OTel. OTLP
-delivery for subscription filters is available in all AWS commercial Regions except
-Middle East (Bahrain) and Middle East (UAE). You can create a subscription filter using
-the Amazon CloudWatch console, AWS CLI, or AWS SDKs. To get started, see the CloudWatch
-Logs subscription filters documentation .
-
-### 274. Amazon Connect Customer now supports voicemail for contact center agents
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-voicemail-ga/
-- **Published:** 2026-12-16
-
-Amazon Connect Customer now offers voicemail functionality, allowing callers to leave
-messages for agents when they are unavailable. This feature ensures customer inquiries
-are captured even when agents cannot immediately respond, improving service levels and
-reducing abandoned calls. Voicemails are delivered directly through the agent workspace
-as contacts, or via email or SMS notifications, allowing agents to review and respond
-using their preferred workflow. Organizations can route voicemails to specific agents or
-teams. For example, a customer calling after hours can leave a detailed message about a
-technical issue, which appears in the support team's workspace the next morning,
-enabling agents to prepare before returning the call. The voicemail feature is now
-generally available in Africa (Cape Town), Asia Pacific (Tokyo), Asia Pacific (Seoul),
-Asia Pacific (Singapore), Asia Pacific (Sydney), Canada (Central), Europe (Frankfurt),
-Europe (London), US East (N. Virginia), and US West (Oregon). To learn more, visit the
-Amazon Connect Customer product page .
-
-### 275. Amazon DynamoDB caching is now available in the AWS European Sovereign Cloud
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-caching-eusc/
-- **Published:** 2026-12-16
-
-DynamoDB caching with Amazon ElastiCache Serverless for Valkey is now available in the
-AWS European Sovereign Cloud (Germany) Region. DynamoDB caching is a serverless
-alternative to Amazon DynamoDB Accelerator (DAX) that delivers sub-millisecond read
-latency for frequently accessed DynamoDB data. Previously, if you needed faster reads
-than the single-digit millisecond latency of DynamoDB, you had to provision and scale
-DAX nodes or run your own cache and keep it in sync with DynamoDB. Now you can access
-DynamoDB table data from a write-through cache that updates as data changes and scales
-automatically to meet changing workload demands, with no clusters or nodes to manage.
-DynamoDB caching requires no application logic changes and minimal configuration. You
-choose which DynamoDB tables and APIs to cache and how long to retain cached data. Your
-application's IAM credentials are used to access DynamoDB, so existing access control
-policies are automatically applied. DynamoDB caching is offered at no additional cost,
-so you pay only for the ElastiCache Serverless and DynamoDB resources your applications
-use. To get started, see the ElastiCache Developer Guide .
-
-### 276. How Deutsche Telekom turns conversation into connection
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/deutsche-telekom-iaw
-- **Published:** 2026-12-16
-
-Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI
-translation into phone calls, breaking language barriers and accelerating innovation.
-
-### 277. How Brex is testing Daybreak to speed up security reviews
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/brex-daybreak-security-reviews
-- **Published:** 2026-12-16
-
-Brex is testing Daybreak in application security. Its Head of Trust shares what
-engineers learned about prioritizing alerts during early reviews.
-
-### 278. tokenizers v1.0.0: Faster. Correct. Everywhere.
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/tokenizers-v1-release
-- **Published:** 2026-12-16
-
-(no summary in feed)
-
-### 279. Answer customer email with Amazon SES and Amazon Bedrock AgentCore
-
-- **Publisher:** AWS (`aws-messaging-targeting-blog`)
-- **URL:** https://aws.amazon.com/blogs/messaging-and-targeting/answer-customer-email-with-amazon-ses-and-amazon-bedrock-agentcore/
-- **Published:** 2026-12-15
-
-Use Amazon SES Autonomous Replies and Amazon Bedrock AgentCore to answer customer email
-in the same thread, with credits and handovers enforced in code.
-
-### 280. NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
-- **Published:** 2026-12-15
-
-Every step an AI agent takes comes with small judgment calls. Which tool should this
-step use? Is this action safe to run? Is this retrieved passage actually...
-
-### 281. AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets
-
-- **Publisher:** AWS (`aws-whats-new`)
-- **URL:** https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/
-- **Published:** 2026-12-15
-
-AWS HealthOmics now supports reading run inputs from Amazon S3 buckets that use a
-Requester Pays configuration, removing the need to copy shared genomics datasets into
-your own S3 buckets prior to your runs. AWS HealthOmics is a HIPAA-eligible service that
-helps healthcare and life sciences customers accelerate scientific breakthroughs with
-fully managed bioinformatics workflows. Data providers, research consortia, and
-sequencing partners often share large datasets in Requester Pays buckets, where the
-account that reads the data pays the request and data transfer charges. With this
-launch, HealthOmics now reads inputs directly from Requester Pays buckets, and you can
-now optionally enable Requester Pays when you start a run. Requester Pays is turned off
-by default and is set for each run, so you decide which runs can incur these charges.
-When data is read from a Requestor Pays bucket, standard S3 request and data transfer
-charges apply. There are no additional AWS HealthOmics charges to access a Requester
-Pays S3 bucket. S3 Requester Pays support for runs is now available in all AWS
-HealthOmics Regions: US East (N. Virginia, Ohio), US West (Oregon), Europe (Frankfurt,
-Ireland, London), Asia Pacific (Singapore, Seoul, Tokyo), and Israel (Tel Aviv). To
-learn more, visit the HealthOmics S3 Requester Pays documentation.
-
-### 282. Distribute AWS credits across the accounts that need them with Credit Split and Transfer
-
-- **Publisher:** AWS (`aws-cloud-financial-management-blog`)
-- **URL:** https://aws.amazon.com/blogs/aws-cloud-financial-management/distribute-aws-credits-across-the-accounts-that-need-them-with-credit-split-and-transfer/
-- **Published:** 2026-12-15
-
-When your AWS Organization receives a credit, a single account owns it. If credit
-sharing is enabled, other accounts in the organization can consume the unused amount,
-even when the credit was meant for a specific team or project. Today, we are announcing
-the general availability of Credit Split and Transfer. With Credit Split and Transfer,
-you can split an AWS credit into smaller credits and transfer each one to an account in
-your AWS Organization.
-
-### 283. Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/
-- **Published:** 2026-12-15
-
-Every skill or plugin you install changes what your coding agent reads and runs, and it
-can include executable scripts. Before a team approves one, it needs to...
-
-### 284. Agentic observability with Amazon OpenSearch Service optimized engine
-
-- **Publisher:** AWS (`aws-big-data-blog`)
-- **URL:** https://aws.amazon.com/blogs/big-data/agentic-observability-with-amazon-opensearch-service-optimized-engine/
-- **Published:** 2026-12-15
-
-See what an AI agent did and why, alongside your service logs and traces. The Amazon
-OpenSearch Service optimized engine stores OpenTelemetry spans in columnar form and
-answers analytics and text-search questions with PPL or SQL. This post queries agent
-traces on real demo traffic and shows how to set it up.
-
-### 285. Use the Same Sharing Controls and Cost Categories for Credits, Savings Plans, and Reserved Instances
-
-- **Publisher:** AWS (`aws-cloud-financial-management-blog`)
-- **URL:** https://aws.amazon.com/blogs/aws-cloud-financial-management/use-the-same-sharing-controls-and-cost-categories-for-credits-savings-plans-and-reserved-instances/
-- **Published:** 2026-12-15
-
-Today, we are announcing two new sharing options in ​AWS Cost Categories: Benefit Group
-Sharing and Benefit Level Sharing. Both options are available for credits, Savings
-Plans, and Reserved Instances, and you can use the same Cost Category with each benefit
-type.​
-
-### 286. Google Research 2026: Asking bold questions, accelerating breakthroughs
-
-- **Publisher:** Google Research (`google-research-blog`)
-- **URL:** https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/
-- **Published:** 2026-12-15
-
-Algorithms & Theory
-
-### 287. Streaming Market Data at Scale with NVIDIA Holoscan Finance
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/
-- **Published:** 2026-12-15
-
-Market data arrives continuously, but rolling analytics need a consistent history of
-observations. If a calculation falls behind, processing every queued window...
-
-### 288. TPC-H workloads run 3.4 times faster on Amazon EMR 8.2 than Apache Spark
-
-- **Publisher:** AWS (`aws-big-data-blog`)
-- **URL:** https://aws.amazon.com/blogs/big-data/tpc-h-workloads-run-3-4-times-faster-on-amazon-emr-8-2-than-apache-spark/
-- **Published:** 2026-12-15
-
-On a 3 TB benchmark derived from TPC-H, Amazon EMR 8.2.0 runs Apache Spark 4.1.3
-workloads 3.4 times faster than open source Apache Spark 4.1.3, at one-fifth the cost,
-and 1.28 times faster than Amazon EMR 8.1.0. This post presents the benchmark results,
-the cost comparison, and how to run the benchmark yourself.
-
-### 289. From Qubit Control to Error Correction: Building an Open-Source FPGA System for Sub-Microsecond Decoding Feedback
-
-- **Publisher:** AWS (`aws-quantum-blog`)
-- **URL:** https://aws.amazon.com/blogs/quantum-computing/from-qubit-control-to-error-correction-building-an-open-source-fpga-system-for-sub-microsecond-decoding-feedback/
-- **Published:** 2026-12-15
-
-This post was contributed by Junyi Liu (University of Maryland), Yilun Xu (Lawrence
-Berkeley National Laboratory), and Xiaodi Wu (University of Maryland; Amazon Scholar).
-This guest post describes an academic research prototype developed at the University of
-Maryland in collaboration with the QubiC team [9] at Lawrence Berkeley National
-Laboratory. Quantum computers are scaling from […]
-
-### 290. Introducing AWS Cloud WAN Dry Run
-
-- **Publisher:** AWS (`aws-networking-blog`)
-- **URL:** https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-cloud-wan-dry-run/
-- **Published:** 2026-12-15
-
-With AWS Cloud WAN Dry Run, you can preview how a core network policy change affects
-routing before it goes live. This post explains how Dry Run works and walks through two
-scenarios: catching route leaks when you connect an AWS Transit Gateway network, and
-controlling where service insertion inspects traffic across Regions.
-
-### 291. Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/
-- **Published:** 2026-12-15
-
-November 20, 2025:&nbsp;Original publication date of this post. This post has been
-updated to reference the most recent version of the LZA Compliance Workbook (v1.4.0)
-published to AWS Artifact and to introduce the Controls Acceptance Testing Suite (CATS).
-We’re pleased to announce the availability of the latest sample security baseline from
-Landing Zone Accelerator on […]
-
-### 292. The judgement bubble
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/the-judgement-bubble
-- **Published:** 2026-12-15
-
-Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room
-for human judgement, even with superintelligent AI.
-
-### 293. Dynamic Weird Machine Programming
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/dynamic-weird-machine-programming
-- **Published:** 2026-12-15
-
-OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2
-vulnerability. Some flaws may be more reliably exploitable than previously thought.
-
-### 294. How TGS moved 100+ PB of seismic data to AWS at 2 PB per day with zero loss
-
-- **Publisher:** AWS (`aws-industries-blog`)
-- **URL:** https://aws.amazon.com/blogs/industries/how-tgs-moved-100-pb-of-seismic-data-to-aws-at-2-pb-per-day-with-zero-loss/
-- **Published:** 2026-12-15
-
-TGS consolidated more than 100 petabytes of irreplaceable seismic data on AWS, moving 65
-PB from Google Cloud and restoring roughly 50 PB of legacy tape at up to 2 PB per day
-with zero data loss and zero customer disruption. This post walks through the five-
-stage, fully automated migration pipeline TGS engineered on Amazon S3, Amazon EC2, and
-Amazon MWAA.
-
-### 295. Fine-tuning and serving Open Telco (OTel) models on AWS Trainium
-
-- **Publisher:** AWS (`aws-industries-blog`)
-- **URL:** https://aws.amazon.com/blogs/industries/fine-tuning-and-serving-open-telco-otel-models-on-aws-trainium/
-- **Published:** 2026-12-15
-
-Telecom operators need AI specialized for their domain at a cost that scales. Open Telco
-(OTel) now supports AWS Trainium, giving operators more flexibility to fine-tune and
-serve right-sized telecom models. In this post, we explore patterns to fine-tune and
-serve a range of OTel models on AWS Trainium.
-
-### 296. CI/CD for prompt agents in Microsoft Foundry
-
-- **Publisher:** Microsoft (`microsoft-foundry-devblog`)
-- **URL:** https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/
-- **Published:** 2026-12-15
-
-Set up CI/CD for prompt agents in Microsoft Foundry. Use GitHub Actions to deploy
-changes, test each version, and choose when it goes live. The post CI/CD for prompt
-agents in Microsoft Foundry appeared first on Microsoft Foundry Blog .
-
-### 297. FedRAMP Class D in 2027: Rev5 now or 20x Class C first
-
-- **Publisher:** AWS (`aws-public-sector-blog`)
-- **URL:** https://aws.amazon.com/blogs/publicsector/fedramp-class-d-in-2027-rev5-now-or-20x-class-c-first/
-- **Published:** 2026-12-15
-
-If you need a FedRAMP Class D certification, you have two routes in 2027: apply for Rev5
-Class D before applications close on June 11, 2027, or earn a 20x Class C certification
-now and upgrade to Class D later. This post explains which route fits your situation and
-how AWS services can help you produce the evidence that FedRAMP expects.
-
-### 298. Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm
-- **Published:** 2026-12-15
-
-(no summary in feed)
-
-### 299. Building Robust and Domain-Adapted Tabular Foundation Models
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/ibm-research/rad-tfm
-- **Published:** 2026-12-15
-
-(no summary in feed)
-
-### 300. Governing your AI workloads on AWS at scale: operating model, account foundation, and agent access
-
-- **Publisher:** AWS (`aws-management-blog`)
-- **URL:** https://aws.amazon.com/blogs/mt/governing-your-ai-workloads-on-aws-at-scale-operating-model-account-foundation-and-agent-access/
-- **Published:** 2026-12-15
-
-Learn how to put AI governance into practice on AWS: choose a federated operating model
-with an AI Center of Excellence, tie governance processes to the AWS AI Security
-Framework, set guardrails centrally with AWS Organizations policies, and give business
-users one governed path to approved agents and tools.
-
-### 301. How Meesho lets AI clear low-risk pull requests
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/meesho-code-review-codex
-- **Published:** 2026-12-15
-
-Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven
-bugs and flags higher-risk changes for human review.
-
-### 302. AI use is accelerating. So is the gap between companies.
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/enterprise-ai-in-2027
-- **Published:** 2026-12-15
-
-Enterprise AI use more than doubled in 2026, and agents spread across industries. See
-how frontier firms work with AI and how to prepare for agentic enterprises in 2027.
-
-### 303. Foundry Local, ONNX Runtime, and Olive repository update
-
-- **Publisher:** Microsoft (`microsoft-foundry-devblog`)
-- **URL:** https://devblogs.microsoft.com/foundry/foundry-local-repository-update/
-- **Published:** 2026-12-15
-
-Foundry Local and ONNX Runtime repositories are restored. The post Foundry Local, ONNX
-Runtime, and Olive repository update appeared first on Microsoft Foundry Blog .
-
-### 304. Introducing Polly: Your AI Agent Engineer
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer
-- **Published:** 2026-12-15
-
-Meet Polly, your AI agent engineer in LangSmith. Debug traces, analyze conversations,
-and optimize prompts to ship better agents faster.
-
-### 305. Polly is generally available everywhere you work in LangSmith
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/polly-langsmith-ga
-- **Published:** 2026-12-15
-
-Polly LangSmith integration now available everywhere. Debug complex agent traces, write
-evaluators, compare experiments, and get insights instantly.
-
-### 306. How TVNZ streamed the FIFA World Cup 2026™ at national scale on AWS
-
-- **Publisher:** AWS (`aws-media-blog`)
-- **URL:** https://aws.amazon.com/blogs/media/how-tvnz-streamed-the-fifa-world-cup-2026-at-national-scale-on-aws/
-- **Published:** 2026-12-15
-
-For the FIFA World Cup 2026, New Zealand's national broadcaster TVNZ rebuilt its TVNZ+
-platform and launched its first paid streaming offering. Working with AWS Unified
-Operations for Media, TVNZ delivered its biggest-ever streaming event, with over 20
-million streams, on AWS Elemental Media Services and Amazon CloudFront.
-
-### 307. Introducing Diffusers.js: local image, video and music generation in your browser
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/diffusersjs
-- **Published:** 2026-12-15
-
-(no summary in feed)
-
-### 308. Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB
-
-- **Publisher:** Hugging Face (`huggingface-blog`)
-- **URL:** https://huggingface.co/blog/phonon-small
-- **Published:** 2026-12-15
-
-(no summary in feed)
-
-### 309. Improving credential refresh resilience in AWS SDKs and Tools
-
-- **Publisher:** AWS (`aws-developer-blog`)
-- **URL:** https://aws.amazon.com/blogs/developer/improving-credential-refresh-resilience-in-aws-sdks-and-tools/
-- **Published:** 2026-12-14
-
-AWS SDKs and Tools have updated credential refresh behavior to improve resilience to
-temporary refresh failures. With this update, supported credential providers keep using
-cached credentials when a refresh attempt fails, retry the refresh with a delay, and
-apply consistent refresh timing. Your SDK also automatically attempts recovery when a
-service reports that credentials have […]
-
-### 310. re:Invent 2026 for healthcare and life sciences: Building the foundation for trusted AI
-
-- **Publisher:** AWS (`aws-industries-blog`)
-- **URL:** https://aws.amazon.com/blogs/industries/reinvent-2026-for-healthcare-and-life-sciences-building-the-foundation-for-trusted-ai/
-- **Published:** 2026-12-14
-
-A recap of the AWS re:Invent 2026 announcements and customer stories that matter most
-for healthcare and life sciences, from governance, context, and model choice for agents
-to how Novartis, Bristol Myers Squibb, Natera, Radiology Partners, Montefiore, and
-Innovaccer are building on a secure, governed foundation.
-
-### 311. What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/
-- **Published:** 2026-12-14
-
-This roundup covers three updates for game developers working with neural rendering and
-detailed environments. Microsoft’s DirectX Agility SDK 1.621 makes...
-
-### 312. November 2026 LangChain Newsletter: Our $300M Series C and what's next for agents
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/november-2026-langchain-newsletter
-- **Published:** 2026-12-14
-
-LangChain raised a $300M Series C led by CapitalG. This month: a live session with
-Harrison on the future of agents and a new LangChain Academy course on Managed Agents.
-
-### 313. The Runtime Behind Production Deep Agents
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/runtime-behind-production-deep-agents
-- **Published:** 2026-12-14
-
-Deploying long horizon agents in production requires purpose-built infrastructure. This
-guide covers durable execution, memory, HITL, observability, and how deepagents deploy
-ships it all to production.
-
-### 314. How we build evals for Deep Agents
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/how-we-build-evals-for-deep-agents
-- **Published:** 2026-12-14
-
-Build targeted evals for Deep Agents that measure real behaviors. Discover data
-curation, metrics, and testing strategies to improve agent accuracy.
-
-### 315. Agent Evaluation Readiness Checklist
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/agent-evaluation-readiness-checklist
-- **Published:** 2026-12-14
-
-A practical checklist for agent evaluation: error analysis, dataset construction, grader
-design, offline & online evals, and production readiness.
-
-### 316. Debugging Deep Agents with LangSmith
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/debugging-deep-agents-with-langsmith
-- **Published:** 2026-12-14
-
-Debug deep agents with LangSmith's tracing and analysis. Analyze complex traces,
-optimize prompts with Polly, and improve performance.
-
-### 317. Introducing Amazon VPC SSE connect for AWS Transit Gateway and AWS Cloud WAN
-
-- **Publisher:** AWS (`aws-networking-blog`)
-- **URL:** https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-vpc-sse-connect-for-aws-transit-gateway-and-aws-cloud-wan/
-- **Published:** 2026-12-14
-
-Amazon VPC SSE connect integrates your preferred Security Service Edge (SSE) provider
-with your AWS network through a single attachment on AWS Transit Gateway or AWS Cloud
-WAN. Authorized remote users, branches, and VPC workloads reach applications through
-your SSE provider, so one security policy covers branch, remote-user, and workload
-traffic.
-
-### 318. Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP
-
-- **Publisher:** AWS (`aws-security-blog`)
-- **URL:** https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/
-- **Published:** 2026-12-14
-
-You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login,
-or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server,
-for up to 90 days before re-authenticating. Alongside this new capability, you can also
-manage how long your users stay signed in and control the […]
-
-### 319. OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/norad-tracks-santa-2026
-- **Published:** 2026-12-14
-
-Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up
-an elf, design your own toy, or put your own spin on a classic holiday story.
-
-### 320. How EchoStar put AI in every employee’s hands with AWS Quick
-
-- **Publisher:** AWS (`aws-industries-blog`)
-- **URL:** https://aws.amazon.com/blogs/industries/how-echostar-put-ai-in-every-employees-hands-with-aws-quick/
-- **Published:** 2026-12-14
-
-EchoStar set out to put AI in the hands of every employee, with the governance a
-regulated telecom requires. After a 538-criteria RFI, it chose AWS Quick and deployed to
-more than 8,000 employees within two weeks of general availability. Today 91% are active
-users and employees have built more than 6,000 agents.
-
-### 321. How we rebuilt LangSmith Chat into a persistent agent
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
-- **Published:** 2026-12-14
-
-We rebuilt LangSmith Chat as a persistent agent. Here's how we handled ongoing work,
-identity, tool access, and evals, with patterns you can reuse.
-
-### 322. Meet Skydive
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/meet-skydive
-- **Published:** 2026-12-14
-
-Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice
-instructions and guide it while it works.
-
-### 323. Is insurance the answer?
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/is-insurance-the-answer
-- **Published:** 2026-12-14
-
-Dean Ball explores how insurers could use independent assessments to price the risk of
-losing control of frontier AI agents inside research labs.
-
-### 324. Automate network forensics with NHI and AWS Ops Agent Networking specialist
-
-- **Publisher:** AWS (`aws-management-blog`)
-- **URL:** https://aws.amazon.com/blogs/mt/automate-network-forensics-with-nhi-and-aws-ops-agent-networking-specialist/
-- **Published:** 2026-12-14
-
-When a transient network event affects the traffic of your&nbsp;Amazon Elastic Compute
-Cloud&nbsp;(Amazon EC2) workloads,&nbsp;Network Health Indicators&nbsp;(NHI)
-in&nbsp;Amazon CloudWatch&nbsp;Network Flow Monitor&nbsp;can show whether the network
-path your workloads use is affected, helping you quickly identify where to focus your
-investigation. The instances themselves are healthy, but their traffic isn’t. As health
-checks fail,&nbsp;Amazon EC2 Auto […]
-
-### 325. The path from AI spend to AI value runs through your infrastructure
-
-- **Publisher:** Microsoft Azure (`azure-blog`)
-- **URL:** https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/
-- **Published:** 2026-12-14
-
-At Ignite, Microsoft introduced capabilities across the stack to help organizations
-manage AI investment. The post The path from AI spend to AI value runs through your
-infrastructure appeared first on Microsoft Azure Blog .
-
-### 326. AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent
-
-- **Publisher:** AWS (`aws-main-blog`)
-- **URL:** https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/
-- **Published:** 2026-12-14
-
-Analyze costs across AWS Organizations, ask natural language questions about resource-
-level cost data in Billing and Cost Management Data Hub, and let engineers check costs
-from AWS Ops Agent.
-
-### 327. Reducing Windows container launch times on Amazon EKS and Amazon ECS
-
-- **Publisher:** AWS (`aws-containers-blog`)
-- **URL:** https://aws.amazon.com/blogs/containers/reducing-windows-container-launch-times-on-amazon-eks-and-amazon-ecs/
-- **Published:** 2026-12-14
-
-If you've ever waited 10 or more minutes for a Windows container to start on Amazon EKS
-or Amazon ECS while your Linux containers start in seconds, this post is for you. Learn
-why the real bottleneck is disk extraction rather than network, and six practical
-strategies to cut launch times from 10 or more minutes to under 30 seconds.
-
-### 328. Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app
-
-- **Publisher:** Microsoft (`microsoft-foundry-devblog`)
-- **URL:** https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/
-- **Published:** 2026-12-14
-
-Start from a scenario, build your agent with Copilot, then test and deploy it to Foundry
-Agent Service—with the Foundry canvas alongside the conversation where you work. The
-plugin for Microsoft Foundry is now generally available in the GitHub Copilot app. It
-brings agent configuration, project resources, testing, and deployment into a side
-panel, helping [&#8230;] The post Plugin for Microsoft Foundry is now generally
-available in the GitHub Copilot app appeared first on Microsoft Foundry Blog .
-
-### 329. December 2026 LangChain Newsletter: State of Agent Engineering findings and new releases
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/december-2026-langchain-newsletter
-- **Published:** 2026-12-14
-
-Top findings from our 2027 State of Agent Engineering report, from 1,100+ agent
-engineers and executives, plus LangSmith Managed Agents and Engine Goals.
-
-### 330. Preserving human understanding in the age of superintelligence
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/preserving-human-understanding
-- **Published:** 2026-12-14
-
-OpenAI outlines how it plans to keep AI research under human direction and why it will
-not pursue full recursive self-improvement.
-
-### 331. SAP GROW, SAP’s public cloud ERP, is now available on AWS in the Asia Pacific (Tokyo) Region
-
-- **Publisher:** AWS (`aws-sap-blog`)
-- **URL:** https://aws.amazon.com/blogs/awsforsap/sap-grow-saps-public-cloud-erp-is-now-available-on-aws-in-the-asia-pacific-tokyo-region/
-- **Published:** 2026-12-14
-
-Lower latency for users across Asia Pacific and Japan, with cloud ERP running on AWS
-infrastructure in Japan Customers across Asia Pacific and Japan (APJ) can now run SAP
-GROW on AWS in the Asia Pacific (Tokyo) Region. As of November 30, 2026, SAP has made it
-generally available in the Tokyo Region. This offering […]
-
-### 332. At CodeRabbit, a designer turns ideas into software with Codex
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/coderabbit-design-production-codex
-- **Published:** 2026-12-14
-
-From her first pull request to an animation that customers love, Isabella Wang uses
-Codex to take her designs all the way to production.
-
-### 333. Ollive AI keeps agents in check with the Decisions API and Codex
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/ollive-ai-decisions-api
-- **Published:** 2026-12-14
-
-Ollive AI is building an insurance layer for AI liability using the Decisions API to
-flag potential violations and Codex to test fixes.
-
-### 334. How teams across MIXI build software with Codex
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/business/customer-stories/mixi-codex
-- **Published:** 2026-12-14
-
-MIXI uses Codex to test mobile games and build tools across teams. One employee who had
-never coded connected a robot to a sensor for a trial in about a week.
-
-### 335. What It Actually Takes to Build on the Second Frontier of Intelligence
-
-- **Publisher:** LangChain (`langchain-blog`)
-- **URL:** https://www.langchain.com/blog/second-frontier-of-intelligence
-- **Published:** 2026-12-12
-
-How we used LangSmith to cut our agent’s costs by 42% without sacrificing quality.
-
-### 336. Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/
-- **Published:** 2026-12-11
-
-Third-party AI agents have opened a new channel for retailers to reach shoppers. But
-because those agents sit between the retailer and the shopper, a...
-
-### 337. Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt
-
-- **Publisher:** NVIDIA (`nvidia-developer-blog`)
-- **URL:** https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/
-- **Published:** 2026-12-11
-
-Finding a better way to solve a mixed-integer programming (MIP) problem can involve
-testing different formulations, tuning solver parameters, and developing...
-
-### 338. Performant, low-cost trillion-vector search on Amazon OpenSearch Service
-
-- **Publisher:** AWS (`aws-big-data-blog`)
-- **URL:** https://aws.amazon.com/blogs/big-data/performant-low-cost-trillion-vector-search-on-amazon-opensearch-service/
-- **Published:** 2026-12-11
-
-Amazon OpenSearch Service now stores and searches trillion-scale vectors in a single
-domain, with p90 latency under 25 ms and recall above 90%. This post covers why large-
-scale vector data is costly, how cost-optimized vector storage keeps searches fast and
-accurate at lower cost, and what a one-trillion-vector domain delivered and cost in our
-benchmark.
-
-### 339. IDEMIA Civil Identity modernizes state identity systems faster with Kiro
-
-- **Publisher:** AWS (`aws-public-sector-blog`)
-- **URL:** https://aws.amazon.com/blogs/publicsector/idemia-civil-identity-modernizes-state-identity-systems-faster-with-kiro/
-- **Published:** 2026-12-11
-
-IDEMIA Civil Identity scaled AI-assisted development from a small pilot to roughly a
-third of its AI-eligible engineers in months, without compromising the security of
-sensitive state identity data. Learn how the organization built a governance foundation
-first, then used Kiro to move faster across engineering, QA, and design.
-
-### 340. Amazon WorkSpaces at re:Invent 2026: Thank You, and What’s Next
-
-- **Publisher:** AWS (`aws-desktop-app-streaming-blog`)
-- **URL:** https://aws.amazon.com/blogs/desktop-and-application-streaming/amazon-workspaces-at-reinvent-2026-thank-you-and-whats-next/
-- **Published:** 2026-12-11
-
-That’s a wrap on re:Invent What a week. Thank you to every customer, partner, and
-builder who spent time with the Amazon WorkSpaces team at re:Invent 2026. Whether you
-joined a session, stopped by the booth, sat down for an Executive Briefing, or shared
-your own story, you made this one to remember. When I […]
-
-### 341. Introducing GPT‑6.3 Astra
-
-- **Publisher:** OpenAI (`openai-blog`)
-- **URL:** https://openai.com/index/introducing-gpt-6-3-astra
-- **Published:** 2026-12-11
-
-We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.
-
-### 342. Reviewing energy operation decisions with AWS Quick for industries
-
-- **Publisher:** AWS (`aws-industries-blog`)
-- **URL:** https://aws.amazon.com/blogs/industries/reviewing-energy-operation-decisions-with-aws-quick-for-industries/
-- **Published:** 2026-12-11
-
-AWS Quick for industries adds energy plugins that pull evidence from the systems teams
-already use. This post walks through synthetic examples that review a well's production
-decline, screen a crude cargo, and prioritize a recurring turbine failure, showing the
-source values so a specialist can check each result.
-
-### 343. Trusted agents need trusted content: what’s new in Azure Document Intelligence and Content Understanding
-
-- **Publisher:** Microsoft (`microsoft-foundry-devblog`)
-- **URL:** https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/
-- **Published:** 2026-12-11
-
-Trusted agents need trusted content. Azure Document Intelligence and Content
-Understanding gives your agents and apps a knowledge extraction system that reads every
-page reliably at scale, follows your schema, traces every value to its source and scores
-its own confidence. At Microsoft Ignite 2026, we announced a unified product and
-experience, a new CLI [&#8230;] The post Trusted agents need trusted content:
-what&#8217;s new in Azure Document Intelligence and Content Understanding appeared first
-on Microsoft Foundry Blog .
-
-### 344. 10 years: From a landmark paper to one million AI eye screenings
-
-- **Publisher:** Google Research (`google-research-blog`)
-- **URL:** https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/
-- **Published:** 2026-12-11
-
-Health & Bioscience
-
-### 345. Announcing default socket timeouts for AWS SDKs and Tools
-
-- **Publisher:** AWS (`aws-developer-blog`)
-- **URL:** https://aws.amazon.com/blogs/developer/announcing-default-socket-timeouts-for-aws-sdks-and-tools/
-- **Published:** 2026-12-11
-
-When your application calls an AWS service, the AWS SDK opens a connection, sends the
-request, and waits for the response. Usually the response arrives within milliseconds.
-Sometimes a connection is established successfully but then stops delivering data, for
-example because a network device dropped the connection without notifying either side.
-Without a socket timeout, […]
-
-### 346. Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU with SGLang-TorchTPU
+### 216. Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU with SGLang-TorchTPU
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/
@@ -5414,7 +3426,7 @@ TorchTPU. We details runtime kernel heuristics, targeted XLA fusions, and single
 prefill/decode topology choices that achieve up to 45k tok/s/chip—outperforming
 colocated setups by +15% to +62% throughput.
 
-### 347. How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP
+### 217. How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/
@@ -5426,7 +3438,7 @@ unified Agent Development Kit and Remote MCP platform over Spanner, BigQuery, an
 search in Gemini, serving both operations teams and IDE coding agents through one entry
 boundary IAM guardrail and concept first semantic router.
 
-### 348. Using decision models with A2UI
+### 218. Using decision models with A2UI
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/using-decision-models-with-a2ui/
@@ -5435,7 +3447,7 @@ boundary IAM guardrail and concept first semantic router.
 A2UI is an open protocol that lets an AI agent show a user interface instead of only
 text. The agent...
 
-### 349. Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs
+### 219. Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/
@@ -5448,7 +3460,7 @@ reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while i
 overall execution accuracy. Developers can leverage this reusable architecture blueprint
 and reward design strategy to optimize their own multi-turn tool-using agents.
 
-### 350. Self evolving AI in practice: Six emerging enterprise patterns
+### 220. Self evolving AI in practice: Six emerging enterprise patterns
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/
@@ -5462,7 +3474,7 @@ evolving agents on the Gemini Agent Platform. Developers learn how to build boun
 feedback loops that continuously optimize runtime prompts, code, and control logic
 without risking production stability.
 
-### 351. Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps
+### 221. Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/
@@ -5475,7 +3487,7 @@ adopting modern APIs like CompiledModel and LiteRT-LM for high-performance gener
 models. Explore sample implementations and Android Studio tooling to streamline your
 app's performance today.
 
-### 352. Go agentic across robotics domains with Gemini Helium and Google Antigravity
+### 222. Go agentic across robotics domains with Gemini Helium and Google Antigravity
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/
@@ -5485,7 +3497,7 @@ We expand Google Antigravity's robotics support across domains, from planning an
 control, simulation, hardware design and human-robot interaction to help developers
 build faster with Gemini Helium.
 
-### 353. Run Gemma 4 faster on desktop with new LiteRT accelerators
+### 223. Run Gemma 4 faster on desktop with new LiteRT accelerators
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/
@@ -5496,7 +3508,7 @@ NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are no
 available on Hugging Face and runnable with the Google AI Edge stack. Read on for
 hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent.
 
-### 354. Beyond the chat window: Calling Gemini Enterprise agents with A2A
+### 224. Beyond the chat window: Calling Gemini Enterprise agents with A2A
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/
@@ -5508,7 +3520,7 @@ orchestrators without standing up a standalone A2A server. This guide covers the
 A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-
 privilege IAM, and runnable curl, Python, and ADK code.
 
-### 355. Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents
+### 225. Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/
@@ -5522,7 +3534,7 @@ Boot integration that works both ways (use Spring AI models and tools inside ADK
 and run ADK agents inside Spring Boot apps), Gemini context caching, MCP and A2A
 enhancements, and Dev UI workflow graph visualization.
 
-### 356. Evaluating sandbox agents with Harbor on Gemini platform
+### 226. Evaluating sandbox agents with Harbor on Gemini platform
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/
@@ -5536,7 +3548,7 @@ scripts with trajectory metrics, versioned datasets, and leaderboards. This walk
 shows how to package tasks, run a skill ablation across dataset revisions, and inspect
 both outcomes and trajectories in the console and over the REST API.
 
-### 357. Google AI Studio: Publish more, see your data, track usage
+### 227. Google AI Studio: Publish more, see your data, track usage
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/publish-more-apps-google-ai-studio/
@@ -5546,7 +3558,7 @@ Google AI Studio is rolling out three upgrades for building apps: publish up to 
 at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and
 monitor real-time traffic with automatic Published App Analytics.
 
-### 358. Tuning evaluation metrics to your agent's domain
+### 228. Tuning evaluation metrics to your agent's domain
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/
@@ -5559,7 +3571,7 @@ coding-agent skill, implement deterministic trace checks and multi-step judges i
 platform Evaluation Service, calibrate against human labels, and register pinned metric
 resources.
 
-### 359. Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog
+### 229. Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/
@@ -5568,7 +3580,7 @@ resources.
 Learn how to use ARD and AI Catalog to federate agent discovery with verifiable trust
 across domains.
 
-### 360. Declare AI agent workloads once and run them from your laptop to Kubernetes with AX
+### 230. Declare AI agent workloads once and run them from your laptop to Kubernetes with AX
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/
@@ -5581,7 +3593,7 @@ runs it on a local Kubernetes cluster, checks what its sandbox can see, and copi
 same manifests to GKE. It follows the previous post, "Agents are sessions, not
 requests", and the reader can hand the example to their coding agent.
 
-### 361. Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM
+### 231. Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/
@@ -5594,7 +3606,7 @@ release includes bidirectional live streaming (Runner.runLive), first-party Clau
 OpenAI, and Spring AI adapters, EnvironmentToolset, OpenTelemetry tracing, and Dev UI
 graph visualization.
 
-### 362. What's new in TensorFlow 2.22
+### 232. What's new in TensorFlow 2.22
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/whats-new-in-tensorflow-222/
@@ -5603,7 +3615,7 @@ graph visualization.
 TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA
 tensorflow-cuda13 ...
 
-### 363. Securing machine-to-machine access to Gemini Enterprise agents
+### 233. Securing machine-to-machine access to Gemini Enterprise agents
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/
@@ -5616,7 +3628,7 @@ Identity Federation (WIF), and WIF with Service Account impersonation—allowing
 developers to restrict programmatic callers without relying on static keys. Practical
 code samples and verification scripts are available via the companion GitHub repository.
 
-### 364. Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)
+### 234. Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/
@@ -5628,7 +3640,7 @@ By leveraging declarative layout constraints, user-guided fusions, and multi-buf
 we achieved up to a 1.10x speedup over specialized kernels on benchmark MHA
 configurations and a 1.15x geomean speedup across 20 attention workloads.
 
-### 365. Bringing Health AI to the Edge with MedGemma 2
+### 235. Bringing Health AI to the Edge with MedGemma 2
 
 - **Publisher:** Google Developers (`google-developers-blog`)
 - **URL:** https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/
@@ -5641,7 +3653,7 @@ quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-
 mobile, desktop, and web environments. Additionally, a new Biosafety Docs Demo showcases
 on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citations.
 
-### 366. Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox
+### 236. Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/
@@ -5649,7 +3661,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (no summary in feed)
 
-### 367. Code behind the air gap, ship at cloud speed: High-side DevX with Google Antigravity on Google Distributed Cloud
+### 237. Code behind the air gap, ship at cloud speed: High-side DevX with Google Antigravity on Google Distributed Cloud
 
 - **Publisher:** Google Cloud (`google-cloud-blog`)
 - **URL:** https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/
@@ -5657,7 +3669,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (no summary in feed)
 
-### 368. Announcements
+### 238. Announcements
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/announcements
@@ -5665,7 +3677,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 369. Joint Statement Cryptography
+### 239. Joint Statement Cryptography
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/joint-statement-cryptography
@@ -5673,7 +3685,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 370. Policy
+### 240. Policy
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/policy
@@ -5681,7 +3693,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 371. Updating Claudes Constitution
+### 241. Updating Claudes Constitution
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/updating-claudes-constitution
@@ -5689,7 +3701,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 372. Features
+### 242. Features
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/features
@@ -5697,7 +3709,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 373. Piloting A Speed Limit
+### 243. Piloting A Speed Limit
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/piloting-a-speed-limit
@@ -5705,7 +3717,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 374. Expanding Safeguards Ai Research
+### 244. Expanding Safeguards Ai Research
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/expanding-safeguards-ai-research
@@ -5713,7 +3725,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 375. Safeguards
+### 245. Safeguards
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/safeguards
@@ -5721,7 +3733,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 376. Model Hardware Standard Arm
+### 246. Model Hardware Standard Arm
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/model-hardware-standard-arm
@@ -5729,7 +3741,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 377. Disrupting Deceptive Recruitment Russia
+### 247. Disrupting Deceptive Recruitment Russia
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
@@ -5737,7 +3749,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 378. Security
+### 248. Security
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/security
@@ -5745,7 +3757,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 379. Policy Principles Embedded Evaluators
+### 249. Policy Principles Embedded Evaluators
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/policy-principles-embedded-evaluators
@@ -5753,7 +3765,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 380. Risk Report Updates
+### 250. Risk Report Updates
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/risk-report-updates
@@ -5761,7 +3773,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 381. Joint Statement Post Quantum Cryptography
+### 251. Joint Statement Post Quantum Cryptography
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
@@ -5769,7 +3781,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 382. Ipo Close
+### 252. Ipo Close
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/ipo-close
@@ -5777,7 +3789,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 383. Anthropic Prices Initial Public Offering
+### 253. Anthropic Prices Initial Public Offering
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/anthropic-prices-initial-public-offering
@@ -5785,7 +3797,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 384. Roadshow Launch
+### 254. Roadshow Launch
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/roadshow-launch
@@ -5793,7 +3805,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 385. Ai For Science Expands Foundations Research Institutions
+### 255. Ai For Science Expands Foundations Research Institutions
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
@@ -5801,7 +3813,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 386. Expanding Partnership Gsa
+### 256. Expanding Partnership Gsa
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/expanding-partnership-gsa
@@ -5809,7 +3821,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 387. Partnerships
+### 257. Partnerships
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/partnerships
@@ -5817,7 +3829,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 388. S1 Sec
+### 258. S1 Sec
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/s1-sec
@@ -5825,7 +3837,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 389. Donating Agent Skills To The Agentic Ai Foundation
+### 259. Donating Agent Skills To The Agentic Ai Foundation
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
@@ -5833,7 +3845,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 390. Product
+### 260. Product
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/product
@@ -5841,7 +3853,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 391. Open Call Guest Investigators Life Sciences
+### 261. Open Call Guest Investigators Life Sciences
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/open-call-guest-investigators-life-sciences
@@ -5849,7 +3861,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 392. Christopher Stubbs Joins Long Term Benefit Trust
+### 262. Christopher Stubbs Joins Long Term Benefit Trust
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust
@@ -5857,7 +3869,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 393. Public Benefit Fund
+### 263. Public Benefit Fund
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/public-benefit-fund
@@ -5865,7 +3877,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 394. An Update On Independent Evaluators
+### 264. An Update On Independent Evaluators
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/an-update-on-independent-evaluators
@@ -5873,7 +3885,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 395. 2026 Us Midterms
+### 265. 2026 Us Midterms
 
 - **Publisher:** Anthropic (`anthropic-news`)
 - **URL:** https://www.anthropic.com/news/2026-us-midterms
@@ -5881,7 +3893,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 396. Mistral Discovery
+### 266. Mistral Discovery
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-discovery/
@@ -5889,7 +3901,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 397. Rss
+### 267. Rss
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/rss
@@ -5897,7 +3909,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 398. Mistral 5
+### 268. Mistral 5
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-5/
@@ -5905,7 +3917,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 399. Mistral Crash Dynamics
+### 269. Mistral Crash Dynamics
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-crash-dynamics/
@@ -5913,7 +3925,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 400. Keyrings Textorca Watermark
+### 270. Keyrings Textorca Watermark
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/keyrings-textorca-watermark/
@@ -5921,7 +3933,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 401. Content Authenticity
+### 271. Content Authenticity
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/content-authenticity/
@@ -5929,7 +3941,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 402. Glm 5 4
+### 272. Glm 5 4
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/glm-5-4/
@@ -5937,7 +3949,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 403. Voxtral Transcribe 3 Tech Deep Dive
+### 273. Voxtral Transcribe 3 Tech Deep Dive
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/
@@ -5945,7 +3957,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 404. Mistral Multimodal Embed
+### 274. Mistral Multimodal Embed
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-multimodal-embed/
@@ -5953,7 +3965,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 405. Build With Studio
+### 275. Build With Studio
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/build-with-studio/
@@ -5961,7 +3973,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 406. Mistral Large 4 Oss
+### 276. Mistral Large 4 Oss
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-large-4-oss/
@@ -5969,7 +3981,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 407. Mistral Nvidia Ai For Industrial Engineering
+### 277. Mistral Nvidia Ai For Industrial Engineering
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/
@@ -5977,7 +3989,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 408. Voxtral 3
+### 278. Voxtral 3
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/voxtral-3/
@@ -5985,7 +3997,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 409. Timestral
+### 279. Timestral
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/timestral/
@@ -5993,7 +4005,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 410. Mistral Large 4
+### 280. Mistral Large 4
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-large-4/
@@ -6001,7 +4013,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 411. Hallo Deutschland
+### 281. Hallo Deutschland
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/hallo-deutschland/
@@ -6009,7 +4021,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 412. Mistral X Mozilla
+### 282. Mistral X Mozilla
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-x-mozilla/
@@ -6017,7 +4029,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 413. Mistral X Cloudera
+### 283. Mistral X Cloudera
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-x-cloudera/
@@ -6025,7 +4037,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 414. Legacy Code Modernization
+### 284. Legacy Code Modernization
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/legacy-code-modernization/
@@ -6033,7 +4045,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 415. Mistral Makes Sovereign Open Weight Ai To Frontier
+### 285. Mistral Makes Sovereign Open Weight Ai To Frontier
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/
@@ -6041,7 +4053,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 416. Mistral X Humain
+### 286. Mistral X Humain
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/mistral-x-humain/
@@ -6049,7 +4061,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 417. Agentic Search
+### 287. Agentic Search
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/agentic-search/
@@ -6057,7 +4069,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 418. Regional Inference Open Models New Compute
+### 288. Regional Inference Open Models New Compute
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/regional-inference-open-models-new-compute/
@@ -6065,7 +4077,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 419. Shieldstral
+### 289. Shieldstral
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/shieldstral/
@@ -6073,7 +4085,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 420. Manage Prompts And Skills In Studio
+### 290. Manage Prompts And Skills In Studio
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/manage-prompts-and-skills-in-studio/
@@ -6081,7 +4093,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 421. Robostral Navigate
+### 291. Robostral Navigate
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/robostral-navigate/
@@ -6089,7 +4101,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 422. Leanstral 1 5
+### 292. Leanstral 1 5
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/leanstral-1-5/
@@ -6097,7 +4109,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 423. More Control Over Connectors
+### 293. More Control Over Connectors
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/more-control-over-connectors/
@@ -6105,7 +4117,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 424. Ocr 4
+### 294. Ocr 4
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/ocr-4/
@@ -6113,7 +4125,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 425. Ai Now Summit 2026
+### 295. Ai Now Summit 2026
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/ai-now-summit-2026/
@@ -6121,7 +4133,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 426. Vibe Agent
+### 296. Vibe Agent
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/vibe-agent/
@@ -6129,7 +4141,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 427. Search Toolkit
+### 297. Search Toolkit
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/search-toolkit/
@@ -6137,7 +4149,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 428. Introducing Physics Ai At Mistral
+### 298. Introducing Physics Ai At Mistral
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/introducing-physics-ai-at-mistral/
@@ -6145,7 +4157,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 429. Physics Ai Research
+### 299. Physics Ai Research
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/physics-ai-research/
@@ -6153,7 +4165,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 430. Accelerate Ai Native Industry
+### 300. Accelerate Ai Native Industry
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/accelerate-ai-native-industry/
@@ -6161,7 +4173,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 431. Vibe Remote Agents Mistral Medium 3 5
+### 301. Vibe Remote Agents Mistral Medium 3 5
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5/
@@ -6169,7 +4181,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 432. Connectors
+### 302. Connectors
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/connectors/
@@ -6177,7 +4189,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 433. Workflows
+### 303. Workflows
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/workflows/
@@ -6185,7 +4197,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 434. Voxtral Tts
+### 304. Voxtral Tts
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/voxtral-tts/
@@ -6193,7 +4205,7 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-### 435. Forge
+### 305. Forge
 
 - **Publisher:** Mistral (`mistral-news`)
 - **URL:** https://mistral.ai/news/forge/
@@ -6201,4 +4213,4 @@ on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citatio
 
 (HTML index entry — open URL for full text; do not invent body content.)
 
-_Total entries: 435_
+_Total entries: 305_
