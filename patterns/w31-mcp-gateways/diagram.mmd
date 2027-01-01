@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph Callers
+    cust[Customer]
+    agent[Specialist agent]
+  end
+  subgraph Boundary["One governed entry boundary"]
+    gw[acme.mcp.gateway]
+    idp[Present caller principal]
+    pol[Per-tool policy allow or deny]
+    cred[Client-credentials mint]
+    appr[Write approval hook]
+  end
+  subgraph Servers["MCP servers behind the gateway"]
+    ord[acme-orders]
+    pcy[acme-policies]
+    tkt[acme-tickets]
+  end
+  subgraph Audit["Audit"]
+    log[Audit log caller tool decision session]
+  end
+  shadow[Shadow server reached directly]
+  cust -->|request| agent
+  agent -->|every tool call via the gateway| gw
+  cust -->|people use the same entry| gw
+  gw --> idp
+  idp --> pol
+  pol --> cred
+  pol --> appr
+  gw -->|get_order_status| ord
+  gw -->|search_policy| pcy
+  gw -->|create_ticket gated| tkt
+  pol -->|allow or deny| log
+  appr -->|approved write| tkt
+  shadow -.->|direct server-to-agent connection blocked| agent
+  shadow -.->|the bypass the boundary exists to stop| log
+  %% AWS deployment view: one identity-aware MCP gateway (Amazon Bedrock AgentCore gateway) fronts the servers; the caller principal is resolved at the gateway, tool-level policy (AgentCore Policy, authored as Dogwood rules) decides allow/deny outside the agent's code, an OAuth 2.0 client-credentials exchange mints a short-lived machine identity for unattended agents, and CloudTrail records caller, tool, decision, and session; direct server endpoints are closed by network and credential scope.
+  %% Azure deployment view: an APIM-hosted MCP entry with managed Model Context Protocol endpoints fronts the servers; the caller's Entra managed identity is presented at the boundary, APIM policy decides per tool, the write path keeps the approval hook, and Application Insights plus Entra sign-in logs record caller, tool, decision, and session; direct endpoints stay closed by network and credential scope.
